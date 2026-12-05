@@ -181,6 +181,7 @@ window.CLAYTONE = {
     {
       id: "star-trekkin",
       title: "Star Trekkin'",
+      story: "Star Trekkin' started as an experiment. Clayton really wanted to see what AI could do, and it turned out to be the match that lit the powder keg: everything else on this site came after it.",
       division: ["clai"],
       cat: "CMC AI-002",
       format: "Watch-order tracker for the web",
