@@ -269,6 +269,7 @@ window.CLAYTONE = {
 
   /* Changes to the site itself, newest first. */
   changelog: [
+    ["Dec 5, 2026", "A Good Way gains a fourteenth principle, Imagination leads the way: ideas come first, plans stay loose, and the learning keeps going."],
     ["Dec 5, 2026", "Now hosted on GitHub Pages. New on the home page: On the drawing board, a peek at ideas for what might come next. Nations at Midnight and Hands Up share their stories, Hands Up shows its yellow look and stays a personal project for now, and support will run through Ko-fi."],
     ["Dec 5, 2026", "W2K Inc has a new cover: the official trees of Waskesiu, two pines in a farmer's field that D.E.O. and the Chairman spotted on the road to Prince Albert in 1999, inside the broken ring from the crew's campsite sign. One of the trees has since died, so it wears a halo."],
     ["Dec 5, 2026", "Ready for GitHub Pages: the guestbook now saves to a Google Sheet in Clayton's Drive instead of Netlify, and Star Trekkin's colours work on older iPads and iPhones."],
