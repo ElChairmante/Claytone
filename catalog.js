@@ -145,7 +145,7 @@ window.CLAYTONE = {
       division: ["clai"],
       cat: "CMC AI-001",
       format: "Classroom web app for iPad and laptop",
-      status: "In development",
+      status: "Personal use only",
       story: "Hands Up grew out of real needs in Clayton's own classroom, and out of missing some great tools. Over the years he relied on tools like Stile, an Australian educational website, Classcraft, Postach.io and Posterous, until they were bought out or changed direction and were gone from his classroom.",
       summary: "A classroom companion built for a busy Grade 5/6 split class. Who needs help, who has finished, who is out of the room and what comes next, at a glance, so more of the day goes to teaching and to each other.",
       facts: [["Kiosk", "Class iPad"], ["Dashboard", "Chrome on a laptop"], ["Built for", "Grade 5/6"], ["Made in", "Saskatchewan"]],
@@ -159,7 +159,7 @@ window.CLAYTONE = {
         "Students join with a class code from any device",
         "Class data stays in the teacher's browser, with a backup you can download any time"
       ],
-      howto: "Hands Up works and is still being developed. Using it with a real class is still being considered, so it isn't available yet.",
+      howto: "Hands Up works and is still being developed. For the foreseeable future it's just for Clayton's own use, so it isn't available to anyone else.",
       next: [
         "Assignment codes students type in once their work has been checked",
         "Special events, like an assembly, that reshape the day's schedule and count down on T-Minus",
@@ -172,7 +172,7 @@ window.CLAYTONE = {
         "More themes, a library of classroom resources including 3D printing files, and digital math manipulatives"
       ],
       get: [],
-      changelog: [["Dec 4, 2026", "Listed on the Claytone site"], ["Now", "Working and in development; real classroom use is being considered"]],
+      changelog: [["Dec 4, 2026", "Listed on the Claytone site"], ["Now", "Working and in development, for Clayton's personal use"]],
       privacy: "Class data stays in the teacher's browser, with a backup the teacher can download any time. Hands Up isn't public, and no student information appears on this site.",
       ai: "Built with Claude, an AI from Anthropic, on Clayton's own time. Clayton reviews and tests every change himself.",
       art: "handsup",
