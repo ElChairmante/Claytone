@@ -270,6 +270,7 @@ window.CLAYTONE = {
 
   /* Changes to the site itself, newest first. */
   changelog: [
+    ["Dec 5, 2026", "New: a site map, linked in the footer, and a classic visitor counter odometer, ready to start counting."],
     ["Dec 5, 2026", "The Charter page now explains how Claude is guided, with references for the writing, scholarship and sources behind Claytone."],
     ["Dec 5, 2026", "A Good Way gains a fourteenth principle, Imagination leads the way: ideas come first, plans stay loose, and the learning keeps going."],
     ["Dec 5, 2026", "Now hosted on GitHub Pages. New on the home page: On the drawing board, a peek at ideas for what might come next. Nations at Midnight and Hands Up share their stories, Hands Up shows its yellow look and stays a personal project for now, and support will run through Ko-fi."],
@@ -288,6 +289,11 @@ window.CLAYTONE = {
      which saves each entry to a Google Sheet in Clayton's Drive for him to approve.
      Leave it empty and the form says the guestbook opens soon. */
   guestbookUrl: "",
+
+  /* The visitor counter in the footer: the web app address of the Apps Script in tools/counter.gs.
+     It adds one per visit and keeps only the total. Leave it empty and the counter says it starts soon. */
+  counterUrl: "",
+  counterSince: "December 2026",
 
   /* Approved entries only, newest first: { name, from, when, about, message }. */
   guestbook: []
