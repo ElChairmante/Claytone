@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Trekkin&#39;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE everyday family hobby: calm, clear, a little bit of starship
+   IDEA a voyage log: 400 stops plotted across a thousand years of story
+   PICTURE the voyage ribbon: every entry a cell in story order, coloured by show, lit once watched, the next stop blinking
+   COLOUR deep-space violet band (#120f24) in both themes; white (day) or ink-violet (night) below; show colours do the work; signal red for actions
+   TYPE Chakra Petch for titles and figures + Figtree for text
+   LAYOUT laptop: title and tally across the top, ribbon left with the Up next card right; sticky search bar; list by era. Phone: title, ribbon, up next, then list */
+/* plain colours, no light-dark(), so older Safari (before 17.5) still gets the right look */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#17142a;--mute:#5f5a75;--line:#e7e4ef;--panel:#f5f3fa;--acc:#c8302a;--sp:#120f24;--sp2:#1c1835;--spink:#f3f1fb;--spmute:#b0abc8;--spline:#312b52}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0d1c;--ink:#f2f0fa;--mute:#aaa5c2;--line:#2a2640;--panel:#181529;--acc:#ff6b5e}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f0d1c;--ink:#f2f0fa;--mute:#aaa5c2;--line:#2a2640;--panel:#181529;--acc:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch","Figtree",sans-serif;margin:0}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.space{background:var(--sp);color:var(--spink)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--spmute)}
+.stat{display:flex;align-items:baseline;gap:8px;font-family:"Chakra Petch",sans-serif;white-space:nowrap}
+.stat b{font-size:clamp(36px,6vw,54px);line-height:1;font-weight:700}
+.stat span{color:var(--spmute);font-size:16px}
+.stat em{font-style:normal;color:#ff8a7e;font-weight:600;font-size:18px}
+.hero{padding-top:6px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.rib{--cols:50}
+@media(max-width:860px){.rib{--cols:40}}
+@media(max-width:600px){.rib{--cols:30}}
+.era{margin-bottom:12px}
+.eh{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;font-size:13px;color:var(--spmute);margin-bottom:5px}
+.eh b{font-family:"Chakra Petch",sans-serif;font-size:15px;color:var(--spink);font-weight:600}
+.eh em{font-style:normal;margin-left:auto;font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:2px}
+.cells i{display:block;aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--c) 24%,var(--sp));cursor:pointer}
+.cells i:hover{background:color-mix(in srgb,var(--c) 55%,var(--sp))}
+.cells i.on{background:var(--c);box-shadow:0 0 5px color-mix(in srgb,var(--c) 55%,transparent)}
+.cells i.nx{outline:2px solid #fff;outline-offset:1px;animation:blink 1.6s ease-in-out infinite;position:relative;z-index:1}
+@keyframes blink{50%{outline-color:rgba(255,255,255,.15)}}
+@media(prefers-reduced-motion:reduce){.cells i.nx{animation:none}}
+.lgh{font-size:13px;color:var(--spmute);margin:10px 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--spline);background:transparent;color:var(--spink);font:500 14px "Figtree",sans-serif;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.chip small{color:var(--spmute);font-size:13px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--c)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 32%,var(--sp));border-color:var(--c)}
+.chip:focus-visible,.btn:focus-visible,.tg:focus-visible{outline:3px solid #ff8a7e;outline-offset:2px}
+.next{background:var(--sp2);border:1px solid var(--spline);border-radius:14px;padding:18px 20px 20px}
+.next .k{font-size:14px;color:var(--spmute);margin:0 0 6px;font-variant-numeric:tabular-nums}
+.next h2{font-size:clamp(26px,3.2vw,34px);line-height:1.08;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+.next .pill{color:var(--spink)}
+.next .meta{color:var(--spmute)}
+.next .why{font-size:16px;margin:12px 0 0}
+.opt{margin:12px 0 0;font-size:14px;color:var(--spmute)}
+.opt b{color:var(--spink);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;font:600 16px "Figtree",sans-serif;cursor:pointer}
+.pri{background:#ff6b5e;color:#1d0806;border:0}
+.pri:hover{background:#ff8174}
+.sec{background:transparent;color:var(--spink);border:1px solid var(--spline)}
+.sec:hover{border-color:var(--spmute)}
+.after{margin:14px 0 0;font-size:14px;color:var(--spmute);display:grid;gap:2px}
+.after b{font-weight:600;color:var(--spink)}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{font:16px "Figtree",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);flex:1 1 220px}
+#q:focus{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:1px}
+.tg{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Figtree",sans-serif;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#rc{color:var(--mute);font-size:14px;margin-left:auto;white-space:nowrap}
+.list{padding-top:0}
+.eraH{font-size:24px;line-height:1.1;margin:30px 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.eraH span{font:500 14px "Figtree",sans-serif;color:var(--mute)}
+.row{display:grid;grid-template-columns:44px 40px minmax(0,1fr);gap:0 8px;padding:10px 0 12px;border-bottom:1px solid var(--line);align-items:start;transition:opacity .3s}
+.row.gone{opacity:.25}
+.row.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,30%{background:color-mix(in srgb,var(--c) 22%,transparent)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.row.flash{animation:none;background:color-mix(in srgb,var(--c) 18%,transparent)}}
+.ck{width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--mute);display:grid;place-items:center;margin:0;cursor:pointer;background:var(--bg)}
+.ck input:checked{background:var(--c);border-color:var(--c)}
+.ck input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.ck input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{font:600 15px "Chakra Petch",sans-serif;color:var(--mute);padding-top:11px;text-align:right;font-variant-numeric:tabular-nums}
+.t{font-weight:650;font-size:17px;line-height:1.3;padding-top:9px}
+.row.done .t{color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--mute);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:1px 10px 1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.why{margin:5px 0 0;font-size:15px;max-width:70ch}
+.empty{padding:40px 0;color:var(--mute)}
+.jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.jump a{color:var(--spink);font-weight:600;font-size:15px;text-underline-offset:3px;padding-block:6px}
+.jump a:hover{color:#ff8a7e}
+.hmr{background:color-mix(in srgb,var(--c) 7%,transparent);border-bottom-style:dashed}
+.hmr .mk{width:44px;height:44px;display:grid;place-items:center}
+.hmr .mk::before{content:"";width:12px;height:12px;background:var(--c);transform:rotate(45deg);border-radius:2px}
+.tag{font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 9px;white-space:nowrap}
+.sh{font-size:clamp(28px,4vw,38px);line-height:1.05;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:8px 0 18px;max-width:70ch}
+.lede b{color:var(--ink)}
+.hmsec{margin-top:24px;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;display:flex;flex-direction:column;background:var(--bg);border-top:4px solid var(--c)}
+.card .fit{font-size:13px;color:var(--mute);margin:0 0 4px}
+.card h3{font-size:20px;line-height:1.15;margin:0 0 6px}
+.card .why{flex:1}
+.go{align-self:flex-start;margin-top:8px;min-height:40px;padding:0;border:0;background:none;color:var(--acc);font:600 15px "Figtree",sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.watchsec{margin-top:24px;border-top:1px solid var(--line)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.wcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;background:var(--panel);display:flex;flex-direction:column}
+.wcard h3{font-size:19px;margin:0 0 6px}
+.wcard p{margin:0;flex:1;font-size:15px}
+.pop{margin:7px 0 0;font-size:15px;padding:7px 11px;border-radius:8px;background:color-mix(in srgb,#e2a80c 14%,transparent);max-width:70ch}
+.pop b{font-weight:700}
+.pop a,.wl{color:var(--acc);font-weight:600;text-underline-offset:3px}
+.wl{font-size:14px;white-space:nowrap}
+.next .wl{color:#ff8a7e}
+.next .pop{background:rgba(226,168,12,.16)}
+.cut{background:var(--panel)}
+.ch{font-size:22px;margin:22px 0 2px}
+.cut .cp{color:var(--mute);margin:0 0 8px;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child{white-space:nowrap}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0;white-space:normal}.stack td:first-child{font-weight:600}.stack td:last-child{color:var(--mute)}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;color:var(--mute);font-size:14px}
+footer p{margin:0;max-width:70ch}
+#reset{border-color:var(--line);color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 32px));box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .25s;z-index:20}
+#toast.show{transform:translate(-50%,0)}
+#tmsg{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tundo{min-height:40px;padding:0 14px;border-radius:8px;border:0;background:var(--acc);color:#fff;font:600 15px "Figtree",sans-serif;cursor:pointer;flex:none}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+[hidden]{display:none!important}
+.top{padding-bottom:0}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:14px}
+.tabs a{color:var(--spmute);text-decoration:none;font-weight:600;font-size:15px;padding:0 12px;min-height:46px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--spink)}
+.tabs a[aria-current=page]{color:var(--spink);border-bottom-color:#ff6b5e}
+.tabs a:focus-visible{outline:3px solid #ff8a7e;outline-offset:-3px}
+.tl{color:inherit;text-decoration:none}
+.tl:hover{text-decoration:underline;text-underline-offset:3px}
+.next h2 a{color:inherit;text-decoration:none}
+.next h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.cells i.fv{border-radius:50%}
+.page{min-height:60vh}
+.narrow{max-width:860px}
+.how h3,.epw h3{font-size:21px;margin:28px 0 8px}
+.how ul{margin:0;padding-left:22px}
+.how li{margin:7px 0;max-width:72ch}
+.how li b{font-weight:650}
+.how .src{font-size:14px;color:var(--mute)}
+.how a,.epw a.inl{color:var(--acc);font-weight:600;text-underline-offset:3px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.epw .k{color:var(--mute);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.eph{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.epw p{max-width:70ch;margin:0}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.page .btn.sec{color:var(--ink);border:1px solid var(--line);background:var(--bg)}
+.page .btn.sec:hover{border-color:var(--mute)}
+#epw[aria-pressed=true]{background:#34a853;color:#04140a}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:36px}
+.pn a{border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.pn a:hover{border-color:var(--mute)}
+.pn a small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.pn a:last-child{text-align:right}
+</style>
+</head>
+<body>
+<style>
+#st-intro{position:fixed;inset:0;z-index:9999;cursor:pointer;overflow:hidden;transition:opacity .4s}
+#st-intro.out{opacity:0;pointer-events:none}
+#st-intro .scr{position:absolute;inset:0;display:grid;place-items:center;padding:24px}
+#st-intro .scr[hidden]{display:none}
+#st-clai{background:#1F5AA6;color:#fff}
+#st-clai .lk{display:grid;justify-items:center;gap:12px;text-align:center}
+#st-clai img{width:clamp(110px,24vw,170px);height:auto;animation:st-up .55s cubic-bezier(.2,.8,.2,1) both}
+#st-clai .w{font:700 clamp(64px,15vw,128px)/.9 "Chakra Petch",sans-serif;letter-spacing:.05em}
+#st-clai .t{font:600 15px/1.3 Figtree,sans-serif;opacity:.92}
+#st-clai .tile{animation:st-up .55s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box}
+@keyframes st-up{from{transform:translateY(30%);opacity:0}to{transform:none;opacity:1}}
+#st-win{background:#000;color:#fff;text-align:center}
+#st-win .lk{display:grid;justify-items:center;gap:clamp(14px,3vh,26px);max-width:780px}
+#st-win svg{width:clamp(110px,22vw,160px);height:auto}
+#st-win h2{font:400 clamp(26px,6.2vw,56px)/1.3 "Press Start 2P",monospace;margin:0;text-shadow:4px 4px 0 #b3121d}
+#st-win p{margin:0;font:400 clamp(9px,1.5vw,12px)/2.1 "Press Start 2P",monospace;color:#d4d4d4}
+#st-win .st-go{color:#ffc61a;font-size:clamp(11px,1.9vw,15px);animation:st-blink 1.1s steps(1) infinite}
+@keyframes st-blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#st-intro,#st-intro *{animation:none!important;transition:none!important}}
+</style>
+<div id="st-intro" role="dialog" aria-label="Star Trekkin' intro. Press Enter or tap to skip." tabindex="-1">
+  <div class="scr" id="st-clai">
+    <div class="lk">
+      <img src="brand/clai.svg" alt="" onerror="this.onerror=null;this.src='../../brand/clai.svg'">
+      <div class="w">CLAI</div>
+      <div class="t">A Claytone Media Conglomerate company</div>
+    </div>
+  </div>
+  <div class="scr" id="st-win" hidden>
+    <div class="lk">
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="11" y="4" width="1" height="1" fill="#bbb"/><rect x="12" y="5" width="1" height="1" fill="#bbb"/><rect x="13" y="6" width="1" height="1" fill="#bbb"/><rect x="14" y="7" width="1" height="1" fill="#bbb"/>
+        <rect x="20" y="4" width="1" height="1" fill="#bbb"/><rect x="19" y="5" width="1" height="1" fill="#bbb"/><rect x="18" y="6" width="1" height="1" fill="#bbb"/><rect x="17" y="7" width="1" height="1" fill="#bbb"/>
+        <rect x="6" y="8" width="20" height="15" fill="#8a6a44"/><rect x="7" y="9" width="18" height="13" fill="#5d4428"/>
+        <rect x="8" y="10" width="13" height="11" fill="#1f3fa6"/><rect x="22" y="11" width="2" height="2" fill="#d9b04a"/><rect x="22" y="15" width="2" height="2" fill="#d9b04a"/>
+        <rect x="11" y="12" width="2" height="5" fill="#fff"/><rect x="11" y="18" width="2" height="2" fill="#fff"/>
+        <rect x="15" y="12" width="4" height="1" fill="#ffc61a"/><rect x="18" y="13" width="1" height="2" fill="#ffc61a"/><rect x="16" y="15" width="2" height="1" fill="#ffc61a"/><rect x="16" y="16" width="1" height="1" fill="#ffc61a"/><rect x="16" y="18" width="1" height="2" fill="#ffc61a"/>
+        <rect x="8" y="23" width="2" height="2" fill="#5d4428"/><rect x="22" y="23" width="2" height="2" fill="#5d4428"/>
+        <circle cx="16" cy="15" r="13.5" fill="none" stroke="#e0161d" stroke-width="2.6"/><line x1="6.5" y1="5.5" x2="25.5" y2="24.5" stroke="#e0161d" stroke-width="2.6"/>
+      </svg>
+      <h2>WINNERS<br>DON'T USE<br>SPOILERS</h2>
+      <p>EL CHAIRMANTE, CHIEF SCIENCE OFFICER<br>DEPARTMENT OF TEMPORAL INVESTIGATIONS<br>THE TEMPORAL PRIME DIRECTIVE<br>APPROVES THIS MESSAGE</p>
+      <p class="st-go">TAP TO ENGAGE</p>
+    </div>
+  </div>
+</div>
+<header class="band space top">
+  <div class="wrap">
+    <div>
+      <h1>Star Trekkin'</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="stat" aria-live="polite"><b id="cnt">0</b><span id="of"></span><em id="pct">0%</em></div>
+  </div>
+  <nav class="wrap tabs" aria-label="Pages"><a href="#" data-r="list">Watch list</a><a href="#how" data-r="how">How I chose</a><a href="#watch" data-r="watch">Where to watch</a></nav>
+</header>
+
+<section class="band space hero" data-v="list">
+  <div class="wrap">
+    <div>
+      <div id="rib" class="rib" aria-label="Your voyage so far: one mark per episode or film, in story order. Round marks are fan favourites."></div>
+      <p class="lgh">Tap a show to filter the list. Tap any mark to jump to it. Round marks are fan favourites.</p>
+      <div id="legend" class="legend"></div>
+    </div>
+    <article id="next" class="next" aria-live="polite"></article>
+  </div>
+</section>
+<div class="band tools" data-v="list">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search titles, characters, shows…" aria-label="Search the list" autocomplete="off">
+    <button id="hide" class="tg" type="button" aria-pressed="false">Hide watched</button>
+    <button id="favt" class="tg" type="button" aria-pressed="false">Fan favourites only</button>
+    <button id="popt" class="tg" type="button" aria-pressed="false">Pop culture only</button>
+    <button id="clr" class="tg" type="button" hidden>Clear filters</button>
+    <span id="rc"></span>
+  </div>
+</div>
+<main class="band list" data-v="list"><div class="wrap" id="list"></div></main>
+
+<section class="band page how" data-v="how" hidden>
+  <div class="wrap narrow">
+    <h2 class="sh">How I chose</h2>
+    <p class="lede">The full run is about 950 episodes and 14 films. This list keeps 430. Here's the reasoning, then everything that was left out.</p>
+
+    <h3>The two tests</h3>
+    <ul>
+      <li><b>Does anything later depend on it?</b> If a later episode or film builds on it, it matters.</li>
+      <li><b>Is it well liked?</b> Judged against fan and critic consensus.</li>
+      <li>An episode had to pass both. When they clashed, story importance usually won.</li>
+      <li><b>Fan favourites:</b> 30 much-loved episodes fail the first test but are among the best Trek ever made, so they're on the list anyway, marked with round marks on the chart and a Fan favourite tag.</li>
+    </ul>
+
+    <h3>What "matters to the story" means</h3>
+    <ul>
+      <li>It introduces something that comes back: Q, the Borg, Khan, the Mirror Universe.</li>
+      <li>It moves a bigger story forward, like the Xindi war or the Dominion War.</li>
+      <li>It permanently changes a main character: a death, a wedding, someone leaving.</li>
+      <li>It gets a direct sequel later. "The Cage" continues in Discovery's "If Memory Serves"; "The Trouble with Tribbles" returns in "Trials and Tribble-ations".</li>
+      <li>"Planet of the week" stories fail this test, even great ones. Reset-button episodes like "The Visitor" and "Year of Hell" fail by design, since nothing carries forward. That's why the fan favourites exist.</li>
+    </ul>
+
+    <h3>When the rules clashed</h3>
+    <ul>
+      <li><b>Kept despite weak reviews:</b> "Skin of Evil" (Tasha Yar's death sets up "Yesterday's Enterprise"), "Datalore" (introduces Lore), Generations, and Nemesis (Data's death is the foundation of Picard).</li>
+      <li><b>Cut despite mattering:</b> Enterprise's finale, "These Are the Voyages...". It's widely disliked, but it does contain a real canon event: Trip's death. The closest call on the list.</li>
+      <li><b>Alternate-timeline films:</b> Star Trek (2009) stays because it shows Romulus destroyed, which Picard builds on. Into Darkness is cut. Beyond is back as a fan favourite.</li>
+    </ul>
+
+    <h3>How ratings were judged</h3>
+    <ul>
+      <li><b>Older shows:</b> long-standing fan and critic consensus, not an episode-by-episode lookup.</li>
+      <li><b>Newer shows:</b> fan ratings on Episode Hive, compared with the rest of the same season, because modern Trek scores lower across the board.</li>
+      <li><b>Discovery season 4:</b> nearly every episode rated about 5.3 to 6.7, so only the plot-carrying ones stayed. <a class="src" href="https://www.episodehive.com/tv-shows/star-trek-discovery/season-4" target="_blank" rel="noopener">Ratings</a></li>
+      <li><b>Strange New Worlds season 4:</b> a wide spread, from 8.1 for "Valles Marineris" to 4.3 for "Like Chronitons Through the Hourglass", so the bottom half went. Few votes so far, so these are the shakiest cuts. <a class="src" href="https://episodehive.com/tv-shows/star-trek-strange-new-worlds/season-4" target="_blank" rel="noopener">Ratings</a></li>
+    </ul>
+
+    <h3>Serialized shows</h3>
+    <ul>
+      <li>Shows that tell one continuous story are kept nearly whole: Deep Space Nine's final arc, Discovery's first season, Prodigy.</li>
+      <li>Cuts happen only where one line can bridge the gap, like the catch-up note on Picard season 2's finale.</li>
+      <li>Lower Decks goes the other way: its jokes reward knowing Trek more than they move the story, so only episodes that change something stayed.</li>
+    </ul>
+
+    <h3>The order</h3>
+    <ul>
+      <li>In-story order, not release order.</li>
+      <li>Shows that overlap in time take turns by season: Next Generation, then Deep Space Nine, then Voyager.</li>
+      <li>Films sit where their story happens. First Contact is placed in 2373 with the Next Generation crew, though much of it takes place in 2063.</li>
+      <li>Discovery is split in two, because the ship jumps 930 years ahead after season 2.</li>
+      <li>Fan favourites slot in where they happen, usually right after an episode from the same season.</li>
+    </ul>
+
+    <h2 class="sh" style="margin-top:44px">What was cut, and why</h2>
+    <div id="cut"></div>
+  </div>
+</section>
+
+<section class="band page" data-v="watch" hidden>
+  <div class="wrap">
+    <h2 class="sh">Where to watch in Canada</h2>
+    <p class="lede">Every episode page and list row has a <b>Where to watch</b> link that opens JustWatch's Canadian listing for that show or film. JustWatch only lists licensed services, with current prices.</p>
+    <div class="wgrid">
+      <article class="wcard"><h3>Paramount+</h3><p>The streaming home of nearly all Star Trek in Canada: every series except Prodigy, plus the films.</p><a class="go" href="https://www.paramountplus.com/" target="_blank" rel="noopener">Open Paramount+</a></article>
+      <article class="wcard"><h3>Prodigy</h3><p>Not on Paramount+ or Netflix in Canada. It streams on CTV.ca and the CTV app, and both seasons can be bought on Apple TV.</p><a class="go" href="https://www.justwatch.com/ca/search?q=Star%20Trek%3A%20Prodigy" target="_blank" rel="noopener">Check Prodigy options</a></article>
+      <article class="wcard"><h3>Free with ads</h3><p>Pluto TV has a free 24/7 Star Trek channel in Canada showing the Original Series and Next Generation. It's a live channel, so you can't pick episodes.</p><a class="go" href="https://pluto.tv/" target="_blank" rel="noopener">Open Pluto TV</a></article>
+      <article class="wcard"><h3>About YouTube and Vimeo</h3><p>Paramount has sometimes put full episodes on its official YouTube channel for free, but only for a limited time and only in the US. Other full-episode uploads aren't legitimate, so they're not linked here.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band page epw" data-v="ep" hidden><div class="wrap narrow" id="ep"></div></section>
+
+<footer class="band">
+  <div class="wrap">
+    <p id="st">Loading your progress…</p>
+    <button id="reset" class="tg" type="button">Clear all progress</button>
+  </div>
+</footer>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tundo" type="button">Undo</button></div>
+<script>
+{
+const SH={E:["Enterprise","#2a9d8f"],O:["Original Series","#e2a80c"],D:["Discovery","#3b74e0"],S:["Strange New Worlds","#f08a24"],A:["Animated Series","#e8c547"],M:["Movie","#9a97a8"],T:["Next Generation","#d6332b"],N:["Deep Space Nine","#8e5bd6"],V:["Voyager","#34a853"],L:["Lower Decks","#e04594"],P:["Prodigy","#17b2c6"],K:["Picard","#b04a6e"],F:["Starfleet Academy","#74a7ff"],X:["Short Treks","#7d8aa3"]};
+const ORDER="EODSAMTNVLPKFX".split("");
+const ERAS=[{a:1,b:42,name:"22nd century",yrs:"2151–2155",sub:"Enterprise"},{a:43,b:124,name:"23rd century",yrs:"2254–2293",sub:"Pike, Kirk and Spock"},{a:125,b:303,name:"24th century",yrs:"2364–2379",sub:"Next Generation, Deep Space Nine, Voyager"},{a:304,b:371,name:"Turn of the 25th century",yrs:"2380–2401",sub:"Lower Decks, Prodigy, Picard"},{a:372,b:400,name:"32nd century",yrs:"3188–3191",sub:"Discovery and Starfleet Academy"}];
+const D=[
+["E", "S1", "Broken Bow", 2151, "Earth's first warp-5 starship launches; meet Captain Archer's crew"],
+["E", "S1", "The Andorian Incident", 2151, "Introduces Shran and the Andorian–Vulcan feud"],
+["E", "S1", "Cold Front", 2151, "Introduces the Temporal Cold War and Crewman Daniels"],
+["E", "S1", "Shadows of P'Jem", 2152, "Fallout with the Vulcans; Shran returns"],
+["E", "S1", "Shockwave", 2152, "Temporal Cold War cliffhanger"],
+["E", "S2", "Shockwave, Part II", 2152, "Resolves the cliffhanger"],
+["E", "S2", "Minefield", 2152, "Humanity's first run-in with the Romulans"],
+["E", "S2", "Cease Fire", 2152, "Archer brokers an Andorian–Vulcan truce"],
+["E", "S2", "Regeneration", 2153, "Frozen Borg drones (from the movie First Contact) wake up in the Arctic"],
+["E", "S2", "The Expanse", 2153, "A Xindi attack on Earth launches the season 3 mission"],
+["E", "S3", "The Xindi", 2153, "Into the Delphic Expanse to find who attacked Earth"],
+["E", "S3", "Anomaly", 2153, "Expanse dangers; Archer takes a harder line"],
+["E", "S3", "The Shipment", 2153, "A Xindi family shows the other side of the conflict"],
+["E", "S3", "Twilight", 2153, "Archer loses his memory; T'Pol cares for him for years"],
+["E", "S3", "Similitude", 2153, "A short-lived clone saves Trip; Trip and T'Pol grow closer"],
+["E", "S3", "Proving Ground", 2154, "Shran shows up during a Xindi weapon test"],
+["E", "S3", "Stratagem", 2154, "Tricking the Xindi weapon designer, Degra"],
+["E", "S3", "Harbinger", 2154, "The Sphere-Builders come into view; Trip and T'Pol get together"],
+["E", "S3", "Hatchery", 2154, "Archer's strange obsession with Xindi eggs"],
+["E", "S3", "Azati Prime", 2154, "Archer's mission to destroy the weapon"],
+["E", "S3", "Damage", 2154, "Archer crosses a moral line to save Earth"],
+["E", "S3", "The Forgotten", 2154, "Trip grieves his sister; building trust with the Xindi"],
+["E", "S3", "E²", 2154, "The crew meets its own descendants"],
+["E", "S3", "The Council", 2154, "Archer pleads his case to the Xindi council"],
+["E", "S3", "Countdown", 2154, "The weapon launches"],
+["E", "S3", "Zero Hour", 2154, "Xindi story finale"],
+["E", "S4", "Home", 2154, "Back on Earth; fear of aliens is growing"],
+["E", "S4", "Borderland", 2154, "Arik Soong (ancestor of Data's creator) and the genetically engineered Augments"],
+["E", "S4", "Cold Station 12", 2154, "Augments raid a stash of genetic samples"],
+["E", "S4", "The Augments", 2154, "The Augment trilogy ends; Soong turns to building machines"],
+["E", "S4", "The Forge", 2154, "An embassy bombing exposes a corrupt Vulcan government"],
+["E", "S4", "Awakening", 2154, "Archer carries the spirit (katra) of Surak"],
+["E", "S4", "Kir'Shara", 2154, "Vulcan becomes the society later shows know"],
+["E", "S4", "Babel One", 2154, "The Romulans try to start a war between Andorians and Tellarites"],
+["E", "S4", "United", 2154, "Rival species learn to work together, a seed of the Federation"],
+["E", "S4", "The Aenar", 2154, "Stopping the Romulan drone ship"],
+["E", "S4", "Affliction", 2154, "Why some Klingons look human in the Original Series"],
+["E", "S4", "Divergence", 2154, "The Klingon Augment virus story ends"],
+["E", "S4", "In a Mirror, Darkly", 2155, "Mirror Universe crew finds a ship from the future (pays off The Original Series' 'The Tholian Web')"],
+["E", "S4", "In a Mirror, Darkly, Part II", 2155, "Mirror Universe two-parter ends"],
+["E", "S4", "Demons", 2155, "Anti-alien group Terra Prime threatens the new alliance"],
+["E", "S4", "Terra Prime", 2155, "Archer's speech starts the path to the Federation"],
+["O", "Pilot", "The Cage", 2254, "Unaired pilot: Captain Pike, Number One, Spock and Talos IV"],
+["D", "S1", "The Vulcan Hello", 2256, "Michael Burnham, and the start of the Klingon war"],
+["D", "S1", "Battle at the Binary Stars", 2256, "Captain Georgiou falls; Burnham's mutiny"],
+["D", "S1", "Context Is for Kings", 2256, "Burnham joins Discovery; Captain Lorca and the spore drive"],
+["D", "S1", "The Butcher's Knife Cares Not for the Lamb's Cry", 2256, "The tardigrade and the spore drive"],
+["D", "S1", "Choose Your Pain", 2256, "Lorca captured with Harry Mudd; Stamets links with the spore drive"],
+["D", "S1", "Lethe", 2256, "Burnham's bond with Sarek; Admiral Cornwell captured"],
+["D", "S1", "Magic to Make the Sanest Man Go Mad", 2256, "Harry Mudd traps the ship in a time loop"],
+["D", "S1", "Si Vis Pacem, Para Bellum", 2256, "Saru on the planet Pahvo; Tyler and L'Rell"],
+["D", "S1", "Into the Forest I Go", 2256, "The spore drive turns the war; a jump into the unknown"],
+["D", "S1", "Despite Yourself", 2256, "Trapped in the Mirror Universe"],
+["D", "S1", "The Wolf Inside", 2256, "Tyler's true identity"],
+["D", "S1", "Vaulting Ambition", 2257, "A big twist about Lorca; Emperor Georgiou"],
+["D", "S1", "What's Past Is Prologue", 2257, "Escape from the Mirror Universe"],
+["D", "S1", "The War Without, The War Within", 2257, "Home nine months later, and losing the war"],
+["D", "S1", "Will You Take My Hand?", 2257, "The Klingon war ends; the Enterprise arrives"],
+["D", "S2", "Brother", 2257, "Captain Pike takes command; mysterious red signals"],
+["D", "S2", "New Eden", 2257, "A signal leads to humans taken from Earth long ago"],
+["D", "S2", "An Obol for Charon", 2257, "A dying sphere's data; Saru's Kelpien biology changes"],
+["D", "S2", "Saints of Imperfection", 2257, "Culber returns; Section 31 enters the story"],
+["D", "S2", "The Sound of Thunder", 2257, "Saru's homeworld and the truth about the Ba'ul"],
+["D", "S2", "Light and Shadows", 2257, "Burnham finds Spock"],
+["D", "S2", "If Memory Serves", 2257, "Return to Talos IV, picking up from 'The Cage'"],
+["D", "S2", "Project Daedalus", 2257, "The rogue AI called Control is revealed"],
+["D", "S2", "The Red Angel", 2257, "A trap to catch the Red Angel"],
+["D", "S2", "Perpetual Infinity", 2257, "Who the Red Angel really is"],
+["D", "S2", "Through the Valley of Shadows", 2257, "Pike sees his own future (key to Strange New Worlds)"],
+["D", "S2", "Such Sweet Sorrow", 2257, "Preparing for a one-way trip"],
+["D", "S2", "Such Sweet Sorrow, Part 2", 2257, "Discovery leaps 930 years ahead; its story picks up again with That Hope Is You, Part 1"],
+["S", "S1", "Strange New Worlds", 2259, "Pike's Enterprise begins; a first-contact mission"],
+["S", "S1", "Children of the Comet", 2259, "Cadet Uhura finds her place"],
+["S", "S1", "Ghosts of Illyria", 2259, "Number One's secret"],
+["S", "S1", "Memento Mori", 2259, "First Gorn battle; La'An's past"],
+["S", "S1", "Spock Amok", 2259, "Spock and T'Pring's relationship (a comedy)"],
+["S", "S1", "Lift Us Where Suffering Cannot Reach", 2259, "Pike and Captain Batel; a hard moral choice"],
+["S", "S1", "The Serene Squall", 2259, "Space pirates with a link to Spock's family; Spock and Chapel"],
+["S", "S1", "All Those Who Wander", 2259, "Gorn hatchlings; a crew member dies"],
+["S", "S1", "A Quality of Mercy", 2259, "Future Pike shows what avoiding his fate would cost"],
+["S", "S2", "The Broken Circle", 2259, "Spock leads a rogue mission; scars of the Klingon war"],
+["S", "S2", "Ad Astra per Aspera", 2259, "Number One on trial"],
+["S", "S2", "Tomorrow and Tomorrow and Tomorrow", 2259, "La'An travels to the 21st century with an alternate Kirk"],
+["S", "S2", "Charades", 2260, "Spock is turned fully human; Spock and Chapel"],
+["S", "S2", "Lost in Translation", 2260, "Lt. James T. Kirk visits his brother Sam"],
+["S", "S2", "Those Old Scientists", 2260, "Crossover with the animated Lower Decks crew (no need to have seen it)"],
+["S", "S2", "Under the Cloak of War", 2260, "Dr. M'Benga's Klingon war past"],
+["S", "S2", "Subspace Rhapsody", 2260, "The musical episode; Spock and Chapel"],
+["S", "S2", "Hegemony", 2260, "The Gorn attack a colony; cliffhanger"],
+["S", "S3", "Hegemony, Part II", 2260, "Rescuing colonists from the Gorn"],
+["S", "S3", "Shuttle to Kenfori", 2260, "Pike and M'Benga search for a cure for Batel"],
+["S", "S3", "A Space Adventure Hour", 2260, "La'An tests a prototype holodeck"],
+["S", "S3", "Through the Lens of Time", 2261, "A Vezda creature possesses Dr. Gamble"],
+["S", "S3", "The Sehlat Who Ate Its Tail", 2261, "Kirk takes the chair as acting captain"],
+["S", "S3", "Terrarium", 2261, "Ortegas stranded with a Gorn; the Metrons return"],
+["S", "S3", "New Life and New Civilizations", 2261, "Finale: the Vezda; Pike and Batel's goodbye"],
+["S", "S4", "Valles Marineris", 2261, "A solar storm strands the Enterprise in the age of dinosaurs"],
+["S", "S4", "The Griffin Incident", 2261, "Kirk, Spock and La'An board a lost Starfleet ship"],
+["S", "S4", "Off-Hour", 2261, "A slipstream threatens the ship; Chapel asks to stay aboard"],
+["S", "S4", "Orders of Magnitude", 2262, "An admiral commandeers the Enterprise"],
+["S", "S4", "Tomorrow's Enterprise", 2262, "Finale: young and older Uhura repair the timeline"],
+["O", "S1", "Where No Man Has Gone Before", 2265, "Kirk's crew; Gary Mitchell gains godlike powers"],
+["O", "S1", "The Naked Time", 2266, "A virus strips away inhibitions; Chapel's feelings for Spock"],
+["O", "S1", "The Menagerie, Part I", 2266, "Spock risks his career for the injured Captain Pike"],
+["O", "S1", "The Menagerie, Part II", 2266, "Pike's fate (wraps around 'The Cage')"],
+["O", "S1", "Balance of Terror", 2266, "First look at the Romulans, who resemble Vulcans"],
+["O", "S1", "Arena", 2266, "Kirk vs. a Gorn captain; the Metrons"],
+["O", "S1", "Tomorrow Is Yesterday", 2266, "Slingshot time travel to 1969 (used again in Star Trek IV)"],
+["O", "S1", "Space Seed", 2266, "Introduces Khan (sequel: The Wrath of Khan)"],
+["O", "S1", "Errand of Mercy", 2266, "The Klingons debut; the Organian Peace Treaty"],
+["O", "S1", "The City on the Edge of Forever", 2266, "The Guardian of Forever; Kirk must let history happen"],
+["O", "S2", "Amok Time", 2267, "Vulcan, pon farr, T'Pring and T'Pau"],
+["O", "S2", "Mirror, Mirror", 2267, "The Mirror Universe is born"],
+["O", "S2", "Metamorphosis", 2267, "Zefram Cochrane, inventor of warp drive"],
+["O", "S2", "Journey to Babel", 2267, "Spock's parents Sarek and Amanda; Andorians and Tellarites"],
+["O", "S2", "The Trouble with Tribbles", 2267, "Tribbles and Klingons (Deep Space Nine revisits it)"],
+["O", "S3", "The Enterprise Incident", 2268, "Kirk and Spock steal a Romulan cloaking device"],
+["O", "S3", "Day of the Dove", 2268, "Kang's Klingons and an alien that feeds on hate"],
+["O", "S3", "The Tholian Web", 2268, "Kirk lost between universes; the USS Defiant vanishes"],
+["A", "S1", "Yesteryear", 2269, "Young Spock's childhood on Vulcan"],
+["M", "1982 film", "Star Trek II: The Wrath of Khan", 2285, "Khan returns; Spock's sacrifice"],
+["M", "1984 film", "Star Trek III: The Search for Spock", 2285, "The crew risks everything to bring Spock back"],
+["M", "1986 film", "Star Trek IV: The Voyage Home", 2286, "Saving whales in 1986 San Francisco"],
+["M", "1991 film", "Star Trek VI: The Undiscovered Country", 2293, "Peace with the Klingons; the original crew's farewell"],
+["T", "S1", "Encounter at Farpoint", 2364, "Picard's crew meets Q, who puts humanity on trial"],
+["T", "S1", "Where No One Has Gone Before", 2364, "The Traveler sees something special in Wesley"],
+["T", "S1", "Datalore", 2364, "Data's brother, Lore"],
+["T", "S1", "Heart of Glory", 2364, "Worf's Klingon roots"],
+["T", "S1", "Skin of Evil", 2364, "Tasha Yar's death (kept for that reason)"],
+["T", "S1", "The Neutral Zone", 2364, "The Romulans return after decades in hiding"],
+["T", "S2", "Elementary, Dear Data", 2365, "A holodeck Moriarty becomes self-aware"],
+["T", "S2", "The Measure of a Man", 2365, "Is Data a person or property?"],
+["T", "S2", "Q Who", 2365, "Q introduces the Borg"],
+["T", "S2", "The Emissary", 2365, "K'Ehleyr, mother of Worf's son"],
+["T", "S3", "The Defector", 2366, "A Romulan defector warns of an attack"],
+["T", "S3", "Déjà Q", 2366, "Q is stripped of his powers"],
+["T", "S3", "Yesterday's Enterprise", 2366, "A changed timeline; Tasha Yar's fate"],
+["T", "S3", "The Offspring", 2366, "Data builds a daughter, Lal"],
+["T", "S3", "Sins of the Father", 2366, "Worf takes the blame to protect the Klingon Empire"],
+["T", "S3", "Hollow Pursuits", 2366, "Meet Reg Barclay (important to Voyager later)"],
+["T", "S3", "Sarek", 2366, "Spock's father Sarek's failing mind"],
+["T", "S3", "The Best of Both Worlds", 2366, "The Borg take Picard"],
+["T", "S4", "The Best of Both Worlds, Part II", 2367, "Wolf 359 and Picard's rescue (Sisko's backstory)"],
+["T", "S4", "Family", 2367, "Picard heals at his family's vineyard"],
+["T", "S4", "Brothers", 2367, "Data meets his creator, Dr. Soong; the emotion chip"],
+["T", "S4", "Reunion", 2367, "K'Ehleyr's death; Worf learns he has a son, Alexander"],
+["T", "S4", "Data's Day", 2367, "O'Brien and Keiko's wedding"],
+["T", "S4", "The Wounded", 2367, "The Cardassians; O'Brien's war past"],
+["T", "S4", "The Host", 2367, "Introduces the Trill (key to Deep Space Nine's Dax)"],
+["T", "S4", "The Mind's Eye", 2367, "Romulans brainwash Geordi"],
+["T", "S4", "Redemption", 2367, "The Klingon civil war begins"],
+["T", "S5", "Redemption II", 2368, "The Klingon civil war ends; Sela's secret"],
+["T", "S5", "Darmok", 2368, "Aliens who speak only in metaphor"],
+["T", "S5", "Ensign Ro", 2368, "Ro Laren and the Bajorans (sets up Deep Space Nine)"],
+["T", "S5", "Unification I", 2368, "Spock goes missing on Romulus"],
+["T", "S5", "Unification II", 2368, "Spock's mission to reunite Vulcans and Romulans"],
+["T", "S5", "The First Duty", 2368, "Wesley's Academy squadron covers up an accident (Nick Locarno returns in Lower Decks)"],
+["T", "S5", "I, Borg", 2368, "A Borg named Hugh becomes an individual (returns in Picard)"],
+["T", "S5", "The Inner Light", 2368, "Picard lives a whole lifetime in minutes, and keeps the flute"],
+["T", "S5", "Time's Arrow", 2368, "Data's head turns up in 1890s San Francisco"],
+["T", "S6", "Time's Arrow, Part II", 2369, "Mark Twain; how Picard and Guinan first met"],
+["T", "S6", "Relics", 2369, "Scotty is rescued after 75 years"],
+["T", "S6", "Chain of Command, Part I", 2369, "Picard's secret mission into Cardassian space"],
+["T", "S6", "Chain of Command, Part II", 2369, "“There are four lights!”"],
+["T", "S6", "Ship in a Bottle", 2369, "Moriarty returns"],
+["T", "S6", "Face of the Enemy", 2369, "Troi undercover as a Romulan officer"],
+["T", "S6", "Tapestry", 2369, "Q shows Picard who he'd be without the risks he took"],
+["T", "S6", "The Chase", 2369, "Why so many aliens look human"],
+["T", "S6", "Rightful Heir", 2369, "A clone of Kahless becomes Klingon emperor"],
+["T", "S6", "Second Chances", 2369, "Riker's transporter double, Thomas Riker"],
+["T", "S6", "Descent", 2369, "The Borg return, changed"],
+["N", "S1", "Emissary", 2369, "Sisko, the wormhole and the Prophets"],
+["N", "S1", "Past Prologue", 2369, "Meet Garak; Kira's past"],
+["N", "S1", "Dax", 2369, "How a joined Trill works"],
+["N", "S1", "The Nagus", 2369, "The Ferengi Grand Nagus; Quark's family"],
+["N", "S1", "Vortex", 2369, "Odo's first clue about his people"],
+["N", "S1", "Battle Lines", 2369, "Kai Opaka stays behind in the Gamma Quadrant"],
+["N", "S1", "Duet", 2369, "A Cardassian accused of war crimes"],
+["N", "S1", "In the Hands of the Prophets", 2369, "Vedek Winn and Bajoran religious politics"],
+["T", "S7", "Descent, Part II", 2370, "Lore's last stand"],
+["T", "S7", "Inheritance", 2370, "Data meets his 'mother'"],
+["T", "S7", "Parallels", 2370, "Worf slips between realities; Worf and Troi"],
+["T", "S7", "The Pegasus", 2370, "Riker's buried secret"],
+["T", "S7", "Lower Decks", 2370, "Junior officers; Ensign Sito"],
+["T", "S7", "Preemptive Strike", 2370, "Ro Laren and the Maquis"],
+["T", "S7", "All Good Things...", 2370, "Q's final test; series finale"],
+["N", "S2", "The Homecoming", 2370, "Bajoran hero Li Nalas; the Circle (3-parter)"],
+["N", "S2", "The Circle", 2370, "Bajoran three-parter continues"],
+["N", "S2", "The Siege", 2370, "Bajoran three-parter ends"],
+["N", "S2", "Cardassians", 2370, "Garak and Dukat clash over a Cardassian orphan"],
+["N", "S2", "Rules of Acquisition", 2370, "First mention of the Dominion"],
+["N", "S2", "Necessary Evil", 2370, "Odo's first case, during the Occupation"],
+["N", "S2", "The Alternate", 2370, "The scientist who found Odo"],
+["N", "S2", "Blood Oath", 2370, "Original Series Klingons Kor, Kang and Koloth return"],
+["N", "S2", "The Maquis, Part I", 2370, "Introduces the Maquis (sets up Voyager)"],
+["N", "S2", "The Maquis, Part II", 2370, "Sisko vs. the Maquis"],
+["N", "S2", "The Wire", 2370, "Garak's past in the Obsidian Order"],
+["N", "S2", "Crossover", 2370, "The Mirror Universe a century after Kirk"],
+["N", "S2", "The Collaborator", 2370, "Winn's rise to Kai"],
+["N", "S2", "The Jem'Hadar", 2370, "The Dominion's soldiers arrive"],
+["M", "1994 film", "Star Trek Generations", 2371, "Kirk meets Picard; the Enterprise-D is lost (kept despite mixed reviews)"],
+["N", "S3", "The Search, Part I", 2371, "The USS Defiant arrives; Odo finds his people"],
+["N", "S3", "The Search, Part II", 2371, "The Founders' secret"],
+["N", "S3", "Defiant", 2371, "Thomas Riker steals the Defiant"],
+["N", "S3", "Past Tense, Part I", 2371, "Sisko stranded in 2024 San Francisco"],
+["N", "S3", "Past Tense, Part II", 2371, "The Bell Riots"],
+["N", "S3", "Life Support", 2371, "Kira and Bareil"],
+["N", "S3", "Heart of Stone", 2371, "Nog decides to join Starfleet"],
+["N", "S3", "Through the Looking Glass", 2371, "The Mirror Universe recruits Sisko"],
+["N", "S3", "Improbable Cause", 2371, "Garak's past catches up with him"],
+["N", "S3", "The Die Is Cast", 2371, "A strike on the Founders' homeworld"],
+["N", "S3", "The Adversary", 2371, "A changeling aboard the Defiant"],
+["V", "S1", "Caretaker", 2371, "Voyager and a Maquis crew are stranded 70,000 light-years from home"],
+["V", "S1", "State of Flux", 2371, "A traitor aboard"],
+["N", "S4", "The Way of the Warrior", 2372, "Worf joins DS9; war with the Klingons"],
+["N", "S4", "Indiscretion", 2372, "Kira and Dukat; Dukat's daughter Ziyal"],
+["N", "S4", "Homefront", 2372, "Changeling fears on Earth; Sisko's father"],
+["N", "S4", "Paradise Lost", 2372, "A Starfleet coup attempt"],
+["N", "S4", "Return to Grace", 2372, "Dukat's fall from power"],
+["N", "S4", "Accession", 2372, "A rival claims to be the Emissary"],
+["N", "S4", "Shattered Mirror", 2372, "Mirror Universe battle; Sisko's mirror wife"],
+["N", "S4", "For the Cause", 2372, "A Maquis traitor"],
+["N", "S4", "To the Death", 2372, "The Jem'Hadar code; meet Weyoun"],
+["N", "S4", "Broken Link", 2372, "Odo faces his people's judgment"],
+["V", "S2", "Maneuvers", 2372, "Seska and the Kazon strike"],
+["V", "S2", "Meld", 2372, "Tuvok mind-melds with a killer"],
+["V", "S2", "Death Wish", 2372, "A Q who wants to die"],
+["V", "S2", "Deadlock", 2372, "Voyager is duplicated"],
+["V", "S2", "Basics, Part I", 2372, "The Kazon take Voyager"],
+["N", "S5", "Apocalypse Rising", 2373, "Hunting a changeling in the Klingon Empire"],
+["N", "S5", "The Assignment", 2373, "A Pah-wraith possesses Keiko"],
+["N", "S5", "Trials and Tribble-ations", 2373, "The DS9 crew goes inside 'The Trouble with Tribbles'"],
+["N", "S5", "Rapture", 2373, "Sisko's visions; the lost city of B'hala"],
+["N", "S5", "The Begotten", 2373, "Odo raises a baby changeling"],
+["N", "S5", "For the Uniform", 2373, "Sisko vs. Eddington"],
+["N", "S5", "In Purgatory's Shadow", 2373, "A Dominion prison camp"],
+["N", "S5", "By Inferno's Light", 2373, "Cardassia joins the Dominion"],
+["N", "S5", "Doctor Bashir, I Presume", 2373, "Bashir's secret"],
+["N", "S5", "Soldiers of the Empire", 2373, "Worf and General Martok"],
+["N", "S5", "Blaze of Glory", 2373, "Eddington's last stand"],
+["N", "S5", "Call to Arms", 2373, "The Dominion War begins"],
+["M", "1996 film", "Star Trek: First Contact", 2373, "The Borg Queen; Zefram Cochrane's first warp flight in 2063"],
+["V", "S3", "Basics, Part II", 2373, "Retaking Voyager"],
+["V", "S3", "Flashback", 2373, "Tuvok's memories of serving under Sulu (Star Trek VI)"],
+["V", "S3", "Future's End", 2373, "Voyager in 1996 Los Angeles"],
+["V", "S3", "Future's End, Part II", 2373, "The Doctor gets his mobile emitter"],
+["V", "S3", "Blood Fever", 2373, "B'Elanna's pon farr; first sign of the Borg"],
+["V", "S3", "Unity", 2373, "Ex-Borg survivors"],
+["V", "S3", "Scorpion", 2373, "The Borg vs. Species 8472"],
+["N", "S6", "A Time to Stand", 2374, "The Dominion holds DS9 (6-part arc)"],
+["N", "S6", "Rocks and Shoals", 2374, "Stranded with the Jem'Hadar; Kira's doubts"],
+["N", "S6", "Behind the Lines", 2374, "Odo is tempted by the Founder"],
+["N", "S6", "Favor the Bold", 2374, "The plan to retake the station"],
+["N", "S6", "Sacrifice of Angels", 2374, "The battle for DS9"],
+["N", "S6", "You Are Cordially Invited", 2374, "Worf and Dax's wedding"],
+["N", "S6", "Waltz", 2374, "Sisko and Dukat stranded together"],
+["N", "S6", "Far Beyond the Stars", 2374, "Sisko's vision of a 1950s sci-fi writer"],
+["N", "S6", "Inquisition", 2374, "Section 31 debuts"],
+["N", "S6", "In the Pale Moonlight", 2374, "How the Romulans joined the war"],
+["N", "S6", "His Way", 2374, "Odo and Kira"],
+["N", "S6", "The Reckoning", 2374, "The Prophets vs. the Pah-wraiths"],
+["N", "S6", "Tears of the Prophets", 2374, "A major loss; Sisko leaves"],
+["V", "S4", "Scorpion, Part II", 2374, "Seven of Nine joins the crew"],
+["V", "S4", "The Gift", 2374, "Kes leaves; Seven's first steps"],
+["V", "S4", "The Raven", 2374, "Seven's childhood"],
+["V", "S4", "Message in a Bottle", 2374, "Starfleet learns Voyager survived"],
+["V", "S4", "Hunters", 2374, "Letters from home; the Hirogen"],
+["V", "S4", "Prey", 2374, "Species 8472 and the Hirogen"],
+["V", "S4", "The Killing Game", 2374, "The Hirogen turn the holodecks into WWII"],
+["V", "S4", "The Killing Game, Part II", 2374, "The holodeck war ends"],
+["V", "S4", "The Omega Directive", 2374, "Starfleet's most secret order"],
+["V", "S4", "Hope and Fear", 2374, "A message of hope proves to be a trap"],
+["N", "S7", "Image in the Sand", 2375, "Sisko's origins; meet Ezri Dax"],
+["N", "S7", "Shadows and Symbols", 2375, "Sisko returns"],
+["N", "S7", "Afterimage", 2375, "Ezri decides to stay"],
+["N", "S7", "The Siege of AR-558", 2375, "Nog on the front lines"],
+["N", "S7", "It's Only a Paper Moon", 2375, "Nog recovers with Vic's help"],
+["N", "S7", "Inter Arma Enim Silent Leges", 2375, "Section 31 targets a Romulan leader"],
+["N", "S7", "Penumbra", 2375, "Final arc, part 1 of 9"],
+["N", "S7", "'Til Death Do Us Part", 2375, "Final arc, part 2 of 9"],
+["N", "S7", "Strange Bedfellows", 2375, "Final arc, part 3 of 9"],
+["N", "S7", "The Changing Face of Evil", 2375, "Final arc, part 4 of 9"],
+["N", "S7", "When It Rains...", 2375, "Final arc, part 5 of 9"],
+["N", "S7", "Tacking Into the Wind", 2375, "Final arc, part 6 of 9"],
+["N", "S7", "Extreme Measures", 2375, "Final arc, part 7 of 9"],
+["N", "S7", "The Dogs of War", 2375, "Final arc, part 8 of 9"],
+["N", "S7", "What You Leave Behind", 2375, "Series finale: the Dominion War ends"],
+["V", "S5", "In the Flesh", 2375, "Species 8472 disguised as Starfleet"],
+["V", "S5", "Dark Frontier", 2375, "Seven and the Borg Queen (feature-length)"],
+["V", "S5", "Equinox", 2375, "A rogue Starfleet ship"],
+["V", "S6", "Equinox, Part II", 2376, "Janeway vs. Captain Ransom"],
+["V", "S6", "Survival Instinct", 2376, "Seven's past as a drone"],
+["V", "S6", "Pathfinder", 2376, "Barclay works to contact Voyager"],
+["V", "S6", "Collective", 2376, "Borg children, including Icheb"],
+["V", "S6", "Unimatrix Zero", 2376, "A Borg resistance"],
+["V", "S7", "Unimatrix Zero, Part II", 2377, "The Borg resistance story ends"],
+["V", "S7", "Imperfection", 2377, "Icheb saves Seven"],
+["V", "S7", "Drive", 2377, "Tom and B'Elanna marry"],
+["V", "S7", "Flesh and Blood", 2377, "Holograms fight for freedom (feature-length)"],
+["V", "S7", "Author, Author", 2378, "The Doctor's rights as a hologram"],
+["V", "S7", "Homestead", 2378, "Neelix's goodbye"],
+["V", "S7", "Endgame", 2378, "Admiral Janeway's plan to get home; series finale"],
+["M", "2002 film", "Star Trek: Nemesis", 2379, "Riker and Troi wed; Data's sacrifice (kept despite weak reviews, because Picard builds on it)"],
+["L", "S1", "Second Contact", 2380, "Meet the junior officers of the USS Cerritos"],
+["L", "S1", "No Small Parts", 2380, "The Pakleds attack; Riker and the Titan"],
+["L", "S2", "wej Duj", 2381, "One day aboard three ships: Starfleet, Klingon and Vulcan"],
+["L", "S2", "First First Contact", 2381, "A first-contact mission; Captain Freeman is arrested"],
+["L", "S3", "Hear All, Trust Nothing", 2381, "The crew visits Deep Space Nine"],
+["L", "S3", "The Stars at Night", 2381, "Season finale vs. automated starships"],
+["L", "S4", "The Inner Fight", 2381, "Mariner's past; a mysterious ship attacker"],
+["L", "S4", "Old Friends, New Planets", 2381, "Nick Locarno (from Next Generation's 'The First Duty') returns"],
+["L", "S5", "Fissure Quest", 2381, "Cracks in the multiverse; an alternate Harry Kim"],
+["L", "S5", "The New Next Generation", 2381, "Series finale"],
+["P", "S1", "Lost & Found (Parts 1 & 2)", 2383, "Kids find the abandoned USS Protostar and a hologram of Janeway"],
+["P", "S1", "Kobayashi", 2383, "Dal tries the no-win test with holographic Trek legends"],
+["P", "S1", "Time Amok", 2383, "A time fracture scatters the crew"],
+["P", "S1", "A Moral Star, Part 1", 2383, "Showdown with the Diviner (Prodigy is one continuous story)"],
+["P", "S1", "A Moral Star, Part 2", 2383, "Continuous main story"],
+["P", "S1", "Asylum", 2384, "Continuous main story"],
+["P", "S1", "Let Sleeping Borg Lie", 2384, "A Borg cube; Zero's past"],
+["P", "S1", "All the World's a Stage", 2384, "Continuous main story"],
+["P", "S1", "Crossroads", 2384, "Continuous main story"],
+["P", "S1", "Masquerade", 2384, "Continuous main story"],
+["P", "S1", "Preludes", 2384, "Continuous main story"],
+["P", "S1", "Ghost in the Machine", 2384, "Continuous main story"],
+["P", "S1", "Mindwalk", 2384, "Continuous main story"],
+["P", "S1", "Supernova, Part 1", 2384, "Season 1 finale"],
+["P", "S1", "Supernova, Part 2", 2384, "Season 1 finale, concluded"],
+["P", "S2", "Into the Breach, Part I", 2384, "Season 2 begins: the search for Chakotay"],
+["P", "S2", "Into the Breach, Part II", 2384, "Continuous main story"],
+["P", "S2", "Who Saves the Saviors", 2384, "Continuous main story"],
+["P", "S2", "Temporal Mechanics 101", 2384, "Continuous main story"],
+["P", "S2", "Observer's Paradox", 2384, "Continuous main story"],
+["P", "S2", "Imposter Syndrome", 2384, "Continuous main story"],
+["P", "S2", "Is There in Beauty No Truth?", 2384, "Continuous main story"],
+["P", "S2", "The Devourer of All Things, Part I", 2385, "Continuous main story"],
+["P", "S2", "The Devourer of All Things, Part II", 2385, "Continuous main story"],
+["P", "S2", "Last Flight of the Protostar, Part I", 2385, "Continuous main story"],
+["P", "S2", "Last Flight of the Protostar, Part II", 2385, "Continuous main story"],
+["P", "S2", "Cracked Mirror", 2385, "Continuous main story"],
+["P", "S2", "Ascension, Part I", 2385, "Continuous main story"],
+["P", "S2", "Ascension, Part II", 2385, "Continuous main story"],
+["P", "S2", "Brink", 2385, "Continuous main story"],
+["P", "S2", "Touch of Grey", 2385, "Continuous main story"],
+["P", "S2", "Ouroboros, Part I", 2385, "Series finale, part 1"],
+["P", "S2", "Ouroboros, Part II", 2385, "Series finale"],
+["M", "2009 film", "Star Trek (2009)", 2387, "Romulus is destroyed and old Spock lands in an alternate timeline (sets up Picard)"],
+["K", "S1", "Remembrance", 2399, "Retired Picard meets Dahj, a mysterious young woman"],
+["K", "S1", "Maps and Legends", 2399, "A secret Romulan plot"],
+["K", "S1", "The End Is the Beginning", 2399, "Picard's new crew; a captured Borg cube"],
+["K", "S1", "Absolute Candor", 2399, "Elnor and Picard's Romulan past"],
+["K", "S1", "Stardust City Rag", 2399, "Seven of Nine returns"],
+["K", "S1", "The Impossible Box", 2399, "Soji's truth; Hugh"],
+["K", "S1", "Nepenthe", 2399, "Riker and Troi's family"],
+["K", "S1", "Broken Pieces", 2399, "Why the Romulans fear synthetic life"],
+["K", "S1", "Et in Arcadia Ego, Part 1", 2399, "The synthetics' homeworld"],
+["K", "S1", "Et in Arcadia Ego, Part 2", 2399, "Picard says goodbye to Data"],
+["K", "S2", "The Star Gazer", 2401, "The Borg Queen and Q return"],
+["K", "S2", "Penance", 2401, "Q's nightmare alternate reality"],
+["K", "S2", "Assimilation", 2401, "The crew lands in 2024 Los Angeles"],
+["K", "S2", "Farewell", 2401, "Q's goodbye. Skipped eps 4–9: Jurati merges with the Borg Queen, and Adam Soong tries to stop the Europa mission"],
+["K", "S3", "The Next Generation", 2401, "Beverly's distress call reunites Picard and Riker"],
+["K", "S3", "Disengage", 2401, "Picard meets Jack Crusher; Worf and Raffi"],
+["K", "S3", "Seventeen Seconds", 2401, "The Titan under attack"],
+["K", "S3", "No Win Scenario", 2401, "Picard and Jack; trapped in a nebula"],
+["K", "S3", "Imposters", 2401, "Ro Laren returns; a changeling conspiracy"],
+["K", "S3", "The Bounty", 2401, "Daystrom Station; Geordi's family"],
+["K", "S3", "Dominion", 2401, "Vadic's revenge"],
+["K", "S3", "Surrender", 2401, "Data fights to be himself"],
+["K", "S3", "Võx", 2401, "The Borg's final plan; Frontier Day"],
+["K", "S3", "The Last Generation", 2401, "The Next Generation crew's final mission"],
+["D", "S3", "That Hope Is You, Part 1", 3188, "Burnham lands 930 years in the future; the Burn"],
+["D", "S3", "Far from Home", 3188, "Discovery crash-lands; Saru takes charge"],
+["D", "S3", "People of Earth", 3188, "Earth has left the Federation; Adira joins"],
+["D", "S3", "Forget Me Not", 3189, "Adira's Trill memories; the crew heals"],
+["D", "S3", "Die Trying", 3189, "Finding what's left of the Federation"],
+["D", "S3", "Unification III", 3189, "Vulcans and Romulans now share Ni'Var"],
+["D", "S3", "Su'Kal", 3189, "The cause of the Burn"],
+["D", "S3", "There Is a Tide...", 3189, "The Emerald Chain seizes Discovery"],
+["D", "S3", "That Hope Is You, Part 2", 3189, "Burnham becomes captain"],
+["D", "S4", "Kobayashi Maru", 3189, "A cosmic anomaly destroys Book's homeworld"],
+["D", "S4", "...But to Connect", 3190, "Federation summit; Zora's rights as an AI. Skipped eps 2–6: Tilly leaves to teach at Starfleet Academy"],
+["D", "S4", "Rubicon", 3190, "Book goes rogue"],
+["D", "S4", "Species Ten-C", 3190, "First contact with Species 10-C"],
+["D", "S4", "Coming Home", 3190, "Season 4 finale"],
+["D", "S5", "Red Directive", 3191, "A race for ancient Progenitor technology"],
+["D", "S5", "Under the Twin Moons", 3191, "The first clue"],
+["D", "S5", "Face the Strange", 3191, "A time-jumping loop"],
+["D", "S5", "Mirrors", 3191, "Moll and L'ak's past; a Mirror Universe ship"],
+["D", "S5", "Erigah", 3191, "The Breen arrive"],
+["D", "S5", "Labyrinths", 3191, "Burnham's mind test in an ancient library"],
+["D", "S5", "Lagrange Point", 3191, "A heist aboard a Breen ship"],
+["D", "S5", "Life, Itself", 3191, "Series finale"],
+["F", "S1", "Kids These Days", 3191, "Caleb Mir joins the reopened Starfleet Academy"],
+["F", "S1", "Vox in Excelso", 3191, "Debate prep; Klingon cadet Jay-Den Kraag"],
+["F", "S1", "Series Acclimation Mil", 3191, "SAM digs into Captain Sisko's disappearance (DS9 tie-in)"],
+["F", "S1", "Come, Let's Away", 3191, "A telepathic link exposes Caleb's past"],
+["F", "S1", "The Life of the Stars", 3191, "Tarima returns from Betazed"],
+["F", "S1", "300th Night", 3191, "End of the school year at Betazed"],
+["F", "S1", "Rubincon", 3191, "Finale: mines cut off the Federation; Caleb's mother"]
+];
+const HM=[
+[4,"E","S1","Shuttlepod One","Trip and Reed stranded in a shuttle and sure they're doomed; a great two-hander",2152],
+[6,"E","S2","Carbon Creek","T'Pol's tale of Vulcans secretly stranded in 1950s Pennsylvania",2152],
+[8,"E","S2","Cogenitor","Trip's well-meant meddling has a devastating cost; a classic ethics story",2153],
+[43,"X","Short Treks","Q&A","Spock's first day aboard the Enterprise, with Number One (about 15 minutes)",2254],
+[109,"O","S1","The Devil in the Dark","The Horta: Trek's classic 'the monster isn't a monster' story",2266],
+[113,"O","S2","The Doomsday Machine","A planet-killer, and a commodore obsessed with stopping it",2267],
+[120,"M","1979 film","Star Trek: The Motion Picture (Director's Edition)","The crew reunites to face V'Ger; the restored Director's Edition is the version to see",2273],
+[134,"T","S3","Who Watches the Watchers","A pre-warp people mistake Picard for a god",2366],
+[148,"T","S4","The Drumhead","A security investigation turns into a witch hunt",2367],
+[156,"T","S5","Cause and Effect","The Enterprise is stuck in a time loop that ends in disaster",2368],
+[158,"T","S5","The Next Phase","Geordi and Ro, out of phase with reality, watch their own memorial",2368],
+[168,"T","S6","Frame of Mind","Riker can't tell what's real; a psychological thriller",2369],
+[215,"N","S4","The Visitor","Jake Sisko's lifelong search for his lost father; often called Trek's best episode",2372],
+[216,"N","S4","Little Green Men","Quark, Rom and Nog crash-land in 1947 Roswell",2372],
+[216,"N","S4","Our Man Bashir","Bashir's 1960s spy-movie holosuite program goes wrong",2372],
+[239,"N","S5","Children of Time","The Defiant crew meets their own descendants",2373],
+[248,"V","S3","Distant Origin","Dinosaur-descended scientists trace their roots to Earth",2373],
+[255,"N","S6","The Magnificent Ferengi","Quark assembles a ragtag Ferengi rescue team",2374],
+[265,"V","S4","Year of Hell (Parts I & II)","A year-long fight against a ship that erases history",2374],
+[271,"V","S4","Living Witness","A museum centuries later gets Voyager's story badly wrong",2374],
+[275,"N","S7","Once More Unto the Breach","Kor's last stand, with Worf and Martok",2375],
+[277,"N","S7","Badda-Bing Badda-Bang","A 1960s Vegas heist in Vic's holosuite lounge",2375],
+[288,"V","S5","Timeless","Fifteen years on, Harry and Chakotay try to undo a disaster",2375],
+[288,"V","S5","Counterpoint","Janeway matches wits with an alien inspector",2375],
+[288,"V","S5","Bride of Chaotica!","Tom's black-and-white Captain Proton serial pulls in Janeway",2375],
+[293,"V","S6","Blink of an Eye","Voyager watches a civilization rise in fast-forward",2376],
+[304,"L","S1","Crisis Point","A holodeck spoof of the Star Trek movies",2380],
+[309,"L","S4","Parth Ferengi's Heart Place","A trip to Ferenginar with Rom, Leeta and Quark",2381],
+[346,"X","Short Treks","Children of Mars","Eight-minute prelude to Picard: the attack on Mars",2385],
+[347,"M","2016 film","Star Trek Beyond","The fun one of the alternate-timeline films (Into Darkness comes between); set in that timeline's 2263",2263]
+];
+const POP={
+104:["Won the 1967 Hugo Award for Best Dramatic Presentation (both parts, built around the unaired pilot).","https://dreamingaboutotherworlds.blogspot.com/2008/01/hugo-winners-for-best-dramatic.html?m=1"],
+111:["Won the 1968 Hugo Award for Best Dramatic Presentation, beating four other Star Trek episodes.","https://fancyclopedia.org/1968_Best_Dramatic_Presentation_Hugo"],
+112:["First appearance of the Vulcan salute and \u201cLive long and prosper\u201d, now a phone emoji. Its fight music turns up in Futurama and Jim Carrey's The Cable Guy.","https://trektoday.com/content/?p=9269"],
+113:["Mirror Spock's beard made \u201cthe evil twin has a goatee\u201d pop-culture shorthand. South Park parodied it in \u201cSpookyfish\u201d, and Sheldon dons a fake goatee in The Big Bang Theory.","https://www.slashfilm.com/2246512/star-trek-mirror-universe-explained/"],
+116:["Futurama's \u201cThe Problem with Popplers\u201d is a title homage; tribbles writer David Gerrold even phoned the show about it.","https://www.slashfilm.com/1559690/futurama-tribbles-popplers-confused-star-trek-writer"],
+121:["Shatner's \u201cKHAAAN!\u201d became one of film's most imitated screams and an early internet meme.","https://knowyourmeme.com/memes/khan"],
+127:["Origin of \u201cShut up, Wesley!\u201d, which became a fan catchphrase on T-shirts. Wil Wheaton has since said he bans people who use it.","https://tvtropes.org/pmwiki/pmwiki.php/YMMV/StarTrekTheNextGenerationS1E12Datalore"],
+136:["The source of the famous Picard facepalm meme.","https://en.wikipedia.org/wiki/Deja_Q"],
+142:["Locutus's \u201cResistance is futile\u201d became a catchphrase far beyond Star Trek.","https://www.mentalfloss.com/entertainment/star-trek/origins-11-famous-star-trek-lines"],
+153:["\u201cShaka, when the walls fell\u201d and \u201cDarmok and Jalad at Tanagra\u201d live on as internet memes and in essays about how language works.","https://www.startrek.com/news/darmok-turns-25-today"],
+159:["Won the 1993 Hugo Award for Best Dramatic Presentation, the first TV episode to win since \u201cThe City on the Edge of Forever\u201d.","https://gizmodo.com/the-making-of-star-trek-the-next-generations-greatest-1786330645"],
+164:["\u201cThere are four lights!\u201d is a widely shared meme; the torture scene is an homage to Orwell's Nineteen Eighty-Four.","https://www.slashfilm.com/1981063/star-trek-tng-captain-picard-there-are-four-lights-line-explained"],
+186:["Won the 1995 Hugo Award for Best Dramatic Presentation.","https://fancyclopedia.org/Best-dramatic-production"],
+205:["When the Bell Riots' fictional dates (early September 2024) arrived in real life, outlets like Gizmodo and Inverse wrote about how much the episode anticipated.","https://gizmodo.com/star-trek-bell-riots-2024-deep-space-nine-2000493508"],
+232:["Digitally inserts the DS9 crew into 1967 footage of \u201cThe Trouble with Tribbles\u201d; tribbles writer David Gerrold appears as an extra.","https://en.wikipedia.org/wiki/Trials_and_Tribble-ations"],
+259:["Senator Vreenak's hissed \u201cIt's a faaake!\u201d became a long-running internet meme.","https://knowyourmeme.com/memes/its-a-fake"]
+};
+const JWQ={E:"Star Trek: Enterprise",O:"Star Trek: The Original Series",D:"Star Trek: Discovery",S:"Star Trek: Strange New Worlds",A:"Star Trek: The Animated Series",T:"Star Trek: The Next Generation",N:"Star Trek: Deep Space Nine",V:"Star Trek: Voyager",L:"Star Trek: Lower Decks",P:"Star Trek: Prodigy",K:"Star Trek: Picard",F:"Star Trek: Starfleet Academy",X:"Star Trek: Short Treks"};
+const jw=(c,t)=>"https://www.justwatch.com/ca/search?q="+encodeURIComponent(c==="M"?t.replace(/ \(Director's Edition\)$/,""):JWQ[c]);
+
+const CUT=[
+{h:"Cut for low ratings",p:"These scored well below the rest of their season or series.",rows:[
+["Movie","Star Trek V: The Final Frontier (1989)","Lowest-rated original-cast film"],
+["Movie","Star Trek: Insurrection (1998)","Weak reviews, and a standalone story nothing later depends on"],
+["Movie","Star Trek Into Darkness (2013)","Divisive with fans, and set in the alternate Kelvin timeline"],
+["Movie","Star Trek: Section 31 (2025)","Very poorly reviewed"],
+["Enterprise","These Are the Voyages... (S4)","Widely disliked series finale, though it includes Trip's death"],
+["Enterprise","Storm Front, Parts I & II (S4)","Weakly reviewed wrap-up of the Temporal Cold War"],
+["Next Generation","Journey's End (S7)","Weak reviews; Wesley leaves with the Traveler"],
+["Strange New Worlds","The Elysian Kingdom (S1)","Lowest-rated of season 1"],
+["Strange New Worlds","Among the Lotus Eaters (S2)","Weakest of season 2"],
+["Strange New Worlds","Wedding Bell Blues; What Is Starfleet?; Four-and-a-Half Vulcans (S3)","Lowest-rated of season 3"],
+["Strange New Worlds","Human Best Friend; A Case of Chiaroscuro; Level-Five Transporter Accident; Like Chronitons Through the Hourglass; Once La'an a Time (S4)","Lowest-rated of season 4 (Like Chronitons does feature Spock's brother Sybok)"],
+["Discovery","Point of Light (S2)","Weakest of season 2; Tyler joins Section 31 here"],
+["Discovery","Scavengers; The Sanctuary; Terra Firma, Parts 1 & 2 (S3)","Weaker side stories, including Georgiou's exit"],
+["Discovery","Season 4 episodes 2–6, 8, 10 and 11","Weakest season; only the key story beats are kept"],
+["Discovery","Jinaal; Whistlespeak (S5)","Lowest-rated clue-hunt episodes"],
+["Picard","Season 2 episodes 4–9","Weakest stretch of the series; a note on the finale catches you up"],
+["Starfleet Academy","Beta Test; Vitus Reflux; Ko'Zeine (S1)","Lowest-rated of season 1"]]},
+{h:"Cut as side stories",p:"Often good, but nothing later depends on them. The best-loved are back on the list as fan favourites.",rows:[
+["Older series","Most standalone episodes of the Original Series, Next Generation, Deep Space Nine, Voyager and Enterprise","Self-contained adventures that later stories don't build on"],
+["Animated Series","Everything but Yesteryear","Mostly standalone"],
+["Lower Decks","Everything not on the list","Comedy packed with in-jokes; little lasting story impact"],
+["Prodigy","Starstruck; Dream Catcher; Terror Firma; First Con-tact (S1)","Early standalone adventures"],
+["Prodigy","The Fast and the Curious; A Tribble Called Quest (S2)","Lighter side episodes"],
+["Short Treks","All but Q&A and Children of Mars","Optional mini-episodes"]]}
+];
+
+const items=[];
+{
+  const hmBy=new Map();
+  HM.forEach((r,k)=>{if(!hmBy.has(r[0]))hmBy.set(r[0],[]);hmBy.get(r[0]).push([k,r])});
+  D.forEach((r,i)=>{const n=i+1;items.push({id:String(n),base:n,c:r[0],s:r[1],t:r[2],y:r[3],w:r[4],fav:false});(hmBy.get(n)||[]).forEach(([k,h])=>items.push({id:"h"+k,base:n,c:h[1],s:h[2],t:h[3],y:h[5],w:h[4],fav:true}))});
+  items.forEach((it,i)=>{it.pos=i+1});
+}
+const TOTAL=items.length;
+const byId=new Map(items.map(it=>[it.id,it]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[ch]);
+const valid=id=>byId.has(id);
+const norm=a=>(Array.isArray(a)?a:[]).map(x=>String(x)).filter(valid);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const eraOf=it=>ERAS.find(e=>it.base>=e.a&&it.base<=e.b);
+const reduce=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function maUrl(it){
+  let t=it.t;
+  if(it.c==="M"){t=t.replace(/ \(Director's Edition\)$/,"");if(t==="Star Trek (2009)")t="Star Trek (film)"}
+  else{t=t.replace(/ \(Parts? [^)]*\)$/,"").replace("Lost & Found","Lost and Found")+" (episode)"}
+  return "https://memory-alpha.fandom.com/wiki/Special:Search?search="+encodeURIComponent(t)+"&go=Go";
+}
+
+let watched=new Set(norm(LS.get("stwl-w",[])));
+const localSeed=new Set(watched);
+const f1=LS.get("stwl-f",{});const f0=f1&&typeof f1==="object"&&!Array.isArray(f1)?f1:{};
+const filt={q:typeof f0.q==="string"?f0.q:"",shows:Array.isArray(f0.shows)?f0.shows.filter(c=>SH[c]):[],hide:f0.hide===true,fav:f0.fav===true,pop:f0.pop===true};
+let mode="connecting",ref=null,remote=new Set(),firstSnap=true,writing=false,fails=0,wTimer=null,loadT=null;
+const pAdd=new Set(),pDel=new Set();
+const cells=new Map();
+let view="list",curEp=null,lastY=0,pendingReveal=null;
+
+const ST={connecting:"Connecting to your saved progress…",sync:"Progress syncs across your devices.",local:"Progress is saved in this browser only.",slow:"Can't reach saved progress yet. Showing the last copy on this device.",err:"Saved progress isn't available right now. Changes stay in this browser.",readonly:"View only: progress shows here but can't be changed from this account.",fail:"Couldn't save your last change. It will retry."};
+function status(k){$("st").textContent=ST[k]||""}
+function nextIt(afterPos){for(let i=afterPos||0;i<TOTAL;i++){if(!watched.has(items[i].id))return items[i]}return null}
+
+function buildRibbon(){
+  $("rib").innerHTML=ERAS.map(e=>`<div class="era"><div class="eh"><b>${e.name}</b><span>${e.yrs} · ${e.sub}</span><em id="ec${e.a}"></em></div><div class="cells">${items.filter(it=>eraOf(it)===e).map(it=>`<i data-id="${it.id}" class="${it.fav?"fv":""}" style="--c:${SH[it.c][1]}" title="${esc("#"+it.pos+" "+it.t)}"></i>`).join("")}</div></div>`).join("");
+  $("rib").querySelectorAll("i[data-id]").forEach(el=>cells.set(el.dataset.id,el));
+}
+function paintRibbon(){
+  const nx=nextIt();
+  items.forEach(it=>{const el=cells.get(it.id);if(!el)return;el.classList.toggle("on",watched.has(it.id));el.classList.toggle("nx",!!nx&&nx.id===it.id)});
+  ERAS.forEach(e=>{const its=items.filter(it=>eraOf(it)===e);$("ec"+e.a).textContent=its.filter(it=>watched.has(it.id)).length+" / "+its.length});
+}
+function paintLegend(){
+  $("legend").innerHTML=ORDER.map(c=>{const its=items.filter(i=>i.c===c);if(!its.length)return "";const w=its.filter(i=>watched.has(i.id)).length;return `<button class="chip" type="button" data-c="${c}" aria-pressed="${filt.shows.includes(c)}" style="--c:${SH[c][1]}"><i></i>${esc(SH[c][0])}<small>${w}/${its.length}</small></button>`}).join("");
+}
+function stats(){const c=watched.size;$("cnt").textContent=c;$("of").textContent="of "+TOTAL+" watched";$("pct").textContent=Math.round(c/TOTAL*100)+"%";$("sub").textContent=TOTAL+" episodes and films in story order, 2151 to 3191"}
+function metaHTML(it){return `<span class="pill" style="--c:${SH[it.c][1]}">${esc(SH[it.c][0])}</span><span>${esc(it.s)}</span><span>${it.y}</span>${it.fav?`<span class="tag">Fan favourite</span>`:""}<a class="wl" href="${esc(jw(it.c,it.t))}" target="_blank" rel="noopener">Where to watch</a>`}
+function popHTML(id){const p=POP[id];return p?`<p class="pop"><b>Pop culture:</b> ${esc(p[0])} <a href="${esc(p[1])}" target="_blank" rel="noopener">Source</a></p>`:""}
+function renderNext(){
+  const it=nextIt(),box=$("next");
+  if(!it){box.innerHTML=`<p class="k">Voyage complete</p><h2>You've watched all ${TOTAL}.</h2><p class="why">A thousand years of Starfleet, start to finish. New seasons of Strange New Worlds and Starfleet Academy are expected in 2027.</p>`;return}
+  const a=nextIt(it.pos),b=a?nextIt(a.pos):null;
+  box.innerHTML=`<p class="k">Up next · #${it.pos} of ${TOTAL}</p><h2><a href="#ep-${it.id}">${esc(it.t)}</a></h2><div class="meta">${metaHTML(it)}</div><p class="why">${esc(it.w)}</p>${popHTML(it.id)}<div class="acts"><button class="btn pri" id="mark" type="button">Watched it</button><button class="btn sec" id="find" type="button">Show in list</button></div>${a?`<p class="after"><span>Then:</span>${[a,b].filter(Boolean).map(x=>`<span><b>#${x.pos}</b> ${esc(x.t)} · ${esc(SH[x.c][0])}</span>`).join("")}</p>`:""}`;
+}
+function qOk(text){const q=filt.q.trim().toLowerCase();if(!q)return true;const hay=text.toLowerCase();return q.split(/\s+/).every(w=>hay.includes(w))}
+function matches(it){
+  if(filt.shows.length&&!filt.shows.includes(it.c))return false;
+  if(filt.hide&&watched.has(it.id))return false;
+  if(filt.fav&&!it.fav)return false;
+  if(filt.pop&&!POP[it.id])return false;
+  return qOk((POP[it.id]?POP[it.id][0]+" ":"")+(it.fav?"fan favourite ":"")+it.t+" "+it.w+" "+SH[it.c][0]+" "+it.s+" "+it.y+" #"+it.pos);
+}
+function rowHTML(it){
+  const on=watched.has(it.id);
+  return `<div class="row${on?" done":""}" id="r-${it.id}" style="--c:${SH[it.c][1]}"><label class="ck"><input type="checkbox" data-id="${it.id}"${on?" checked":""} aria-label="${esc("Watched "+it.t)}"></label><div class="num">${it.pos}</div><div><div class="t"><a class="tl" href="#ep-${it.id}">${esc(it.t)}</a></div><div class="meta">${metaHTML(it)}</div><p class="why">${esc(it.w)}</p>${popHTML(it.id)}</div></div>`;
+}
+function renderList(){
+  let html="",era=null,count=0;
+  items.forEach(it=>{if(!matches(it))return;const e=eraOf(it);if(e!==era){era=e;html+=`<h3 class="eraH">${e.name}<span>${e.yrs} · ${e.sub}</span></h3>`}html+=rowHTML(it);count++});
+  $("list").innerHTML=html||`<div class="empty"><p>Nothing matches these filters.</p><button class="tg" type="button" data-clear>Clear filters</button></div>`;
+  $("rc").textContent=count===TOTAL?`All ${TOTAL}`:`${count} of ${TOTAL}`;
+  $("clr").hidden=!(filt.q||filt.shows.length||filt.hide||filt.fav||filt.pop);
+}
+function renderCut(){$("cut").innerHTML=CUT.map(g=>`<h3 class="ch">${esc(g.h)}</h3><p class="cp">${esc(g.p)}</p><div class="scroll"><table class="stack"><thead><tr><th>Show</th><th>What</th><th>Why</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td data-l="Show">${esc(r[0])}</td><td data-l="What">${esc(r[1])}</td><td data-l="Why">${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+function renderEp(id){
+  const it=byId.get(id),box=$("ep");
+  if(!it){box.innerHTML=`<a class="back" href="#">Back to the list</a><h2 class="eph">Episode not found</h2><p>That link doesn't match anything on the list.</p>`;return}
+  const prev=items[it.pos-2],next=items[it.pos],on=watched.has(it.id),e=eraOf(it),p=POP[it.id];
+  box.innerHTML=`<a class="back" href="#">Back to the list</a>
+<p class="k">#${it.pos} of ${TOTAL}</p>
+<h2 class="eph">${esc(it.t)}</h2>
+<div class="meta">${metaHTML(it)}</div>
+<div class="acts"><button class="btn pri" id="epw" type="button" aria-pressed="${on}">${on?"Watched":"Mark as watched"}</button><a class="btn sec" href="${esc(maUrl(it))}" target="_blank" rel="noopener">Full episode guide (Memory Alpha)</a><button class="btn sec" id="epfind" type="button">Show in list</button></div>
+<h3>Why it's on the list</h3><p>${esc(it.w)}${it.fav?" It's a fan favourite: one of the best-loved episodes, even though later stories don't depend on it.":""}</p>
+${p?`<h3>Pop culture</h3><p>${esc(p[0])} <a class="inl" href="${esc(p[1])}" target="_blank" rel="noopener">Source</a></p>`:""}
+<h3>Where it sits</h3><p>${esc(e.name)} (${esc(e.yrs)}), with ${esc(e.sub)}. In the story it's ${it.y}.</p>
+<h3>Where to watch</h3><p><a class="inl" href="${esc(jw(it.c,it.t))}" target="_blank" rel="noopener">See Canadian streaming and purchase options on JustWatch</a></p>
+<nav class="pn" aria-label="Neighbouring episodes">${prev?`<a href="#ep-${prev.id}"><small>Previous</small>${esc(prev.t)}</a>`:"<span></span>"}${next?`<a href="#ep-${next.id}"><small>Next</small>${esc(next.t)}</a>`:""}</nav>`;
+}
+function saveF(){LS.set("stwl-f",filt)}
+function paintTools(){$("q").value=filt.q;$("hide").setAttribute("aria-pressed",String(filt.hide));$("favt").setAttribute("aria-pressed",String(filt.fav));$("popt").setAttribute("aria-pressed",String(filt.pop))}
+function clearF(){filt.q="";filt.shows=[];filt.hide=false;filt.fav=false;filt.pop=false;saveF();paintTools();paintLegend();renderList()}
+function syncRow(id){const r=$("r-"+id);if(!r)return;const on=watched.has(id);r.classList.toggle("done",on);const cb=r.querySelector("input");if(cb)cb.checked=on}
+function syncAll(){stats();paintRibbon();paintLegend();renderNext();if(filt.hide)renderList();else items.forEach(it=>syncRow(it.id));if(view==="ep"&&curEp)renderEp(curEp)}
+
+let tT=null,undoFn=null;
+function toast(msg,undo){$("tmsg").textContent=msg;undoFn=undo||null;$("tundo").hidden=!undo;$("toast").classList.add("show");clearTimeout(tT);tT=setTimeout(()=>$("toast").classList.remove("show"),5000)}
+
+function setW(id,val,undoable){
+  if(!valid(id))return;
+  if(mode==="readonly"){toast("This account can view progress but not change it.");syncRow(id);return}
+  if(watched.has(id)===val){syncRow(id);return}
+  if(val){watched.add(id);pAdd.add(id);pDel.delete(id)}else{watched.delete(id);pDel.add(id);pAdd.delete(id)}
+  LS.set("stwl-w",[...watched]);
+  stats();paintRibbon();paintLegend();renderNext();syncRow(id);
+  if(view==="ep"&&curEp===id)renderEp(id);
+  if(filt.hide&&val){const r=$("r-"+id);if(r)r.classList.add("gone");setTimeout(renderList,350)}
+  if(undoable)toast((val?"Watched: ":"Unmarked: ")+byId.get(id).t,()=>setW(id,!val,false));
+  scheduleWrite();
+}
+function reveal(id){
+  if(view!=="list"){pendingReveal=id;location.hash="";return}
+  if(!$("r-"+id)){filt.q="";filt.shows=[];filt.hide=false;filt.fav=false;filt.pop=false;saveF();paintTools();paintLegend();renderList()}
+  const r=$("r-"+id);if(!r)return;
+  r.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"});
+  r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");
+}
+function route(){
+  let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){h=""}
+  let v="list",ep=null;
+  if(h==="how")v="how";else if(h==="watch")v="watch";else if(h.indexOf("ep-")===0){v="ep";ep=h.slice(3)}
+  if(view==="list"&&v!=="list")lastY=window.scrollY;
+  const prev=view;view=v;curEp=ep;
+  document.querySelectorAll("[data-v]").forEach(el=>{el.hidden=el.dataset.v!==v});
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.r===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="ep")renderEp(ep);
+  if(v==="list"){
+    if(pendingReveal){const r=pendingReveal;pendingReveal=null;requestAnimationFrame(()=>reveal(r))}
+    else if(prev!=="list")requestAnimationFrame(()=>window.scrollTo(0,lastY));
+  }else window.scrollTo(0,0);
+}
+
+function scheduleWrite(){if(mode!=="sync"||!ref)return;clearTimeout(wTimer);wTimer=setTimeout(flush,700)}
+async function flush(){
+  if(mode!=="sync"||!ref||writing)return;
+  if(!pAdd.size&&!pDel.size)return;
+  writing=true;
+  const sa=[...pAdd],sd=[...pDel],next=new Set(remote);
+  sa.forEach(x=>next.add(x));sd.forEach(x=>next.delete(x));
+  let ok=false;
+  try{await ref.set({ids:[...next].sort((a,b)=>byId.get(a).pos-byId.get(b).pos),updated:Date.now()});ok=true}
+  catch(e){
+    const c=e&&e.code;
+    if(c==="invalid_argument"){mode="readonly";pAdd.clear();pDel.clear();watched=new Set(remote);LS.set("stwl-w",[...watched]);syncAll();status("readonly")}
+    else if(c==="revoked"||c==="not_granted"||c==="capability_disabled"||c==="capability_removed"){mode="local";status("err")}
+    else{fails++;status("fail")}
+  }
+  writing=false;
+  if(ok){fails=0;remote=next;sa.forEach(x=>pAdd.delete(x));sd.forEach(x=>pDel.delete(x));status("sync")}
+  if(mode==="sync"&&(pAdd.size||pDel.size)){if(ok)scheduleWrite();else if(fails<4){clearTimeout(wTimer);wTimer=setTimeout(flush,1500+Math.random()*2000)}}
+}
+function onSnap(snap){
+  const exists=!!(snap&&snap.exists);
+  const definitive=!(snap&&snap.metadata&&snap.metadata.fromCache);
+  if(!definitive&&!exists)return;
+  clearTimeout(loadT);
+  const d=exists?snap.data():null;
+  const arr=d?(Array.isArray(d.ids)?d.ids:(Array.isArray(d.watched)?d.watched:[])):[];
+  remote=new Set(norm(arr));
+  const legacy=!!(d&&!Array.isArray(d.ids)&&Array.isArray(d.watched));
+  if(firstSnap&&definitive&&!exists&&mode==="sync"&&localSeed.size){localSeed.forEach(x=>{if(!pDel.has(x))pAdd.add(x)})}
+  if(definitive)firstSnap=false;
+  const w=new Set(remote);pAdd.forEach(x=>w.add(x));pDel.forEach(x=>w.delete(x));
+  watched=w;LS.set("stwl-w",[...watched]);syncAll();
+  if(definitive){status(mode==="readonly"?"readonly":"sync");if(legacy&&mode==="sync"&&remote.size){remote.forEach(x=>pAdd.add(x));remote=new Set()}if(pAdd.size||pDel.size)scheduleWrite()}
+}
+async function init(){
+  let db=null;
+  try{db=await window.claude.use("db")}catch(e){db=null}
+  if(!db){mode="local";status("local");return}
+  let user=null,canW=null;
+  try{user=await window.claude.use("user")}catch(e){user=null}
+  try{if(user&&typeof user.can==="function")canW=await user.can("data.write")}catch(e){canW=null}
+  mode=canW===false?"readonly":"sync";
+  try{ref=db.doc("family/progress")}catch(e){mode="local";status("local");return}
+  loadT=setTimeout(()=>status("slow"),10000);
+  ref.onSnapshot(onSnap,()=>{clearTimeout(loadT);mode="local";status("err")});
+}
+
+$("rib").addEventListener("click",e=>{const el=e.target.closest("i[data-id]");if(el)reveal(el.dataset.id)});
+$("legend").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;filt.shows=filt.shows.includes(c)?filt.shows.filter(x=>x!==c):[...filt.shows,c];saveF();paintLegend();renderList()});
+$("next").addEventListener("click",e=>{const it=nextIt();if(!it)return;if(e.target.closest("#mark"))setW(it.id,true,true);else if(e.target.closest("#find"))reveal(it.id)});
+$("list").addEventListener("change",e=>{const cb=e.target.closest("input[data-id]");if(cb)setW(cb.dataset.id,cb.checked,true)});
+$("list").addEventListener("click",e=>{if(e.target.closest("[data-clear]"))clearF()});
+$("ep").addEventListener("click",e=>{if(!curEp)return;if(e.target.closest("#epw"))setW(curEp,!watched.has(curEp),true);else if(e.target.closest("#epfind"))reveal(curEp)});
+let qT=null;
+$("q").addEventListener("input",e=>{clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{filt.q=v;saveF();renderList()},150)});
+$("hide").addEventListener("click",()=>{filt.hide=!filt.hide;saveF();paintTools();renderList()});
+$("favt").addEventListener("click",()=>{filt.fav=!filt.fav;saveF();paintTools();renderList()});
+$("popt").addEventListener("click",()=>{filt.pop=!filt.pop;saveF();paintTools();renderList()});
+$("clr").addEventListener("click",clearF);
+$("tundo").addEventListener("click",()=>{const f=undoFn;undoFn=null;$("toast").classList.remove("show");if(f)f()});
+window.addEventListener("hashchange",route);
+let armed=0,armT=null;
+$("reset").addEventListener("click",()=>{
+  if(mode==="readonly"){toast("This account can view progress but not change it.");return}
+  if(!watched.size){toast("Nothing to clear yet.");return}
+  if(Date.now()-armed>4000){armed=Date.now();$("reset").textContent="Tap again to clear everything";clearTimeout(armT);armT=setTimeout(()=>{$("reset").textContent="Clear all progress"},4000);return}
+  armed=0;clearTimeout(armT);$("reset").textContent="Clear all progress";
+  const prev=[...watched];
+  prev.forEach(x=>{watched.delete(x);pDel.add(x);pAdd.delete(x)});
+  LS.set("stwl-w",[]);syncAll();scheduleWrite();
+  toast("Cleared all progress",()=>{prev.forEach(x=>{watched.add(x);pAdd.add(x);pDel.delete(x)});LS.set("stwl-w",[...watched]);syncAll();scheduleWrite()});
+});
+
+buildRibbon();paintTools();renderList();syncAll();renderCut();route();status("connecting");
+let tries=0;
+const boot=()=>{if(window.claude&&typeof window.claude.use==="function")init();else if(tries++<30)setTimeout(boot,100);else{mode="local";status("local")}};
+boot();
+}
+</script>
+<script>
+{
+const intro = document.getElementById("st-intro"), clai = document.getElementById("st-clai"), win = document.getElementById("st-win");
+let stage = 0, t1 = null, t2 = null;
+const key = e => { if (["Enter", " ", "Escape", "ArrowRight"].includes(e.key)) { e.preventDefault(); next(); } };
+const done = () => {
+  if (stage === 2) return;
+  stage = 2; clearTimeout(t1); clearTimeout(t2);
+  document.removeEventListener("keydown", key);
+  intro.classList.add("out");
+  setTimeout(() => intro.remove(), 450);
+};
+const toWin = () => { if (stage !== 0) return; stage = 1; clearTimeout(t1); clai.hidden = true; win.hidden = false; t2 = setTimeout(done, 7000); };
+const next = () => { if (stage === 0) toWin(); else done(); };
+intro.addEventListener("click", next);
+document.addEventListener("keydown", key);
+t1 = setTimeout(toWin, 1900);
+try { intro.focus({ preventScroll: true }); } catch (e) {}
+}
+</script>
+</body>
+</html>

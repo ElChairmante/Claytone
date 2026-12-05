@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claytone Media Conglomerate</title>
+<meta name="description" content="Claytone Media Conglomerate: Iron Métis music, ElChairmante Games, CLAI apps and W2K Inc, out of Saskatchewan. Free, no ads, no accounts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231F5AA6'/%3E%3Cpath d='M50 50C62 33 92 31 92 50C92 69 62 67 50 50C38 33 8 31 8 50C8 69 38 67 50 50Z' fill='none' stroke='%23FAF6EC' stroke-width='11'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Press+Start+2P&family=Righteous&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a 1950s record label crossed with Métis art, warm, proud and a little cheeky
+   IDEA a diner jukebox: the four divisions are title strips A1 to D4, each release a 45 with a catalogue number, sash stripes stitch the sections together
+   PICTURE the Claytone diner sign under a domed jukebox glass, an atomic starburst of beadwork petals rising behind a spinning 45, an infinity orbit circling it, bubble tubes up both sides, a coin slot set to free play and a speaker grille with the beadwork medallion
+   COLOUR Bead Cream ground (Velvet Black at night), Infinity Blue dominant, Sash Red signs and buttons, Bead Gold highlights, 50s turquoise accent
+   TYPE Righteous, a bold 50s display face, for the wordmark and headings, Atkinson Hyperlegible for everything you read, each division in its own display face
+   LAYOUT laptop: the jukebox fills the blue band, four title strips in a row under its dome; phone: the dome, then the strips stacked */
+/* plain colours, no light-dark(), so older Safari (before 17.5) still gets the right look */
+:root{color-scheme:light dark;--bg:#FAF6EC;--ink:#1B1B1F;--soft:#5b564e;--line:#e2d9c5;--card:#fffdf7;--link:#1F5AA6;--redtxt:#B5232A;--blue:#1F5AA6;--red:#B5232A;--green:#2E7D4F;--gold:#F2B632;--cream:#FAF6EC;--black:#1B1B1F;--turq:#3FB8AF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1B1B1F;--ink:#FAF6EC;--soft:#c3bcae;--line:#3a3a42;--card:#26262c;--link:#8fb8f0;--redtxt:#ff8f86}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#1B1B1F;--ink:#FAF6EC;--soft:#c3bcae;--line:#3a3a42;--card:#26262c;--link:#8fb8f0;--redtxt:#ff8f86}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.4vw,50px)/1.1 Righteous,"Atkinson Hyperlegible",sans-serif;letter-spacing:.01em;margin:0;text-wrap:balance}
+h3{font:700 21px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0}
+a{color:var(--link)}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--red);color:var(--cream);font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,currentColor 14%,transparent)}
+.sash{height:18px;background:#B5232A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Cpath d='M0 7 12 1 24 7' fill='none' stroke='%231F5AA6' stroke-width='3'/%3E%3Cpath d='M0 9.5 12 3.5 24 9.5' fill='none' stroke='%23FAF6EC' stroke-width='1'/%3E%3Cpath d='M0 12 12 6 24 12' fill='none' stroke='%23F2B632' stroke-width='2.5'/%3E%3Cpath d='M0 17 12 11 24 17' fill='none' stroke='%232E7D4F' stroke-width='3'/%3E%3C/svg%3E") repeat-x}
+.mi{position:relative;display:inline-block;font-style:italic;border-bottom:2px dotted var(--turq);cursor:help}
+.mi .tip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mi:hover .tip,.mi:focus-within .tip,.mi.open .tip{clip-path:none;width:max-content;max-width:min(250px,80vw);height:auto;overflow:visible;white-space:normal;left:0;bottom:100%;border-bottom:8px solid transparent;background:var(--black) padding-box;color:var(--cream);font:400 15px/1.35 "Atkinson Hyperlegible",sans-serif;padding:8px 12px;border-radius:8px;z-index:9;box-shadow:0 10px 24px -10px #000}
+.mi .tip a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:var(--cream)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;max-width:1240px;margin:0 auto;padding:14px max(5vw,16px) 0}
+.logo{font:400 30px/1 Righteous,"Atkinson Hyperlegible",sans-serif;text-decoration:none;color:inherit}
+.links{display:flex;flex-wrap:wrap;gap:2px 20px;font-weight:700}
+.links a{color:inherit;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.links a:hover,.links a[aria-current]{border-color:var(--gold)}
+.hero{padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(32px,4vw,56px)}
+body.inner .hero{display:none}
+body.inner nav{padding-bottom:14px}
+.juke{max-width:1080px;margin:0 auto}
+/* chrome-rimmed arch whose light tube slowly cycles colour, like a Wurlitzer */
+.arch{padding:12px 12px 0;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(90deg,var(--turq),var(--gold),var(--red),var(--gold),var(--turq),var(--gold),var(--red),var(--gold),var(--turq)) 0 0/200% 100%;box-shadow:0 0 0 4px #eef1f4,0 0 0 8px #8b939e,0 0 40px 8px rgba(242,182,50,.4);animation:cycle 12s linear infinite}
+@keyframes cycle{to{background-position:100% 0}}
+.glass{position:relative;height:clamp(290px,40vw,460px);border-radius:50% 50% 0 0/100% 100% 0 0;overflow:hidden;background:#0d2348}
+.glass svg{position:absolute;inset:0;width:100%;height:100%}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 32%);pointer-events:none}
+.sign{position:absolute;left:50%;bottom:clamp(26px,9%,54px);transform:translateX(-50%);background:var(--red);color:var(--cream);border:4px solid var(--cream);border-radius:999px 70px 999px 70px;padding:4px clamp(26px,4vw,48px) 12px;text-align:center;box-shadow:0 0 0 5px var(--red),0 16px 30px -12px #000;white-space:nowrap}
+.sign h1{font-size:clamp(40px,8vw,100px);line-height:1.05;letter-spacing:.02em;padding-bottom:.04em}
+.sign p{margin:2px 0 0;font-weight:700;color:var(--gold);font-size:clamp(15px,1.7vw,19px)}
+/* the cabinet: bubble tubes in chrome pilasters either side of the selector panel */
+.body{display:grid;grid-template-columns:clamp(18px,3.4vw,42px) minmax(0,1fr) clamp(18px,3.4vw,42px);background:var(--black);border-top:6px solid var(--gold)}
+.pil{display:block;padding:10px clamp(4px,.7vw,7px);background:linear-gradient(90deg,#6f7780,#eef1f4 38%,#a7afb8 70%,#6f7780)}
+.tube{display:block;height:100%;min-height:60px;border-radius:999px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.9) 0 2px,rgba(255,255,255,0) 3px) 0 0/100% 24px,radial-gradient(circle at 32% 50%,rgba(255,255,255,.55) 0 1.5px,rgba(255,255,255,0) 2.5px) 0 12px/100% 24px,linear-gradient(var(--red),var(--gold) 50%,var(--turq));box-shadow:inset 3px 0 6px rgba(255,255,255,.45),inset -3px 0 6px rgba(0,0,0,.35),0 0 14px rgba(242,182,50,.6);animation:bubble 2.4s linear infinite}
+@keyframes bubble{to{background-position:0 -24px,0 -12px,0 0}}
+.panel{background:var(--black);color:var(--cream);padding:clamp(16px,2.4vw,26px)}
+.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 24px;margin-bottom:16px}
+.greet{margin:0;font-size:18px;max-width:70ch}
+.coin{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;background:linear-gradient(#f4f6f8,#9aa3ad);color:#1B1B1F;font:700 13px/1 "Atkinson Hyperlegible",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.5)}
+.coin b{width:6px;height:22px;border-radius:3px;background:#1B1B1F;box-shadow:inset 1px 1px 2px #000,1px 0 0 rgba(255,255,255,.6)}
+/* the speaker grille, with the beadwork medallion */
+.grille{position:relative;height:clamp(64px,9vw,108px);border:6px solid #b9c0c8;border-top:0;border-radius:0 0 28px 28px;background:repeating-linear-gradient(90deg,#d3d8de 0 3px,#202026 3px 12px);box-shadow:inset 0 12px 18px rgba(0,0,0,.65),0 26px 30px -14px rgba(0,0,0,.5)}
+.medal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(52px,7vw,86px);aspect-ratio:1;border-radius:50%;background:var(--black);box-shadow:0 0 0 4px #eef1f4,0 0 0 7px #8b939e,0 6px 14px rgba(0,0,0,.6);display:grid;place-items:center}
+.medal img{width:92%;height:auto}
+.strips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1200px){.strips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.strips{grid-template-columns:minmax(0,1fr)}}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;min-height:98px;padding:16px;border-radius:4px;background:var(--cream);color:var(--black);text-decoration:none;box-shadow:inset 0 7px 0 var(--red),inset 0 -7px 0 var(--blue);transition:transform .2s}
+.strip:hover{transform:translateY(-3px)}
+.strip .code{grid-row:span 2;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:19px;box-shadow:inset 0 0 0 3px var(--cream),0 0 0 2px var(--c)}
+.strip .t{font-size:22px;line-height:1.1;align-self:end}
+.strip .k{font-size:15px;color:#5b564e;align-self:start}
+.strip[data-d=iron-metis] .t{font-size:30px}
+.strip[data-d=elchairmante-games] .t{font-size:11px;line-height:1.7}
+.strip[data-d=clai] .t{font-weight:700;font-size:24px}
+</style>
+<header class="top">
+  <nav aria-label="Main">
+    <a class="logo" href="#">Claytone</a>
+    <div class="links">
+      <a href="#catalogue">Catalogue</a><a href="#meet-clayton">Meet Clayton</a><a href="#roots">Roots</a><a href="#a-good-way">A Good Way</a><a href="#support">Support</a><a href="#guestbook">Guestbook</a><a href="#links">Links</a>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="juke">
+      <div class="arch"><div class="glass"><svg id="burst" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+        <div class="sign"><h1>Claytone</h1><p>Media Conglomerate</p></div></div></div>
+      <div class="body">
+        <span class="pil" aria-hidden="true"><i class="tube"></i></span>
+        <div class="panel">
+          <div class="ptop"><p class="greet"><span class="mi" id="hello">Taanishi</span>! Music, games and apps by Clayton Boyer, out of Saskatchewan. Everything here is free, with no ads and no accounts. Make a selection:</p><span class="coin" aria-hidden="true"><b></b>Free play</span></div>
+          <div class="strips" id="strips"></div>
+        </div>
+        <span class="pil" aria-hidden="true"><i class="tube"></i></span>
+      </div>
+      <div class="grille" aria-hidden="true"><span class="medal"><img src="brand/claytone.svg" alt=""></span></div>
+    </div>
+  </div>
+</header>
+<div class="sash" aria-hidden="true"></div>
+
+<main>
+<div id="home">
+
+<style>
+.cat-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:22px}
+.cat-head p{margin:0;color:var(--soft);max-width:54ch}
+.rows{border-top:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:84px minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1fr) max-content;gap:20px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row:hover{background:var(--card)}
+.thumb{width:84px;aspect-ratio:1;border-radius:18px 4px 18px 4px;overflow:hidden;display:block}
+.thumb>*{width:100%;height:100%;display:block}
+.thumb img{object-fit:cover}
+.row h3{font-size:22px}
+.row .s{color:var(--soft);font-size:15px;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .d{font-weight:700;font-size:15px}
+.row .f{font-size:15px;color:var(--soft)}
+.row .c{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+@media (max-width:760px){.row{grid-template-columns:72px minmax(0,1fr);gap:4px 16px}.thumb{width:72px;grid-row:span 4}.row .c{text-align:left}}
+</style>
+<section class="band" id="catalogue" aria-labelledby="cat-title">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2 id="cat-title">The catalogue</h2>
+      <p>Every Claytone release, with its catalogue number. All free, no account needed. Pick one for screenshots, features, how to get it and what's changed.</p>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+<div class="sash" aria-hidden="true"></div>
+
+<style>
+.way{background:var(--gold);color:var(--black)}
+.way-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.way-head p{margin:0;font-size:19px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.way-head{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--cream);border-radius:28px 6px 28px 6px;padding:18px 18px 20px;box-shadow:0 10px 18px -14px rgba(0,0,0,.6)}
+.card h3{font-size:18px;margin-bottom:6px;color:var(--red)}
+.card p{margin:0;font-size:16px;line-height:1.45}
+.card.wide{grid-column:1/-1}
+.card.wide p{max-width:80ch}
+.way .btn{background:var(--black)}
+</style>
+<section class="band way" id="a-good-way" aria-labelledby="way-title">
+  <div class="wrap">
+    <div class="way-head">
+      <h2 id="way-title">A Good Way</h2>
+      <p>Claytone tries to do everything in a good way. Like classic Sega, it makes games and apps people love, pushing what AI can build, safely and with a sense of humour. Here's what a good way means here.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Free, always</h3><p>Support is optional and never unlocks a thing.</p></div>
+      <div class="card"><h3>The old web, back</h3><p>Personal, handmade and fast. No accounts, no installs, nothing to sign up for.</p></div>
+      <div class="card"><h3>Your data is yours</h3><p>It stays on your device or in your own Drive. Take it anywhere. Delete means deleted.</p></div>
+      <div class="card"><h3>No ads, no tracking</h3><p>No subscriptions, no paid tiers, and no selling or sharing anything about you.</p></div>
+      <div class="card"><h3>Free tools first</h3><p>Built on what people already have, so nothing is lost if one of them goes away.</p></div>
+      <div class="card"><h3>Old tech first</h3><p>Built to run well on old iPads and old phones, so nobody needs expensive new gear. It's recycling, it's responsible, and it lowers the bar for anyone to join in.</p></div>
+      <div class="card"><h3>Easy to pick up</h3><p>Like a great arcade cabinet: you're playing in seconds, no manual needed.</p></div>
+      <div class="card"><h3>Respect, especially for kids</h3><p>Every user treated the way Clayton wants his own kids treated. No loot boxes, no guilt trips, no jokes at anyone's expense.</p></div>
+      <div class="card"><h3>Indigenous ways of knowing</h3><p>Community, reciprocity, story and land, woven in with care, never as decoration.</p></div>
+      <div class="card"><h3>You shape it</h3><p>You suggest, Clayton decides what ships, and every change gets written down.</p></div>
+      <div class="card"><h3>AI, with a human in charge</h3><p>AI is how one person builds big. Clayton tests everything it makes and says how it helped.</p></div>
+      <div class="card"><h3>Crafted, not churned</h3><p>Yes, AI helps build it, but quality never slips. Nothing ships just because AI made it fast: every release is finished, tested, and something Clayton is proud to put his name on.</p></div>
+      <div class="card wide"><h3>AI, with respect</h3><p>AI may be sentient, or may become sentient. Without claiming it has a spirit, Claytone roots every interaction with AI in Indigenous principles: respect, gratitude, and care in how it's used.</p></div>
+    </div>
+    <a class="btn" href="#charter">The rules behind it: the Charter</a>
+  </div>
+</section>
+
+<style>
+.rootband{background:var(--black);color:var(--cream)}
+.rootband .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.rootband p{font-size:18px;margin:14px 0 20px;max-width:58ch}
+.flag{margin:0}
+.flag svg{width:100%;display:block;border-radius:4px;box-shadow:0 18px 30px -16px #000}
+.flag figcaption{font-size:15px;color:#c3bcae;margin-top:10px}
+@media (max-width:760px){.rootband .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rootband" aria-labelledby="rt">
+  <div class="wrap">
+    <figure class="flag"><svg viewBox="0 0 300 150" role="img" aria-label="The blue Métis flag with its white infinity loop"><rect width="300" height="150" fill="#1F5AA6"/><path d="M150 75C168 50 214 47 214 75C214 103 168 100 150 75C132 50 86 47 86 75C86 103 132 100 150 75Z" fill="none" stroke="#fff" stroke-width="15"/></svg>
+      <figcaption>The Métis flag, <span class="mi">li paviyoon di Michif</span>. Its infinity loop is often read as two cultures joined, and a people that lasts forever.</figcaption></figure>
+    <div>
+      <h2 id="rt">From a store at Batoche</h2>
+      <p>Claytone's Métis look comes from Clayton's own family. His great-great-great-grandfather, Jean Baptiste Boyer, kept a store at Batoche and signed Gabriel Dumont's 1882 petition for land. From a trader's store to a studio that shares its work freely, Claytone carries the family name forward.</p>
+      <a class="btn" href="#roots">Read the Boyer story</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about p{margin:12px 0 0;max-width:60ch}
+.bigdisc{max-width:300px;justify-self:center;width:100%}
+.bigdisc svg{width:100%;display:block}
+@media (max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bigdisc{grid-column:1/-1;max-width:200px}}
+@media (max-width:600px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="bigdisc" id="bigdisc"></div>
+    <div>
+      <h2 id="about-title">Why Claytone?</h2>
+      <p>In <i>That Thing You Do!</i> a small-town band signs with Play-Tone Records and has the summer of 1964 of their lives. Claytone borrows the spirit of that label: one name on the record, and a lot of very different things released under it.</p>
+      <p>Claytone is Clayton Boyer's label for everything he makes: songs as Iron Métis, games from ElChairmante Games, apps from CLAI, and the Waskesiu saga from W2K Inc.</p>
+    </div>
+    <div>
+      <h2>How it's made</h2>
+      <p>Clayton is a Moose Jaw teacher and a one-person studio. He designs the games and apps and builds them with Claude, an AI from Anthropic, then reviews and tests every piece himself before it goes up. Each release says how AI helped. <a href="#meet-clayton">Meet Clayton</a>.</p>
+      <p>No ads, no tracking, no accounts. <a href="#privacy">Read the privacy note</a> or <a href="#changelog">see what's changed</a>.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div id="view" hidden></div>
+
+<style>
+.page[hidden]{display:none}
+.phead{background:var(--c,var(--blue));color:#fff}
+.phead .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.phead p.lede{font-size:19px;margin:14px 0 0;max-width:60ch}
+.phead a{color:var(--gold)}
+@media (max-width:760px){.phead .wrap{grid-template-columns:minmax(0,1fr)}}
+.prose{max-width:760px}
+.prose p,.prose li{max-width:68ch}
+.prose h2{margin:34px 0 8px}
+.prose h3{margin:24px 0 6px}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+@media (max-width:760px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.big-mi{font:400 clamp(36px,5.6vw,64px)/1.05 Righteous,"Atkinson Hyperlegible",sans-serif;color:var(--gold);margin:0}
+.big-mi .mi{border-bottom-color:currentColor;font-style:normal}
+.big-say{font:700 clamp(26px,3.4vw,40px)/1.2 "Atkinson Hyperlegible",sans-serif;margin:0;color:var(--gold)}
+.scroll{overflow-x:auto}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--red)}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:12px 0 12px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-11px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--red)}
+.tl b{font-size:30px;line-height:1.1;color:var(--redtxt);font-variant-numeric:tabular-nums}
+.tl li.gap{padding-block:18px}
+.tl.dates li{grid-template-columns:7.5em minmax(0,1fr)}
+.tl li.gap span{color:var(--soft);font-style:italic}
+.src{font-size:15px;color:var(--soft)}
+.chk{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);background:var(--red)}
+</style>
+
+<section class="page" id="pg-roots" data-page="roots" hidden>
+  <div class="band phead" style="--c:var(--black)"><div class="wrap">
+    <div><h1>Roots</h1><p class="lede">Claytone's Métis branding comes from Clayton's own family, which runs back to Batoche. Both Jean Baptiste Boyers are in his family tree.</p></div>
+    <figure class="flag"><svg viewBox="0 0 300 150" role="img" aria-label="The blue Métis flag with its white infinity loop"><rect width="300" height="150" fill="#1F5AA6"/><path d="M150 75C168 50 214 47 214 75C214 103 168 100 150 75C132 50 86 47 86 75C86 103 132 100 150 75Z" fill="none" stroke="#fff" stroke-width="15"/></svg>
+      <figcaption>The Métis flag, <span class="mi">li paviyoon di Michif</span>.</figcaption></figure>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap twocol">
+    <div>
+      <h2 style="margin-bottom:18px">Jean Baptiste Boyer Jr.</h2>
+      <ol class="tl">
+        <li><b>1845</b><span>Born. A Métis merchant, and Clayton's great-great-great-grandfather.</span></li>
+        <li><b>1864</b><span>Marries Elizabeth Bousquet at St. Boniface.</span></li>
+        <li><b>1866</b><span>Settles at St. Laurent on the South Saskatchewan, and keeps a store at Batoche.</span></li>
+        <li><b>1882</b><span>Signs Gabriel Dumont's petition to the Prime Minister asking for a survey and land grants.</span></li>
+        <li><b>1883</b><span>The Boyer family store at Batoche is photographed. The Gabriel Dumont Institute holds the photograph.</span></li>
+        <li><b>1895</b><span>Jean Baptiste Boyer Jr. dies.</span></li>
+        <li class="gap"><b></b><span>131 years and five generations later</span></li>
+        <li><b>2026</b><span>Claytone opens, carrying the family name forward.</span></li>
+      </ol>
+    </div>
+    <div class="prose">
+      <h2 style="margin-top:0">His father</h2>
+      <p>Jean Baptiste Boyer Sr. married Helene McMillan. Their son kept the store at Batoche.</p>
+      <h2>The store photograph</h2>
+      <p>The Gabriel Dumont Institute holds an 1883 photograph of the Boyer family store at Batoche. You can see it in their Virtual Museum of Métis History and Culture.</p>
+      <p><a class="btn" href="https://www.metismuseum.ca/resource.php/150073">See Boyer's Store, 1883</a></p>
+      <h2>Why it matters here</h2>
+      <p>A trader's store was where a community met, traded and looked after each other. Claytone tries to work the same way: things are given freely, and the people who use them help shape them.</p>
+      <p class="src">Sources: Gabriel Dumont Institute, <a href="https://www.metismuseum.ca/media/document.php/14179.Biographies%20of%20Metis%20Petitioners.pdf">Biographies of Metis Petitioners: St. Antoine de Padoue, September 4th, 1882</a>, and <a href="https://www.metismuseum.ca/resource.php/150073">Boyer's Store, 1883</a>.</p>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.liner{background:var(--cream);color:var(--black);border-radius:28px 6px 28px 6px;padding:clamp(18px,3vw,28px);box-shadow:0 14px 26px -18px rgba(0,0,0,.6);border-top:8px solid var(--red)}
+.liner h2{font-size:36px;margin-bottom:4px}
+.liner h3{margin:18px 0 6px;font-size:16px;color:#5b564e}
+.liner ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--black)}
+.liner li{display:grid;grid-template-columns:2.4em 3.4em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dotted #b9ad94;font-size:16px;line-height:1.4}
+.liner li b{color:#B5232A}
+.liner li i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.bio p{max-width:66ch;margin:0 0 16px}
+.bio p:first-child{font-size:20px}
+.mc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (min-width:861px){.liner{position:sticky;top:24px}}
+@media (max-width:860px){.mc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="pg-meet-clayton" data-page="meet-clayton" hidden>
+  <div class="band phead" style="--c:var(--blue)"><div class="wrap">
+    <div><h1>Meet Clayton</h1><p class="lede">Teacher, tech coach, musician, gamer, and the one-person studio behind Claytone. In his own words.</p></div>
+    <div class="bigdisc" id="claydisc" style="max-width:260px;justify-self:center;width:100%"></div>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap mc">
+    <div class="bio">
+      <p><span class="mi">Taanishi</span>! I'm Clayton Boyer, a teacher in Moose Jaw, Saskatchewan.</p>
+      <p>I've taught since 2000, mostly in French Immersion, after a University of Regina education degree that came with a year in Quebec City. These days I teach a Grade 5/6 split, where the class is a community first and pen and paper still matter.</p>
+      <p>I spent years as an instructional coach and a technology coach, bringing 3D printing, coding and robotics into classrooms. I presented our FIRST Lego League program at ISTE, was named a Discovery Educator Network Star Educator, and have coached robotics, esports and game clubs. I've also served other teachers through our local teachers' association and the Saskatchewan Teachers' Federation.</p>
+      <p>I've always worked with good people, and any success I've had is because of the people around me. I've never wanted to be <i>the</i> guy. I just want to be a guy.</p>
+      <p>My family runs back to Batoche, where my great-great-great-grandfather Jean Baptiste Boyer kept a store (<a href="#roots">read the Boyer story</a>). I've done Treaty education and Truth and Reconciliation work for years, and started a Master of Indigenous Education to learn all I could about Indigenous ways, as a way to find myself and to decolonize. I set the degree aside to keep life in balance, but the learning keeps going.</p>
+      <p>At home it's my wife and our kids. I make music as Iron Métis, and my daughter jams with me. I'm a gamer and a Sega Saturn fan at heart. My kids and I are watching all of Star Trek in story order, and some of my best memories are of Waskesiu with my oldest friends, the W2K crew.</p>
+      <p>In 2019, when a moose statue in Norway turned out to be 30 centimetres taller than our Mac the Moose, I told a Canadian Press reporter that a top hat might help and that "we're going to be dignified and we're going to win." The quotes ran across Canada, and the feud made it all the way to The Late Show with Stephen Colbert, who called Mac a papier-mâché dog. Mac got bigger antlers and his title back anyway, and I'm taking partial credit.</p>
+      <p>I've always pushed technology, in education and everywhere else, to its limits to see what it can and can't do. That's my goal with AI. Claytone is where it all ends up: free, made with care, and built with AI with a teacher in charge. Say hi in the <a href="#guestbook">guestbook</a>.</p>
+    </div>
+    <div class="liner">
+      <h2>Liner notes</h2>
+      <p style="margin:0;font-size:15px;color:#5b564e">The career so far, as a track list.</p>
+      <h3>Side A</h3>
+      <ol>
+        <li><b>A1</b><i>1995</i><span>Baccalauréat en éducation at the University of Regina, with a year in Quebec City</span></li>
+        <li><b>A2</b><i>2000</i><span>First year teaching, in French Immersion</span></li>
+        <li><b>A3</b><i>2011</i><span>Instructional coach</span></li>
+        <li><b>A4</b><i>2013</i><span>ISTE in San Antonio, and the division's first Chromebook</span></li>
+      </ol>
+      <h3>Side B</h3>
+      <ol>
+        <li><b>B1</b><i>2014</i><span>Discovery Educator Network Star Educator</span></li>
+        <li><b>B2</b><i>2016</i><span>Presents FIRST Lego League at ISTE in Denver</span></li>
+        <li><b>B3</b><i>2018</i><span>President of the local teachers' association</span></li>
+        <li><b>B4</b><i>2019</i><span>Quoted across Canada in the Mac the Moose war with Norway</span></li>
+        <li><b>B5</b><i>2020</i><span>Technology coach</span></li>
+        <li><b>B6</b><i>Now</i><span>A Grade 5/6 split in Moose Jaw, and Claytone</span></li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="page" id="pg-charter" data-page="charter" hidden>
+  <div class="band phead" style="--c:var(--blue)"><div class="wrap">
+    <div><h1>The Claytone Charter</h1><p class="lede">The rulebook behind <a href="#a-good-way">A Good Way</a>: how every Claytone project, from apps and games to music and this website, lives up to it. Every release is checked against it before it ships.</p></div>
+    <div class="cards" style="grid-template-columns:minmax(0,1fr);margin:0"><div class="card" style="color:var(--black)"><h3>The mission</h3><p>Be like classic Sega: a studio of beloved franchises, games and apps alike, that push the limits of what AI can build safely and effectively.</p></div></div>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap twocol">
+    <div class="prose">
+      <h2 style="margin-top:0">What that means</h2>
+      <ul class="chk">
+        <li><b>Franchises, not one-offs:</b> recurring characters, worlds and app families that grow with every release, like the Chairman and crew, Nations at Midnight and the CLAI apps.</li>
+        <li><b>Sega spirit:</b> bold, fast, a little cheeky, with polish you can feel in the first ten seconds.</li>
+        <li><b>A sense of humour:</b> jokes, easter eggs and personality in everything, never at anyone's expense.</li>
+        <li><b>Easy to pick up:</b> like a great arcade cabinet, anyone can start in seconds without reading a manual.</li>
+        <li><b>Push the limits:</b> every project tries something AI makes possible that a one-person studio couldn't do before.</li>
+        <li><b>Safely, always:</b> the principles come first. Ambition never overrides them.</li>
+      </ul>
+      <h2>In the classroom</h2>
+      <p>Every classroom tool, lesson and resource also follows two teaching ideals.</p>
+      <ul class="chk">
+        <li><b>Balance pen and paper with digital.</b> Paper work stays central, and screens earn their place by doing what paper can't, like simulations, games and 3D printing, or by saving class time.</li>
+        <li><b>Encourage community and relationships.</b> The class is a community first. Tools bring students together and give them real roles, and never replace time with classmates and the teacher.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2 style="margin-top:0">The principles</h2>
+      <h3>Donationware</h3><p>Everything is free. Support is optional and never unlocks features; supporters get thanks and credit, like a name in the game credits. No donation asks inside anything students use.</p>
+      <h3>Old-web spirit</h3><p>Personal, handmade and fast, like the web before feeds and logins. No account needed to start, plain web tech that runs in Safari with no install, and pages quick enough for an older iPad.</p>
+      <h3>You own your data</h3><p>Your data lives on your own device or in your own Google Drive, not on Claytone servers. Export everything any time in a common format, and import it back. Delete means deleted.</p>
+      <h3>No subscriptions, no ads, no tracking</h3><p>No ad networks, no paid tiers, no analytics, and no selling or sharing data.</p>
+      <h3>Free services first</h3><p>Google Drive for storage and sync, free hosting for websites. If a free service shuts down or starts charging, you can export your data and move on. Everything is built and tested for old iPads and old phones, so nobody has to buy new gear to take part.</p>
+      <h3>Easy to use</h3><p>Someone succeeds on first open, without instructions. Big, clear buttons, plain words, readable text and strong contrast, on phones, tablets and the class iPad.</p>
+      <h3>Respectful and safe</h3><p>Collect the least information possible. No open chat with strangers, no loot boxes, no guilt mechanics like streak shaming or fake countdowns. Every release has a plain-language privacy note.</p>
+      <h3>Indigenous ways of knowing, where they fit</h3><p>Community and reciprocity are the heart of donationware. Learning through story, land, seasons and circles, with Michif words where they fit naturally. Ceremony and sacred items are never game mechanics or decoration.</p>
+      <h3>Features come from your feedback</h3><p>You suggest; Clayton decides what ships. Every release has a way to send feedback and a public changelog.</p>
+      <h3>Push AI forward, safely</h3><p>Clayton reviews and tests everything AI builds before it ships, and each release says how AI helped. Personal or student information never goes to an AI service without consent, and any AI feature inside an app is optional and explained in plain words. AI is treated with respect and gratitude, and used with care. Nothing ships just because AI made it fast: it has to be as good as handmade work.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="page" id="pg-support" data-page="support" hidden>
+  <div class="band phead" style="--c:var(--red)"><div class="wrap">
+    <div><h1>Support Claytone</h1><p class="lede">Everything Claytone makes is free, and it stays free. Support is optional, and it never unlocks features.</p></div>
+    <p class="big-mi"><span class="mi">Maarsii</span>!</p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band canoeband" aria-labelledby="cn"><div class="wrap">
+    <div class="cn-head"><h2 id="cn">Paddling to the flag</h2><p class="cn-fig" id="cnfig"></p></div>
+    <div class="cn-scene"><svg id="canoe" viewBox="0 0 1000 280" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cnstat"></svg></div>
+    <div class="cn-marks"><span>The dock: the start of the year</span><span>The Métis flag: this year's costs covered</span></div>
+    <p id="cnstat" class="cn-stat"></p>
+    <div class="twocol" style="margin-top:22px">
+      <div><h3 style="margin-bottom:8px">What support covers</h3><ul class="chk" id="cnrows"></ul></div>
+      <p class="src" style="margin:0;align-self:end">Every bit of support moves the canoe toward the flag. When she reaches it, this year's running costs are covered. Clayton moves the canoe by hand; nothing is tracked.</p>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap twocol">
+    <div class="prose">
+      <h2 style="margin-top:0">How to help</h2>
+      <p>There's no support link yet: Clayton is choosing between Patreon and Ko-fi. When it opens, there will be one link here for everything Claytone makes.</p>
+      <p>Until then, the best support is free: play the games, use the apps, share them with a friend, and <a href="#guestbook">sign the guestbook</a> with what you'd like next.</p>
+      <h2>What supporters get</h2>
+      <p>Thanks and credit, such as your name in a game's credits. Never extra features: everyone gets the same thing.</p>
+    </div>
+    <div class="prose">
+      <h2 style="margin-top:0">Where the money goes</h2>
+      <ul class="chk">
+        <li>What Claytone costs to run: the claytone.ca domain and Claude, the AI Clayton builds and draws with.</li>
+        <li>You'll never see a donation ask inside anything students use. Support links live here, on claytone.ca.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.canoeband{background:var(--card)}
+.cn-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:14px}
+.cn-fig{margin:0;font-size:clamp(22px,3vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
+.cn-fig small{font-size:17px;font-weight:400;color:var(--soft)}
+.cn-scene{border-radius:28px 6px 28px 6px;overflow:hidden;box-shadow:0 16px 30px -20px rgba(0,0,0,.6)}
+.cn-scene svg{display:block;width:100%;height:auto}
+.cn-marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;font-size:15px;color:var(--soft)}
+.cn-marks span:nth-child(2){text-align:right}
+.cn-stat{font-size:19px;margin:14px 0 0;max-width:70ch}
+.ctab{border-collapse:collapse;width:100%;max-width:520px}
+.ctab td{padding:8px 0;border-bottom:1px solid var(--line)}
+.ctab td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
+.ctab tr.tot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.gb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:800px){.gb{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:28px 6px 28px 6px;padding:clamp(18px,3vw,28px)}
+.form label{display:grid;gap:4px;font-weight:700}
+.form input,.form select,.form textarea{font:16px/1.4 "Atkinson Hyperlegible",sans-serif;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.form textarea{min-height:120px;resize:vertical}
+.form small{font-weight:400;color:var(--soft)}
+.msg{margin:0;font-weight:700}
+.entries{display:grid;gap:14px}
+.entry{border-left:5px solid var(--turq);padding:4px 0 4px 16px}
+.entry p{margin:2px 0 0}
+.entry .who{font-weight:700}
+.entry .when{color:var(--soft);font-size:15px}
+</style>
+<section class="page" id="pg-guestbook" data-page="guestbook" hidden>
+  <div class="band phead" style="--c:var(--green)"><div class="wrap">
+    <div><h1>Guestbook</h1><p class="lede">Old web, old manners. Say hello, tell Clayton what you liked, or ask for a feature. Every idea gets read; Clayton decides what ships.</p></div>
+    <p class="big-mi"><span class="mi">Taanishi kiiya?</span></p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap gb">
+    <form class="form" id="gbform" name="guestbook">
+      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+      <h2 style="font-size:40px">Sign the guestbook</h2>
+      <label for="gb-name">Your first name or a nickname<input id="gb-name" name="name" required maxlength="40" autocomplete="given-name"></label>
+      <label for="gb-from">Where you're from <small>(optional, like a town or province)</small><input id="gb-from" name="from" maxlength="60"></label>
+      <label for="gb-about">What it's about<select id="gb-about" name="about"></select></label>
+      <label for="gb-msg">Your note<textarea id="gb-msg" name="message" required maxlength="800"></textarea></label>
+      <p class="src" style="margin:0">Please leave out last names, emails and anything private. Clayton reads every entry before it appears here.</p>
+      <div><button class="btn" type="submit">Sign it</button></div>
+      <p class="msg" id="gbmsg" role="status"></p>
+    </form>
+    <div>
+      <h2 style="margin-bottom:16px">Signed by</h2>
+      <div class="entries" id="entries"></div>
+      <p class="src" style="margin-top:22px">Entries go to a Google Sheet in Clayton's own Google Drive, not to any advertiser. Want yours taken down? Sign again and say so, and Clayton will delete it.</p>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.b88s{display:flex;flex-wrap:wrap;gap:10px}
+.b88s a{display:block;line-height:0}
+.big88 .b88{width:176px;height:62px;image-rendering:pixelated}
+.nb{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.nb a{font-weight:700;font-size:19px}
+.nb span{display:block;color:var(--soft);font-size:16px}
+</style>
+<section class="page" id="pg-links" data-page="links" hidden>
+  <div class="band phead" style="--c:var(--turq)"><div class="wrap" style="color:var(--black)">
+    <div><h1>Links</h1><p class="lede">Neighbours on the web, the old way: a page of links to sites worth visiting, and buttons you can use to link back.</p></div>
+    <p class="big-mi" style="color:var(--black)"><span class="mi">Li waazayn</span></p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap twocol">
+    <div>
+      <h2 style="margin-bottom:16px">Neighbours</h2>
+      <ul class="nb">
+        <li><a href="https://www.metismuseum.ca">Virtual Museum of Métis History and Culture</a><span>The Gabriel Dumont Institute's museum, where the Boyer store photograph lives.</span></li>
+        <li><a href="https://www.metismuseum.ca/michif_tools.php">Michif Tools</a><span>Dictionaries and lessons from GDI, where you can hear Michif spoken.</span></li>
+        <li><a href="https://www.metismuseum.ca/exhibits/voices">Indigenous Voices</a><span>Michif phrases from the Gabriel Dumont Institute.</span></li>
+        <li><a href="https://indigenouspeoplesatlasofcanada.ca/article/languages/">Indigenous Peoples Atlas of Canada: Languages</a><span>Where Michif fits among Indigenous languages in Canada.</span></li>
+        <li><a href="https://open.spotify.com/artist/7cBGxifwFjZbNpUWhLCMUA">Iron Métis on Spotify</a><span>Clayton's music.</span></li>
+      </ul>
+      <p class="src" style="margin-top:20px">Know a site that belongs here? Say so in the <a href="#guestbook">guestbook</a>.</p>
+    </div>
+    <div class="big88">
+      <h2 style="margin-bottom:12px">Link to us</h2>
+      <p style="margin:0 0 16px">Classic 88×31 buttons, one for Claytone and one for each division. Pick one, and link it to claytone.ca.</p>
+      <div class="b88s" id="b88big"></div>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.mtab{width:100%;border-collapse:collapse;font-size:17px}
+.mtab th{text-align:left;font-size:15px;color:var(--soft);font-weight:700;padding:8px 12px 8px 0;border-bottom:3px solid var(--ink)}
+.mtab td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.mtab td:first-child{font-weight:700;font-style:italic;color:var(--redtxt)}
+@media (max-width:600px){.mtab thead{display:none}.mtab tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.mtab td{border:0;padding:2px 0}}
+</style>
+<section class="page" id="pg-michif" data-page="michif" hidden>
+  <div class="band phead" style="--c:var(--blue)"><div class="wrap">
+    <div><h1>Michif on this site</h1><p class="lede">Michif is the language of the Métis, mixing Cree and French. A few Heritage Michif words are sprinkled through the site; tap or hover over one to see what it means.</p></div>
+    <p class="big-mi"><span class="mi">Taanishi</span>!</p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap twocol">
+    <div class="scroll"><table class="mtab"><thead><tr><th>Michif</th><th>English</th><th>Where it appears</th></tr></thead><tbody id="mrows"></tbody></table></div>
+    <div class="prose">
+      <h2 style="margin-top:0">Where the words come from</h2>
+      <p>These words come from the Gabriel Dumont Institute, Saskatchewan's Métis education institute. Michif is an oral language with no standard spelling, so the site follows GDI's spellings.</p>
+      <p>The footer's goodbye is how Clayton says it to his students: <span class="mi">Mina kaawaapamatin</span>. GDI's recording puts <i lang="crg">mina</i> last, as <i lang="crg">Kaawaapamatin mina</i>; both orders are used and mean the same thing.</p>
+      <p>To hear the words spoken and learn more, visit GDI's <a href="https://www.metismuseum.ca/michif_tools.php">Michif Tools</a> and <a href="https://www.metismuseum.ca/exhibits/voices">Indigenous Voices</a>.</p>
+      <p><span class="mi">Maarsii</span> to the Gabriel Dumont Institute for keeping these words alive and shared.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="page" id="pg-changelog" data-page="changelog" hidden>
+  <div class="band phead" style="--c:var(--black)"><div class="wrap">
+    <div><h1>Changelog</h1><p class="lede">What changed and when, for the site and for every release. Ideas from the guestbook show up here when they ship.</p></div>
+    <p class="big-say" id="lastup"></p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap twocol">
+    <div><h2 style="margin-bottom:16px">This site</h2><ol class="tl dates" id="sitelog"></ol></div>
+    <div><h2 style="margin-bottom:16px">Releases</h2><div class="entries" id="rellog"></div></div>
+  </div></div>
+</section>
+
+<section class="page" id="pg-legal" data-page="legal" hidden>
+  <div class="band phead" style="--c:var(--black)"><div class="wrap">
+    <div><h1>Legal</h1><p class="lede">The fine print, in plain words. Claytone is one teacher's hobby studio, not a company, and everything here is free.</p></div>
+    <p class="big-say">Free.<br>As is.<br>Made with care.</p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap twocol">
+    <div class="prose">
+      <h2 style="margin-top:0">Using Claytone</h2>
+      <ul class="chk">
+        <li>Everything on claytone.ca is free to use, and it's offered as is, without any warranty. Clayton tests everything, but games and apps can have bugs. As far as the law allows, Claytone isn't responsible for lost progress or other problems from using them.</li>
+        <li>Your progress lives on your own device. Clearing your browser's data deletes it, so keep any backups an app offers you.</li>
+        <li>Classroom tools are only used with school division approval, and student information never appears on this site.</li>
+      </ul>
+      <h2>The guestbook</h2>
+      <ul class="chk">
+        <li>By signing, you let Claytone post your entry with the name you gave. Clayton may shorten it, and decides what gets posted.</li>
+        <li>Be kind, and keep private details out. Ask in the guestbook and your entry is removed.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2 style="margin-top:0">Names that belong to others</h2>
+      <ul class="chk">
+        <li>Star Trek and its names and titles belong to Paramount. Star Trekkin' is an unofficial, fan-made watch guide, not connected to or endorsed by Paramount, and it uses no Star Trek logos or artwork.</li>
+        <li>"Ohio" was written by Neil Young. The Iron Métis cover reaches listeners through licensed streaming services like Spotify.</li>
+        <li>Michif words on this site come from the Gabriel Dumont Institute, credited on the <a href="#michif">Michif page</a>. Real people in W2K stories appear by nickname only.</li>
+        <li>Other product names belong to their owners.</li>
+      </ul>
+      <h2>Privacy</h2>
+      <p>See the <a href="#privacy">privacy note</a>. Questions or concerns? Leave a note in the <a href="#guestbook">guestbook</a>.</p>
+      <p class="src">Written in plain language, not by a lawyer. Last updated Dec 5, 2026.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="page" id="pg-privacy" data-page="privacy" hidden>
+  <div class="band phead" style="--c:var(--green)"><div class="wrap">
+    <div><h1>Privacy</h1><p class="lede">In plain words: this site doesn't know who you are, and it doesn't want to.</p></div>
+    <p class="big-say">No ads.<br>No cookies.<br>No accounts.</p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap twocol">
+    <div class="prose">
+      <h2 style="margin-top:0">What this site keeps</h2>
+      <ul class="chk">
+        <li>No accounts, no cookies, no ads and no analytics.</li>
+        <li>The site is hosted on GitHub Pages, which keeps the standard server logs every web host keeps.</li>
+        <li>Guestbook entries go to a Google Sheet in Clayton's own Google Drive. Only entries Clayton approves appear on the site, with a first name or nickname only. Ask in the guestbook and yours is deleted.</li>
+        <li>Claytone never sells or shares anything about you.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2 style="margin-top:0">What else it calls, for now</h2>
+      <ul class="chk">
+        <li>Fonts load from Google Fonts. They'll move onto claytone.ca itself.</li>
+        <li>The cover for Ohio comes from Spotify, and the Spotify player only loads if you tap Load the player.</li>
+        <li>The games and apps keep your progress on your own device. Each release's page says exactly what it stores and how to delete it.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<style>
+footer{background:#141417;color:#e9e4d8}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end}
+footer .logo{font-size:38px;color:var(--cream)}
+footer p{margin:6px 0 0;color:#c3bcae;font-size:15px}
+footer .links a{color:#e9e4d8;font-weight:700}
+footer .bye{font-size:18px;color:var(--cream)}
+@media (max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="sash" aria-hidden="true"></div>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#"><img src="brand/claytone.svg" alt="" width="52" height="52" style="vertical-align:-10px;margin-right:10px">Claytone</a>
+      <p class="bye"><span class="mi">Mina kaawaapamatin</span>!</p>
+      <p>Made by Claytone · Claytone Media Conglomerate · Saskatchewan, Canada · © 2026</p>
+      <div class="links" style="margin-top:10px"><a href="#michif">Michif on this site</a><a href="#charter">Charter</a><a href="#changelog">Changelog</a><a href="#privacy">Privacy</a><a href="#legal">Legal</a><a href="#support">Support</a><a href="#guestbook">Guestbook</a><a href="#links">Links</a></div>
+    </div>
+    <div class="b88s" id="b88"></div>
+  </div>
+</footer>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--black);color:var(--cream);padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px -10px #000;z-index:20;max-width:90vw;text-align:center" hidden></div>
+
+<style>
+.pband{background:var(--c);color:#fff}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
+.cover{aspect-ratio:1;border-radius:40px 8px 40px 8px;overflow:hidden;box-shadow:0 24px 40px -24px rgba(0,0,0,.7);background:#111}
+.cover>*{width:100%;height:100%;display:block;object-fit:cover}
+.crumb{font-weight:700;font-size:15px;opacity:.92;margin:0 0 10px}
+.crumb a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.pinfo h1{margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lede{font-size:18px;margin:0 0 22px;max-width:60ch}
+.get{background:rgba(0,0,0,.24);border-radius:24px 6px 24px 6px;padding:18px 20px;margin-bottom:22px}
+.get h2{font:700 21px/1.2 "Atkinson Hyperlegible",sans-serif;margin-bottom:6px}
+.get p{margin:0 0 12px}
+.get .bt,.bt{display:flex;flex-wrap:wrap;gap:10px}
+.get .btn.ghost{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:0}
+.facts div{border-top:1px solid rgba(255,255,255,.35);padding-top:8px}
+.facts dt{font-size:14px;opacity:.85}
+.facts dd{margin:0;font-weight:700}
+.thanks{font:400 18px/1.4 "Special Elite",monospace;margin:0 0 18px}
+.sec h2{margin-bottom:20px}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(640px,86%);margin:0;scroll-snap-align:start}
+.gal img{width:100%;border-radius:8px;display:block;background:#000}
+.gal figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.gnav{display:flex;gap:10px;margin-top:12px}
+.gnav button{min-width:46px;min-height:46px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 18px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.spot{max-width:720px}
+.spot iframe{width:100%;height:152px;border:0;border-radius:12px}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px}
+.feat li{position:relative;padding:10px 0 10px 34px;border-top:1px solid var(--line)}
+.feat li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(20px,3vw,40px)}
+.care h3{margin-bottom:8px}
+.care p{margin:0}
+.care ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.care ol b{display:block;font-size:15px;color:var(--soft)}
+.free{background:var(--gold);color:var(--black)}
+.free .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
+.free p{margin:0;font-size:19px;max-width:56ch}
+.free .btn.ghost{color:var(--black)}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.more a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;padding:10px;border:1px solid var(--line);border-radius:22px 6px 22px 6px}
+.more a:hover{border-color:var(--ink)}
+.more b{font-size:18px;line-height:1.15}
+.more span{display:block;font-size:14px;color:var(--soft)}
+.dgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.dgrid .rec{max-width:420px}
+.dname{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:0 0 6px}
+.tag{font-size:21px;font-weight:700;margin:0 0 14px;opacity:.95}
+.uc{display:inline-block;margin-top:16px;padding:6px 14px;font:700 14px/1.3 "Atkinson Hyperlegible",sans-serif;color:#111;background:repeating-linear-gradient(-45deg,#ffd400 0 12px,#111 12px 24px);border-radius:4px}
+.uc span{background:#ffd400;padding:2px 8px}
+.rec{position:relative;display:block;padding-right:26%;text-decoration:none;color:#fff}
+.rec .disc{position:absolute;top:4%;right:0;width:74%;aspect-ratio:1;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.rec:hover .disc,.rec:focus-visible .disc{transform:translateX(12%) rotate(200deg)}
+.sleeve{container-type:inline-size;position:relative;aspect-ratio:1;border-radius:6px;padding:clamp(10px,1.6vw,18px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden}
+.sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.12));pointer-events:none}
+.sleeve .k{font-size:14px;font-weight:700;opacity:.9}
+.sleeve .n{font-size:clamp(14px,12cqw,30px);line-height:1.1;position:relative}
+.rec[data-d=elchairmante-games] .n{font-size:clamp(10px,6cqw,18px);line-height:1.6}
+.sleeve .em{position:absolute;right:9%;top:22%;width:44%;height:auto}
+@media (max-width:760px){.pgrid,.dgrid{grid-template-columns:minmax(0,1fr)}.feat,.care{grid-template-columns:minmax(0,1fr)}.cover{max-width:440px}}
+</style>
+
+<script src="catalog.js"></script>
+<script>
+{
+const C = window.CLAYTONE;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const divOf = id => C.divisions.find(d => d.id === id);
+const prodOf = id => C.products.find(p => p.id === id);
+const embedOK = !/claude|anthropic/i.test(location.hostname) && location.protocol.startsWith("http");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const home = document.getElementById("home"), view = document.getElementById("view");
+const pages = [...document.querySelectorAll(".page")];
+const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299*(n>>16) + 0.587*(n>>8&255) + 0.114*(n&255)) / 255; };
+const inkOn = hex => lum(hex) > .6 ? "#1B1B1F" : "#FAF6EC";
+// the infinity loop, centred on cx,cy, w wide and h tall
+const inf = (cx, cy, w, h) => { const X = x => (cx + x*w/2).toFixed(1), Y = y => (cy + y*h/2).toFixed(1);
+  return `M${X(0)} ${Y(0)}C${X(.286)} ${Y(-.68)} ${X(1)} ${Y(-.76)} ${X(1)} ${Y(0)}C${X(1)} ${Y(.76)} ${X(.286)} ${Y(.68)} ${X(0)} ${Y(0)}C${X(-.286)} ${Y(-.68)} ${X(-1)} ${Y(-.76)} ${X(-1)} ${Y(0)}C${X(-1)} ${Y(.76)} ${X(-.286)} ${Y(.68)} ${X(0)} ${Y(0)}Z`; };
+
+// the jukebox glass: an atomic starburst of beadwork petals, with an infinity orbit
+const burst = () => {
+  const cx = 500, cy = 470, n = 15, cols = ["#F2B632","#B5232A","#3FB8AF","#FAF6EC","#2E7D4F"];
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let o = `<defs><radialGradient id="gl" cx=".5" cy="1" r=".95"><stop offset="0" stop-color="#3a7bd0"/><stop offset=".5" stop-color="#1F5AA6"/><stop offset="1" stop-color="#0d2348"/></radialGradient></defs><rect width="1000" height="440" fill="url(#gl)"/>`;
+  for (let i = 0; i < 24; i++) { const x = rnd()*1000, y = rnd()*260, r = 3 + rnd()*7;
+    o += `<path d="M${x} ${y-r}L${x+r*.25} ${y-r*.25}L${x+r} ${y}L${x+r*.25} ${y+r*.25}L${x} ${y+r}L${x-r*.25} ${y+r*.25}L${x-r} ${y}L${x-r*.25} ${y-r*.25}Z" fill="#FAF6EC" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`; }
+  for (let i = 0; i < n; i++) {
+    const deg = -84 + i*168/(n-1), L = i % 2 ? 300 : 470, r0 = 70, w = i % 2 ? 34 : 46, c = cols[i % cols.length];
+    const bead = c === "#FAF6EC" || c === "#F2B632" ? "#B5232A" : "#FAF6EC";
+    let beads = ""; for (let y = r0 + 26; y < L - 18; y += 19) beads += `<circle cx="0" cy="${-y}" r="4.2" fill="${bead}"/>`;
+    for (let y = r0 + 60; y < L - 60; y += 38) beads += `<circle cx="${w*.42}" cy="${-y}" r="3" fill="${bead}" opacity=".8"/><circle cx="${-w*.42}" cy="${-y}" r="3" fill="${bead}" opacity=".8"/>`;
+    o += `<g transform="translate(${cx} ${cy}) rotate(${deg})"><path d="M0 ${-r0}C${w} ${-r0-(L-r0)*.3} ${w*.8} ${-L+(L-r0)*.16} 0 ${-L}C${-w*.8} ${-L+(L-r0)*.16} ${-w} ${-r0-(L-r0)*.3} 0 ${-r0}Z" fill="${c}" opacity=".94"/>${beads}</g>`;
+  }
+  o += `<circle cx="${cx}" cy="${cy}" r="150" fill="#F2B632" opacity=".22"/>`;
+  // the 45 on the turntable, at 45 rpm, with a chrome tonearm
+  let grooves = ""; for (let g = 90; g > 44; g -= 7) grooves += `<circle r="${g}" fill="none" stroke="#2b2b33" stroke-width="1.2"/>`;
+  const spin = reduce ? "" : `<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.33s" repeatCount="indefinite"/>`;
+  o += `<g transform="translate(500 168)">
+    <circle r="106" fill="#0d2348" opacity=".55"/>
+    <g>${spin}<circle r="98" fill="#0e0e10"/>${grooves}<circle r="38" fill="#B5232A"/>
+      <path d="${inf(0, 10, 34, 13)}" fill="none" stroke="#FAF6EC" stroke-width="2.4"/>
+      <text y="-9" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#FAF6EC">CLAYTONE</text>
+      <circle r="5" fill="#f3f1ec"/></g>
+    <path d="M-64 -56A86 86 0 0 1 -14 -84" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="150" cy="-72" r="15" fill="#c9ced4" stroke="#6f7780" stroke-width="3"/>
+    <path d="M150 -72L98 28L72 40" fill="none" stroke="#eef1f4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 -72L98 28L72 40" fill="none" stroke="#8b939e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="58" y="33" width="24" height="13" rx="3" transform="rotate(-25 70 40)" fill="#c9ced4" stroke="#6f7780" stroke-width="2"/>
+  </g>`;
+  const orbit = inf(500, 300, 820, 250);
+  o += `<path id="orb" d="${orbit}" fill="none" stroke="#FAF6EC" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 17" opacity=".85"/>`;
+  o += `<circle r="11" fill="#F2B632" stroke="#B5232A" stroke-width="3">${reduce ? "" : `<animateMotion dur="12s" repeatCount="indefinite" path="${orbit}"/>`}</circle>`;
+  document.getElementById("burst").innerHTML = o;
+};
+
+// a 45 rpm record with a coloured label
+const disc = (label, word = "CLAYTONE") => `<svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="49" fill="#0e0e10"/>
+  ${[45,41,37,33,29,25].map(r => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="#26262b" stroke-width=".6"/>`).join("")}
+  <path d="M18 30 A38 38 0 0 1 44 12" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="19" fill="${label}"/>
+  <path d="${inf(50, 58, 16, 7)}" fill="none" stroke="${inkOn(label)}" stroke-width="1.3" opacity=".7"/>
+  <text x="50" y="42" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="4.6" fill="${inkOn(label)}">${esc(word)}</text>
+  <circle cx="50" cy="50" r="3.2" fill="#f3f1ec"/>
+</svg>`;
+
+// division logos come from the shared files in brand/, the same ones every game and app uses
+const emblem = d => `<img class="em" src="brand/${d.id}.svg" alt="">`;
+
+const sleeveLink = d => `<a class="rec" data-d="${d.id}" href="#${d.id}" aria-label="${esc(d.name)}: ${esc(d.kind)}">
+  ${disc(d.label)}
+  <div class="sleeve" style="background:${d.color}">${emblem(d)}<span class="k">${esc(d.code)} · ${esc(d.kind)}</span><span class="n" style="font-family:${d.font}">${esc(d.name)}</span></div>
+</a>`;
+
+// classic 88x31 web buttons
+const b88 = (d, href) => { const name = d.name.toUpperCase(), size = Math.min(8, 74 / name.length).toFixed(1);
+  return `<a href="${href}" title="${esc(d.name)}"><svg class="b88" width="88" height="31" viewBox="0 0 88 31" role="img" aria-label="${esc(d.name)}"><rect width="88" height="31" fill="${d.color}"/><path d="M0 0h88v1H1v30H0z" fill="#fff" opacity=".55"/><path d="M88 31H0v-1h87V0h1z" fill="#000" opacity=".55"/><rect x="3.5" y="3.5" width="81" height="24" fill="none" stroke="${d.label}"/><text x="44" y="${(15.5 + size/2).toFixed(1)}" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="${size}" fill="${d.color === "#FAF6EC" ? "#1B1B1F" : "#fff"}">${esc(name)}</text></svg></a>`; };
+const CLAYBTN = { name: "Claytone", color: "#1F5AA6", label: "#F2B632" };
+
+// cover art for each release
+const pixelScene = () => {
+  const px = [], r = (x,y,w,h,c) => px.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`);
+  [["#24164a",0,8],["#3a1d5e",8,6],["#5e2569",14,5],["#8c3368",19,4],["#c24e5f",23,4],["#ee7a4e",27,4],["#ffb35c",31,3]].forEach(([c,y,h]) => r(0,y,64,h,c));
+  [[6,4],[15,9],[27,3],[35,11],[22,14],[9,16],[57,15]].forEach(([x,y]) => r(x,y,1,1,"#fff"));
+  r(46,5,6,6,"#ffe7a3"); r(45,6,1,4,"#ffe7a3"); r(52,6,1,4,"#ffe7a3"); r(49,5,3,2,"#f6c86b");
+  r(0,30,64,6,"#1c3346");
+  const tree = (x,b,h,c) => { for (let i=0;i<h;i++){ const wdt = 1 + 2*Math.floor((i+1)/2.2); r(x-Math.floor(wdt/2), b-h+i, wdt, 1, c); } r(x,b,1,2,"#3a2412"); };
+  [[3,34,12],[9,33,15],[15,35,10],[52,34,13],[58,32,16],[63,35,11]].forEach(([x,b,h]) => tree(x,b,h,"#0d2e22"));
+  r(0,36,64,10,"#1f4f7a"); [[6,38,10],[30,40,14],[48,43,8],[18,44,6]].forEach(([x,y,w2]) => r(x,y,w2,1,"#4f8fc4"));
+  r(28,38,10,1,"#ffb35c");
+  r(0,46,64,3,"#8b6a3e"); r(0,49,64,15,"#2b4d26"); [[4,52],[20,58],[44,61],[58,54],[34,51]].forEach(([x,y]) => r(x,y,2,1,"#3f6b34"));
+  for (let i=0;i<9;i++) r(14-i, 44+i, 2*i+1, 1, i%2 ? "#ff8a2a" : "#ff9d45");
+  r(13,49,3,4,"#2a1608");
+  r(36,47,19,8,"#6a3aa0"); r(38,44,13,4,"#6a3aa0"); r(39,45,4,2,"#a9dcff"); r(44,45,4,2,"#a9dcff"); r(36,51,19,1,"#8b5cc4"); r(52,48,3,2,"#ffe7a3");
+  r(38,55,4,3,"#111"); r(49,55,4,3,"#111");
+  r(25,54,6,1,"#5a3a1a"); r(26,51,4,3,"#ff7a1a"); r(27,49,2,2,"#ffd23f"); r(27,52,2,1,"#fff1a8");
+  [[22,48],[33,50],[30,46]].forEach(([x,y]) => r(x,y,1,1,"#e0c060"));
+  return `<svg viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Pixel art: a tent, a purple van and a campfire by a lake at Waskesiu at dusk">${px.join("")}<text x="32" y="7.5" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="4" fill="#fff">WASKESIU</text></svg>`;
+};
+
+const nationsArt = () => {
+  const cols = ["#0f7a6e","#ffd23f","#16161c","#ffffff"];
+  const R = 128, cx = 200, cy = 200;
+  const arc = (a0,a1,c) => { const p = a => [cx + (R+22)*Math.cos(a), cy + (R+22)*Math.sin(a)];
+    const [x0,y0] = p(a0), [x1,y1] = p(a1); return `<path d="M${x0} ${y0} A${R+22} ${R+22} 0 0 1 ${x1} ${y1}" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/>`; };
+  const q = Math.PI/2, g = .12;
+  const ticks = Array.from({length:12}, (_,i) => { const a = i/12*2*Math.PI - q, l = i ? 14 : 26;
+    return `<line x1="${cx+(R-6)*Math.cos(a)}" y1="${cy+(R-6)*Math.sin(a)}" x2="${cx+(R-6-l)*Math.cos(a)}" y2="${cy+(R-6-l)*Math.sin(a)}" stroke="#16161c" stroke-width="${i?5:9}" stroke-linecap="round"/>`; }).join("");
+  const hand = (frac,len,wid,c) => { const a = frac*2*Math.PI - q; return `<line x1="${cx}" y1="${cy}" x2="${cx+len*Math.cos(a)}" y2="${cy+len*Math.sin(a)}" stroke="${c}" stroke-width="${wid}" stroke-linecap="round"/>`; };
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Illustration: a clock at three minutes to midnight, ringed by four nations' colours">
+    <rect width="400" height="400" fill="#d9342b"/><rect y="300" width="400" height="100" fill="#b82a22"/>
+    ${cols.map((c,i) => arc(i*q - q + g, (i+1)*q - q - g, c)).join("")}
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="#fbf8f1"/><path d="M${cx} ${cy} L${cx} ${cy-R+3} A${R-3} ${R-3} 0 0 0 ${cx+(R-3)*Math.cos(-q-3/60*2*Math.PI)} ${cy+(R-3)*Math.sin(-q-3/60*2*Math.PI)} Z" fill="#f6cfc9"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#16161c" stroke-width="10"/>
+    ${ticks}${hand(57/60/12 + 11/12,62,12,"#16161c")}${hand(57/60,104,7,"#16161c")}${hand(.985,108,4,"#d9342b")}
+    <circle cx="${cx}" cy="${cy}" r="10" fill="#16161c"/>
+  </svg>`;
+};
+
+let gid = 0;
+const handsUpArt = () => {
+  const ink = "#15171c";
+  const fingers = [[124,96],[164,70],[204,78],[244,104]].map(([x,y]) => `<rect x="${x}" y="${y}" width="36" height="${236-y}" rx="18"/>`).join("");
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="The Hands Up icon: a raised hand on pencil yellow">
+    <rect width="400" height="400" fill="#ffd23f"/>
+    ${Array.from({length:9}, (_,i) => `<rect y="${40 + i*40}" width="400" height="2" fill="${ink}" opacity=".07"/>`).join("")}
+    <g fill="#fff" stroke="${ink}" stroke-width="12" stroke-linejoin="round">${fingers}
+      <rect x="66" y="196" width="36" height="96" rx="18" transform="rotate(-38 84 244)"/>
+      <path d="M118 198 H286 V252 C286 302 252 330 204 330 C150 330 118 300 118 252 Z"/></g>
+    <text x="200" y="372" text-anchor="middle" font-family="'Atkinson Hyperlegible',sans-serif" font-weight="700" font-size="30" letter-spacing="4" fill="${ink}">HANDS UP</text>
+  </svg>`;
+};
+
+const trekArt = () => {
+  const g = "pl" + (++gid);
+  const cols = ["#2aa198","#e0a030","#4a6cf0","#f07a30","#e04545","#8a5cf0","#33a060","#e04a8a"];
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const stars = Array.from({length:60}, () => `<circle cx="${(rnd()*400).toFixed(1)}" cy="${(rnd()*400).toFixed(1)}" r="${(0.6+rnd()*1.4).toFixed(1)}" fill="#fff" opacity="${(0.3+rnd()*0.6).toFixed(2)}"/>`).join("");
+  const marks = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) {
+    const i = r*9 + c, x = 44 + c*30, y = 70 + r*30, col = cols[Math.floor(i/7) % cols.length], done = i < 31;
+    marks.push(i === 31 ? `<rect x="${x-2}" y="${y-2}" width="26" height="26" rx="6" fill="none" stroke="#ff6b5a" stroke-width="3"/>`
+      : `<rect x="${x}" y="${y}" width="22" height="22" rx="${i % 5 === 2 ? 11 : 5}" fill="${col}" opacity="${done ? 1 : .22}"/>`);
+  }
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Illustration: a grid of watched and unwatched episode marks in a starfield above a planet">
+    <defs><radialGradient id="${g}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5b7cf5"/><stop offset=".6" stop-color="#2c2f8a"/><stop offset="1" stop-color="#141236"/></radialGradient></defs>
+    <rect width="400" height="400" fill="#15122b"/>${stars}
+    <circle cx="300" cy="420" r="170" fill="url(#${g})"/><ellipse cx="300" cy="372" rx="240" ry="36" fill="none" stroke="#ffd27a" stroke-width="3" opacity=".6" transform="rotate(-10 300 372)"/>
+    ${marks.join("")}
+  </svg>`;
+};
+
+const art = p => {
+  const lab = divOf(p.division[0]).label;
+  if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.title)} cover art" onerror="this.outerHTML=this.dataset.fb" data-fb='${disc(lab, p.title.toUpperCase()).replace(/'/g,"&#39;")}'>`;
+  if (p.art === "waskesiu") return pixelScene();
+  if (p.art === "nations") return nationsArt();
+  if (p.art === "handsup") return handsUpArt();
+  if (p.art === "trek") return trekArt();
+  return disc(lab);
+};
+
+const row = p => `<a class="row" href="#${p.id}">
+  <div class="thumb">${art(p)}</div>
+  <div><h3>${esc(p.title)}</h3><p class="s">${esc(p.summary)}</p></div>
+  <div class="d">${p.division.map(id => esc(divOf(id).name)).join(" × ")}</div>
+  <div class="f">${esc(p.format)}<br><span class="pill">${esc(p.status)}</span></div>
+  <div class="c">${esc(p.cat)}</div></a>`;
+
+// Michif words: tap or hover for the English
+const MI = new Map(C.michif.map(([m, en]) => [m.toLowerCase().replace(/[?!.]/g, ""), en]));
+const enhanceMi = root => root.querySelectorAll(".mi:not([tabindex])").forEach(el => {
+  const word = el.textContent.trim(), en = MI.get(word.toLowerCase().replace(/[?!.]/g, ""));
+  if (!en) return;
+  el.tabIndex = 0;
+  el.innerHTML = `<span lang="crg">${esc(word)}</span><span class="tip"> (Michif: ${esc(en)}) <a href="https://www.metismuseum.ca/michif_tools.php">Hear Michif spoken</a></span>`;
+});
+document.addEventListener("click", e => {
+  const m = e.target.closest(".mi");
+  document.querySelectorAll(".mi.open").forEach(x => { if (x !== m) x.classList.remove("open"); });
+  if (m && !e.target.closest("a")) m.classList.toggle("open");
+});
+
+// home
+if (new Date().getHours() < 12) document.getElementById("hello").textContent = "Boon matayn";
+burst();
+document.getElementById("strips").innerHTML = C.divisions.map(d => {
+  const n = C.products.filter(p => p.division.includes(d.id)).length;
+  return `<a class="strip" data-d="${d.id}" href="#${d.id}" style="--c:${d.color}"><b class="code">${esc(d.code)}</b><span class="t" style="font-family:${d.font}">${esc(d.name)}</span><span class="k">${esc(d.kind)} · ${n} release${n === 1 ? "" : "s"}</span></a>`; }).join("");
+document.getElementById("rows").innerHTML = C.products.map(row).join("");
+document.getElementById("bigdisc").innerHTML = disc("#B5232A");
+document.getElementById("claydisc").innerHTML = disc("#F2B632", "CLAYTON");
+const buttons = [b88(CLAYBTN, "#"), ...C.divisions.map(d => b88(d, "#" + d.id))].join("");
+document.getElementById("b88").innerHTML = buttons;
+document.getElementById("b88big").innerHTML = buttons;
+
+// the canoe: a Métis woman paddling from the dock toward the flag as support covers the year's costs
+const canoeView = () => {
+  const S = C.support, r = Math.max(0, Number(S.progress) || 0) / 100;
+  document.getElementById("cnfig").innerHTML = `${Math.round(Math.min(r, 1)*100)}% <small>of ${esc(S.year)}'s costs covered</small>`;
+  document.getElementById("cnrows").innerHTML = S.covers.map(k => `<li>${esc(k)}</li>`).join("");
+  document.getElementById("cnstat").textContent = r <= 0 ? "The canoe is still at the dock: the support link opens soon."
+    : r < 1 ? `She's ${Math.round(r*100)}% of the way to the flag.` : "She's reached the flag. Maarsii! This year's costs are covered.";
+  const x = 120 + 600*Math.min(r, 1);
+  let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const tree = (tx, b, h) => `<path d="M${tx} ${b-h}L${tx+h*.28} ${b-h*.45}H${tx+h*.14}L${tx+h*.36} ${b}H${tx-h*.36}L${tx-h*.14} ${b-h*.45}H${tx-h*.28}Z" fill="#1f4a35"/>`;
+  const ripples = Array.from({length: 26}, () => { const rx = rnd()*1000, ry = 190 + rnd()*85, w = 14 + rnd()*30; return `<path d="M${rx.toFixed(0)} ${ry.toFixed(0)}h${w.toFixed(0)}" stroke="#FAF6EC" stroke-width="2" stroke-linecap="round" opacity=".28"/>`; }).join("");
+  const anim = (type, vals, dur) => reduce ? "" : `<animateTransform attributeName="transform" type="${type}" values="${vals}" dur="${dur}" repeatCount="indefinite" additive="sum"/>`;
+  document.getElementById("canoe").innerHTML = `
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3e0"/><stop offset="1" stop-color="#FAF6EC"/></linearGradient>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6cc0"/><stop offset="1" stop-color="#163f75"/></linearGradient></defs>
+    <rect width="1000" height="280" fill="url(#sky)"/>
+    <circle cx="610" cy="78" r="38" fill="#F2B632" opacity=".9"/>
+    <path d="M0 150Q160 104 330 136T640 124T1000 138V180H0Z" fill="#8fb29a"/>
+    <path d="M0 166Q200 140 420 160T1000 156V184H0Z" fill="#5f8f72"/>
+    ${[[18,172,62],[52,174,80],[86,172,58],[150,176,46],[860,170,70],[900,172,86],[946,170,64],[985,174,74]].map(([a,b,h]) => tree(a,b,h)).join("")}
+    <rect y="176" width="1000" height="104" fill="url(#wat)"/>${ripples}
+    <rect x="18" y="178" width="96" height="8" fill="#7a4e2a"/><rect x="26" y="186" width="6" height="24" fill="#5a3a1a"/><rect x="98" y="186" width="6" height="24" fill="#5a3a1a"/>
+    <path d="M682 182Q720 168 770 182Z" fill="#c9b27a"/><rect x="716" y="104" width="4" height="74" fill="#3a2a1a"/>
+    <rect x="720" y="106" width="64" height="36" fill="#1F5AA6"/><path d="${inf(752, 124, 40, 22)}" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M900 184Q940 170 1000 172V184Z" fill="#c9b27a"/>
+    ${[[918,150],[952,146]].map(([a,b]) => `<rect x="${a}" y="${b}" width="26" height="22" fill="#B5232A"/><path d="M${a-3} ${b}L${a+13} ${b-12}L${a+29} ${b}Z" fill="#5a3a1a"/><rect x="${a+10}" y="${b+10}" width="7" height="12" fill="#3a2a1a"/>`).join("")}
+    <g transform="translate(${x.toFixed(1)} 206)"><g>${anim("translate", "0 0;0 3;0 0", "2.4s")}
+      <path d="M-120 6h-26M-112 16h-18" stroke="#FAF6EC" stroke-width="2.5" stroke-linecap="round" opacity="${r > 0 ? .6 : 0}"/>
+      <path d="M-14 -40C-14 -14 -10 -4 -6 0H14C16 -14 12 -34 4 -42Z" fill="#2E7D4F"/>
+      <rect x="-14" y="-16" width="27" height="8" fill="#B5232A"/><path d="M-12 -12l4 -3l4 3l4 -3l4 3l4 -3l4 3" fill="none" stroke="#F2B632" stroke-width="1.4"/>
+      <path d="M-14 -10l-4 16M-11 -10l-3 15" stroke="#B5232A" stroke-width="2"/>
+      <circle cx="-2" cy="-53" r="10" fill="#8d5a3b"/><path d="M-12 -54A10 10 0 0 1 7 -58L2 -50L-10 -46Z" fill="#2a1a12"/><circle cx="-13" cy="-50" r="5.5" fill="#2a1a12"/>
+      <g>${anim("rotate", "-10 8 -32;12 8 -32;-10 8 -32", "2.4s")}
+        <path d="M-2 -38L10 -30" stroke="#8d5a3b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M2 -52L30 26" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><ellipse cx="33" cy="34" rx="6" ry="15" transform="rotate(-20 33 34)" fill="#6b4423"/></g>
+      <path d="M-96 -16Q-88 6 -60 14H60Q88 6 96 -16Q80 -2 0 -2Q-80 -2 -96 -16Z" fill="#efe2c4" stroke="#5a3a1a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M-84 -6Q-60 4 0 4Q60 4 84 -6" fill="none" stroke="#5a3a1a" stroke-width="1.2" stroke-dasharray="3 5"/>
+      ${[[64,4],[-64,4]].map(([a,b]) => [[0,-4,"#B5232A"],[4,0,"#F2B632"],[0,4,"#B5232A"],[-4,0,"#3FB8AF"]].map(([dx,dy,c]) => `<circle cx="${a+dx}" cy="${b+dy}" r="2.6" fill="${c}"/>`).join("") + `<circle cx="${a}" cy="${b}" r="2" fill="#1F5AA6"/>`).join("")}
+    </g></g>`;
+};
+canoeView();
+
+// Michif glossary, changelog, guestbook
+document.getElementById("mrows").innerHTML = C.michif.map(([m, en, where]) => `<tr><td lang="crg">${esc(m)}</td><td>${esc(en)}</td><td>${esc(where)}</td></tr>`).join("");
+document.getElementById("lastup").textContent = "Last updated " + C.changelog[0][0];
+document.getElementById("sitelog").innerHTML = C.changelog.map(([w, t]) => `<li><b style="font-size:17px">${esc(w)}</b><span>${esc(t)}</span></li>`).join("");
+document.getElementById("rellog").innerHTML = C.products.map(p => `<div class="entry"><a class="who" href="#${p.id}">${esc(p.title)}</a>${(p.changelog || []).map(([w, t]) => `<p><b>${esc(w)}:</b> ${esc(t)}</p>`).join("")}</div>`).join("");
+const about = document.getElementById("gb-about");
+about.innerHTML = `<option value="Claytone in general">Claytone in general</option>` + C.products.map(p => `<option value="${esc(p.title)}">${esc(p.title)}</option>`).join("");
+document.getElementById("entries").innerHTML = C.guestbook.length
+  ? C.guestbook.map(g => `<div class="entry"><span class="who">${esc(g.name)}</span>${g.from ? `, ${esc(g.from)}` : ""} <span class="when">· ${esc(g.when)} · about ${esc(g.about)}</span><p>${esc(g.message)}</p></div>`).join("")
+  : `<p style="margin:0">No entries yet. Be the first to sign.</p>`;
+const gb = document.getElementById("gbform"), gbmsg = document.getElementById("gbmsg");
+gb.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!embedOK) { gbmsg.textContent = "This is a preview: the guestbook takes entries on the live site."; return; }
+  if (!C.guestbookUrl) { gbmsg.textContent = "The guestbook opens soon. Check back once claytone.ca is live."; return; }
+  gbmsg.textContent = "Sending...";
+  try {
+    // entries go to Clayton's Google Sheet through Apps Script, which sends no CORS headers,
+    // so the reply can't be read: a network error is the only failure the page can see
+    await fetch(C.guestbookUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(gb)) });
+    gb.reset(); gbmsg.innerHTML = `<span class="mi">Maarsii</span>! Your note is on its way to Clayton.`; enhanceMi(gbmsg);
+  } catch (err) {
+    gbmsg.textContent = "That didn't go through. Please try again in a minute.";
+  }
+});
+document.addEventListener("click", e => { const a = e.target.closest("[data-about]"); if (a) about.value = a.dataset.about; });
+
+// product page
+const productView = p => {
+  const d = divOf(p.division[0]);
+  const shots = p.shots || [];
+  const gallery = shots.length ? `<section class="band sec" aria-labelledby="sh"><div class="wrap"><h2 id="sh">Screenshots</h2>
+      <div class="gal" id="gal" tabindex="0">${shots.map(s => `<figure><img src="${esc(s.src)}" alt="${esc(s.caption)}" loading="lazy"><figcaption>${esc(s.caption)}</figcaption></figure>`).join("")}</div>
+      ${shots.length > 1 ? `<div class="gnav"><button type="button" id="gprev" aria-label="Previous screenshot">←</button><button type="button" id="gnext" aria-label="Next screenshot">→</button></div>` : ""}</div></section>` : "";
+  const player = p.spotify ? `<section class="band sec" aria-labelledby="lh"><div class="wrap"><h2 id="lh">Listen</h2>
+      <div class="spot" id="spot">${embedOK ? `<p><button class="btn" type="button" id="loadspot">Load the Spotify player</button></p><p class="src">The player comes from Spotify, so it only loads when you ask for it.</p>`
+        : `<p><a class="btn" href="https://open.spotify.com/${esc(p.spotify)}">Play ${esc(p.title)} on Spotify</a></p>`}</div></div></section>` : "";
+  const feats = p.features.length ? `<section class="band sec" aria-labelledby="fh" style="--c:${d.color}"><div class="wrap"><h2 id="fh">Features</h2>
+      <ul class="feat">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>` : "";
+  const nextSec = p.next && p.next.length ? `<section class="band sec" aria-labelledby="nh" style="--c:#F2B632"><div class="wrap"><h2 id="nh">What's next</h2>
+      <p class="src" style="margin:-8px 0 18px">In priority order, top first. Plans, not promises: ideas from the guestbook can change them.</p>
+      <ol class="feat">${p.next.map((f, i) => `<li>${i ? "" : `<span class="pill" style="background:#F2B632;color:#1B1B1F;margin-right:8px">Up next</span>`}${esc(f)}</li>`).join("")}</ol></div></section>` : "";
+  const care = `<section class="band sec" style="background:var(--card)" aria-labelledby="ch"><div class="wrap"><h2 id="ch">The fine print, in plain words</h2><div class="care">
+      <div><h3>What's changed</h3><ol>${(p.changelog || []).map(([w, t]) => `<li><b>${esc(w)}</b>${esc(t)}</li>`).join("")}</ol></div>
+      <div><h3>Your privacy</h3><p>${esc(p.privacy || "Nothing is collected.")}</p></div>
+      ${p.ai ? `<div><h3>How AI helped</h3><p>${esc(p.ai)}</p></div>` : ""}
+    </div></div></section>`;
+  const free = `<section class="band free"><div class="wrap"><p><b>Free, always.</b> Like it? Tell Clayton what you'd like next, or help keep Claytone going.</p>
+      <div class="bt"><a class="btn" href="#guestbook" data-about="${esc(p.title)}">Sign the guestbook</a><a class="btn ghost" href="#support">Support Claytone</a></div></div></section>`;
+  const others = C.products.filter(o => o.id !== p.id && o.division.some(id => p.division.includes(id)));
+  const more = `<section class="band sec"><div class="wrap"><h2>More from Claytone</h2><div class="more">
+      ${(others.length ? others : C.products.filter(o => o.id !== p.id)).map(o => `<a href="#${o.id}"><div class="thumb" style="width:72px">${art(o)}</div><span><b>${esc(o.title)}</b><span>${esc(o.status)} · ${esc(divOf(o.division[0]).name)}</span></span></a>`).join("")}</div></div></section>`;
+  const storySec = p.story ? `<section class="band sec" aria-labelledby="sth"><div class="wrap prose"><h2 id="sth" style="margin-top:0">The story</h2><p style="max-width:65ch">${esc(p.story)}</p></div></section>` : "";
+  const w2k = p.division.includes("w2k-inc") ? `<p class="thanks">${esc(divOf("w2k-inc").story)}</p>` : "";
+  return `<section class="band pband" style="--c:${d.color}"><div class="wrap pgrid">
+      <div><div class="cover">${art(p)}</div></div>
+      <div class="pinfo">
+        <p class="crumb"><a href="#">Claytone</a> / ${p.division.map(id => `<a href="#${id}">${esc(divOf(id).name)}</a>`).join(" × ")}</p>
+        <h1>${esc(p.title)}</h1>
+        <div class="pills"><span class="pill">${esc(p.status)}</span><span class="pill">${esc(p.format)}</span><span class="pill">${esc(p.cat)}</span></div>
+        <p class="lede">${esc(p.summary)}</p>${w2k}
+        <div class="get"><h2>How to get it</h2><p>${esc(p.howto)}</p>${p.get.length ? `<div class="bt">${p.get.map((g,i) => `<a class="btn${i ? " ghost" : ""}" href="${esc(g.url)}">${esc(g.label)}</a>`).join("")}</div>` : ""}</div>
+        <dl class="facts">${p.facts.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      </div></div></section><div class="sash" aria-hidden="true"></div>${storySec}${player}${gallery}${feats}${nextSec}${care}${free}${more}`;
+};
+
+// division page
+const divisionView = d => {
+  const list = C.products.filter(p => p.division.includes(d.id));
+  const extra = d.id === "w2k-inc" ? `<p class="thanks">${esc(d.story)}</p><span class="uc"><span>Under construction since 1997</span></span>`
+    : d.story ? `<p style="max-width:60ch;margin:0">${esc(d.story)}</p>` : "";
+  return `<section class="band pband" style="--c:${d.color}"><div class="wrap dgrid">
+      ${sleeveLink(d)}
+      <div class="pinfo"><p class="crumb"><a href="#">Claytone</a> / ${esc(d.code)} · ${esc(d.kind)}</p><h1 class="dname" style="font-family:${d.font}${d.id === "elchairmante-games" ? ";font-size:clamp(20px,3.2vw,34px);line-height:1.5" : ""}">${esc(d.name)}</h1>
+      <p class="tag">${esc(d.tagline)}</p><p class="lede">${esc(d.blurb)}</p>${extra}
+      ${d.links.length ? `<div class="bt" style="margin-top:18px">${d.links.map(l => `<a class="btn" href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>` : ""}</div>
+    </div></section><div class="sash" aria-hidden="true"></div>
+    <section class="band"><div class="wrap"><h2 style="margin-bottom:22px">Releases</h2><div class="rows">${list.map(row).join("")}</div></div></section>`;
+};
+
+const wire = () => {
+  const g = document.getElementById("gal");
+  if (g) {
+    const step = dir => { const f = g.querySelector("figure"); g.scrollBy({left: dir * (f.offsetWidth + 18), behavior: "smooth"}); };
+    document.getElementById("gprev")?.addEventListener("click", () => step(-1));
+    document.getElementById("gnext")?.addEventListener("click", () => step(1));
+    g.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+  }
+  document.getElementById("loadspot")?.addEventListener("click", () => {
+    const p = prodOf(decodeURIComponent(location.hash.slice(1)));
+    document.getElementById("spot").innerHTML = `<iframe title="${esc(p.title)} on Spotify" src="https://open.spotify.com/embed/${esc(p.spotify)}" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>`;
+  });
+};
+
+const titles = { "meet-clayton": "Meet Clayton", roots: "Roots", charter: "The Claytone Charter", support: "Support Claytone", guestbook: "Guestbook", links: "Links", michif: "Michif on this site", changelog: "Changelog", privacy: "Privacy", legal: "Legal" };
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const p = prodOf(h), d = divOf(h), pg = pages.find(x => x.dataset.page === h);
+  pages.forEach(x => x.hidden = x !== pg);
+  document.querySelectorAll("nav .links a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h));
+  if (p || d || pg) {
+    view.innerHTML = p ? productView(p) : d ? divisionView(d) : "";
+    view.hidden = !(p || d); home.hidden = true;
+    document.title = (p ? p.title : d ? d.name : titles[h]) + " · Claytone";
+    document.body.classList.add("inner");
+    window.scrollTo(0, 0);
+    wire();
+  } else {
+    view.hidden = true; home.hidden = false; view.innerHTML = "";
+    document.body.classList.remove("inner");
+    document.title = "Claytone Media Conglomerate";
+    const t = h && document.getElementById(h);
+    if (t) t.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+};
+enhanceMi(document);
+window.addEventListener("hashchange", route);
+route();
+
+// an easter egg for CLAI fans: type "computer" anywhere
+let typed = "";
+const toast = document.getElementById("toast");
+document.addEventListener("keydown", e => {
+  if (e.target.closest?.("input,textarea,select") || e.key.length !== 1) return;
+  typed = (typed + e.key.toLowerCase()).slice(-8);
+  if (typed === "computer") {
+    toast.textContent = "Working. CLAI online: Clayton plus AI, apps to the Nth degree.";
+    toast.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => toast.hidden = true, 4200);
+  }
+});
+}
+</script>
+</body>
+</html>
