@@ -226,7 +226,7 @@ window.CLAYTONE = {
         "Mini games for rounding up the camping gear, landing the van and surviving the drive",
         "Fight off the spruce beetles that swarm the campsite every evening",
         "Dialogue written in genuine 1997 slang",
-        "Ends on a freeze frame of the boys laughing, then credits in the style of a Sega Saturn game",
+        "Ends on a freeze frame of the boys laughing, then credits in the style of a 90s console game",
         "A secret scene select for those who know where to look"
       ],
       howto: "Waskesiu: Director's Cut is private for now while Clayton checks in with the W2K crew. Once they give the go-ahead, it will be free to play right here, in any browser.",
