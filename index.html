@@ -671,7 +671,6 @@ body.inner nav{padding-bottom:14px}
       <ul class="chk">
         <li>Fonts load from Google Fonts. They'll move onto claytone.ca itself.</li>
         <li>The cover for Ohio comes from Spotify, and the Spotify player only loads if you tap Load the player.</li>
-        <li>Once it's switched on, the visitor counter in the footer asks Clayton's own Google Apps Script to add one, once per visit. It keeps only the total, nothing about you.</li>
         <li>The games and apps keep your progress on your own device. Each release's page says exactly what it stores and how to delete it.</li>
       </ul>
     </div>
@@ -684,14 +683,6 @@ footer{background:#141417;color:#e9e4d8}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end}
 footer .logo{font-size:38px;color:var(--cream)}
 footer p{margin:6px 0 0;color:#c3bcae;font-size:15px}
-.hits{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
-.odo{display:inline-flex;gap:3px;padding:5px;background:linear-gradient(#3a3a40,#121215);border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px rgba(0,0,0,.6)}
-.odo .w{position:relative;width:22px;height:32px;overflow:hidden;border-radius:3px;background:#0b0b0d}
-.odo .w::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 32%,transparent 68%,rgba(0,0,0,.55));pointer-events:none}
-.odo .s{display:flex;flex-direction:column;transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
-.odo .s span{height:32px;text-align:center;font:700 20px/32px 'Courier New',Courier,monospace;color:#FAF6EC}
-.odo .w:last-child{background:#FAF6EC}.odo .w:last-child .s span{color:#B5232A}
-.hits .hl{font-size:14px;color:#c3bcae;letter-spacing:.02em}
 footer .links a{color:#e9e4d8;font-weight:700}
 footer .bye{font-size:18px;color:var(--cream)}
 @media (max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -704,7 +695,6 @@ footer .bye{font-size:18px;color:var(--cream)}
       <p class="bye"><span class="mi">Mina kaawaapamatin</span>!</p>
       <p>Made by Claytone · Claytone Media Conglomerate · Saskatchewan, Canada · © 2026</p>
       <div class="links" style="margin-top:10px"><a href="#michif">Michif on this site</a><a href="#charter">Charter</a><a href="#changelog">Changelog</a><a href="#privacy">Privacy</a><a href="#legal">Legal</a><a href="#support">Support</a><a href="#guestbook">Guestbook</a><a href="#links">Links</a><a href="#sitemap">Site map</a></div>
-      <div class="hits" id="hits"><span class="odo" id="odo" role="img" aria-label="Visitor counter"></span><span class="hl" id="hitlab"></span></div>
     </div>
     <div class="b88s" id="b88"></div>
   </div>
@@ -1113,29 +1103,6 @@ document.getElementById("sitemap").innerHTML = smList([
   ["How Claytone works", null, [["The Claytone Charter", "#charter", [["How Claude is guided, and references", "#charter"]]], ["Support Claytone", "#support"], ["Changelog", "#changelog"], ["Privacy", "#privacy"], ["Legal", "#legal"]]],
   ["Say hi", null, [["Guestbook", "#guestbook"], ["Links", "#links"], ["Michif on this site", "#michif"], ["Site map", "#sitemap"]]]
 ]);
-
-// the visitor counter: an old-web odometer. One per visit, and only the total is kept
-const odo = document.getElementById("odo"), hitlab = document.getElementById("hitlab");
-const odoSet = n => {
-  const digits = String(Math.max(0, Math.floor(n))).padStart(6, "0").split("");
-  odo.innerHTML = digits.map(() => `<span class="w"><span class="s"${reduce ? ' style="transition:none"' : ""}>${[..."0123456789"].map(x => `<span>${x}</span>`).join("")}</span></span>`).join("");
-  odo.setAttribute("aria-label", `${Number(n).toLocaleString("en-CA")} visitors`);
-  requestAnimationFrame(() => requestAnimationFrame(() => odo.querySelectorAll(".s").forEach((s, i) => { s.style.transform = `translateY(-${digits[i] * 32}px)`; })));
-};
-(async () => {
-  odoSet(0);
-  if (!C.counterUrl) { hitlab.textContent = "The visitor counter starts soon"; return; }
-  hitlab.textContent = `Visitors since ${C.counterSince}`;
-  let counted = false;
-  try { counted = !!sessionStorage.getItem("claytone.counted"); } catch (e) { /* storage blocked: count anyway */ }
-  try {
-    const r = await fetch(C.counterUrl + (C.counterUrl.includes("?") ? "&" : "?") + "add=" + (counted ? 0 : 1));
-    const j = await r.json();
-    if (typeof j.visits !== "number") throw new Error("no count");
-    try { sessionStorage.setItem("claytone.counted", "1"); } catch (e) { /* fine */ }
-    odoSet(j.visits);
-  } catch (e) { document.getElementById("hits").hidden = true; }
-})();
 
 const titles = { "meet-clayton": "Meet Clayton", roots: "Roots", charter: "The Claytone Charter", support: "Support Claytone", guestbook: "Guestbook", links: "Links", michif: "Michif on this site", changelog: "Changelog", privacy: "Privacy", legal: "Legal", sitemap: "Site map" };
 const route = () => {
