@@ -164,7 +164,7 @@ window.CLAYTONE = {
         "Assignment codes students type in once their work has been checked",
         "Special events, like an assembly, that reshape the day's schedule and count down on T-Minus",
         "A canoe countdown on T-Minus: she paddles toward the flag as a class, the school day or a special event runs down",
-        "Switches to turn off what a teacher doesn't need, and a list of every change right in the dashboard",
+        "Switches to turn off parts that aren't being used, and a list of every change right in the dashboard",
         "Random events the teacher can schedule, with a countdown and a siren",
         "More on T-Minus: holidays across faiths and Indigenous observances, an away board that never shows names, and slides and PDFs from Drive",
         "Easier setup: AI help bringing in a schedule or lesson titles, and a QR code on the wall for joining",
