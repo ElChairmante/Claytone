@@ -288,6 +288,7 @@ window.CLAYTONE = {
 
   /* Changes to the site itself, newest first. */
   changelog: [
+    ["Dec 6, 2026", "On the drawing board: Apps for the family now includes a friendlier home screen for an old TV box."],
     ["Dec 6, 2026", "A cleaner look, and a better jukebox. The jukebox is now the catalogue: every release has its own title strip and selection number (A1 for Ohio, B1 for Nations at Midnight, and so on), and picking one puts its record on the turntable with its details in Now playing. The site sticks to two fonts, with each division keeping its own face for its name, and the home page is down to the essentials. The full catalogue, On the drawing board and all fourteen A Good Way principles now have pages of their own, and Why Claytone? and How it's made moved to Meet Clayton."],
     ["Dec 5, 2026", "New: a site map, linked in the footer, with every page on claytone.ca in one place."],
     ["Dec 5, 2026", "The Charter page now explains how Claude is guided, with references for the writing, scholarship and sources behind Claytone."],
