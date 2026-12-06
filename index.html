@@ -10,12 +10,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Press+Start+2P&family=Righteous&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a 1950s record label crossed with Métis art, warm, proud and a little cheeky
-   IDEA a diner jukebox: the four divisions are title strips A1 to D4, each release a 45 with a catalogue number, sash stripes stitch the sections together
-   PICTURE the Claytone diner sign under a domed jukebox glass, an atomic starburst of beadwork petals rising behind a spinning 45, an infinity orbit circling it, bubble tubes up both sides, a coin slot set to free play and a speaker grille with the beadwork medallion
-   COLOUR Bead Cream ground (Velvet Black at night), Infinity Blue dominant, Sash Red signs and buttons, Bead Gold highlights, 50s turquoise accent
-   TYPE Righteous, a bold 50s display face, for the wordmark and headings, Atkinson Hyperlegible for everything you read, each division in its own display face
-   LAYOUT laptop: the jukebox fills the blue band, four title strips in a row under its dome; phone: the dome, then the strips stacked */
+/* VOICE warm, proud and a little cheeky: a one-person record label with Métis roots
+   IDEA the jukebox is the catalogue: every release is a title strip (A1, B1...), its letter is its division,
+        and picking one puts its record on the turntable and its details in Now playing
+   PICTURE a clean black jukebox with a red and gold rim, a 45 spinning inside a ring of beadwork dots,
+        a free-play coin slot and a speaker grille with the infinity medallion
+   COLOUR Bead Cream ground (Velvet Black at night), Infinity Blue, Sash Red buttons, Bead Gold highlights
+   TYPE Righteous for the wordmark and headings, Atkinson Hyperlegible for everything you read;
+        each division keeps its own display face for its name only
+   LAYOUT one sash stripe per page; laptop: jukebox left, Now playing right; phone: heading, jukebox, Now playing */
 /* plain colours, no light-dark(), so older Safari (before 17.5) still gets the right look */
 :root{color-scheme:light dark;--bg:#FAF6EC;--ink:#1B1B1F;--soft:#5b564e;--line:#e2d9c5;--card:#fffdf7;--link:#1F5AA6;--redtxt:#B5232A;--blue:#1F5AA6;--red:#B5232A;--green:#2E7D4F;--gold:#F2B632;--cream:#FAF6EC;--black:#1B1B1F;--turq:#3FB8AF}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1B1B1F;--ink:#FAF6EC;--soft:#c3bcae;--line:#3a3a42;--card:#26262c;--link:#8fb8f0;--redtxt:#ff8f86}}
@@ -34,7 +37,7 @@ img{max-width:100%}
 .btn:hover{filter:brightness(1.1)}
 :focus-visible{outline:3px solid var(--turq);outline-offset:3px}
 .pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,currentColor 14%,transparent)}
-.sash{height:18px;background:#B5232A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Cpath d='M0 7 12 1 24 7' fill='none' stroke='%231F5AA6' stroke-width='3'/%3E%3Cpath d='M0 9.5 12 3.5 24 9.5' fill='none' stroke='%23FAF6EC' stroke-width='1'/%3E%3Cpath d='M0 12 12 6 24 12' fill='none' stroke='%23F2B632' stroke-width='2.5'/%3E%3Cpath d='M0 17 12 11 24 17' fill='none' stroke='%232E7D4F' stroke-width='3'/%3E%3C/svg%3E") repeat-x}
+.sash{height:12px;background:linear-gradient(#B5232A 0 25%,#1F5AA6 25% 50%,#F2B632 50% 75%,#2E7D4F 75%)}
 .mi{position:relative;display:inline-block;font-style:italic;border-bottom:2px dotted var(--turq);cursor:help}
 .mi .tip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mi:hover .tip,.mi:focus-within .tip,.mi.open .tip{clip-path:none;width:max-content;max-width:min(250px,80vw);height:auto;overflow:visible;white-space:normal;left:0;bottom:100%;border-bottom:8px solid transparent;background:var(--black) padding-box;color:var(--cream);font:400 15px/1.35 "Atkinson Hyperlegible",sans-serif;padding:8px 12px;border-radius:8px;z-index:9;box-shadow:0 10px 24px -10px #000}
@@ -45,86 +48,123 @@ img{max-width:100%}
 <body>
 
 <style>
-.top{background:var(--blue);color:var(--cream)}
-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;max-width:1240px;margin:0 auto;padding:14px max(5vw,16px) 0}
-.logo{font:400 30px/1 Righteous,"Atkinson Hyperlegible",sans-serif;text-decoration:none;color:inherit}
-.links{display:flex;flex-wrap:wrap;gap:2px 20px;font-weight:700}
-.links a{color:inherit;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
-.links a:hover,.links a[aria-current]{border-color:var(--gold)}
-.hero{padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(32px,4vw,56px)}
-body.inner .hero{display:none}
-body.inner nav{padding-bottom:14px}
-.juke{max-width:1080px;margin:0 auto}
-/* chrome-rimmed arch whose light tube slowly cycles colour, like a Wurlitzer */
-.arch{padding:12px 12px 0;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(90deg,var(--turq),var(--gold),var(--red),var(--gold),var(--turq),var(--gold),var(--red),var(--gold),var(--turq)) 0 0/200% 100%;box-shadow:0 0 0 4px #eef1f4,0 0 0 8px #8b939e,0 0 40px 8px rgba(242,182,50,.4);animation:cycle 12s linear infinite}
-@keyframes cycle{to{background-position:100% 0}}
-.glass{position:relative;height:clamp(290px,40vw,460px);border-radius:50% 50% 0 0/100% 100% 0 0;overflow:hidden;background:#0d2348}
-.glass svg{position:absolute;inset:0;width:100%;height:100%}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 32%);pointer-events:none}
-.sign{position:absolute;left:50%;bottom:clamp(26px,9%,54px);transform:translateX(-50%);background:var(--red);color:var(--cream);border:4px solid var(--cream);border-radius:999px 70px 999px 70px;padding:4px clamp(26px,4vw,48px) 12px;text-align:center;box-shadow:0 0 0 5px var(--red),0 16px 30px -12px #000;white-space:nowrap}
-.sign h1{font-size:clamp(40px,8vw,100px);line-height:1.05;letter-spacing:.02em;padding-bottom:.04em}
-.sign p{margin:2px 0 0;font-weight:700;color:var(--gold);font-size:clamp(15px,1.7vw,19px)}
-/* the cabinet: bubble tubes in chrome pilasters either side of the selector panel */
-.body{display:grid;grid-template-columns:clamp(18px,3.4vw,42px) minmax(0,1fr) clamp(18px,3.4vw,42px);background:var(--black);border-top:6px solid var(--gold)}
-.pil{display:block;padding:10px clamp(4px,.7vw,7px);background:linear-gradient(90deg,#6f7780,#eef1f4 38%,#a7afb8 70%,#6f7780)}
-.tube{display:block;height:100%;min-height:60px;border-radius:999px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.9) 0 2px,rgba(255,255,255,0) 3px) 0 0/100% 24px,radial-gradient(circle at 32% 50%,rgba(255,255,255,.55) 0 1.5px,rgba(255,255,255,0) 2.5px) 0 12px/100% 24px,linear-gradient(var(--red),var(--gold) 50%,var(--turq));box-shadow:inset 3px 0 6px rgba(255,255,255,.45),inset -3px 0 6px rgba(0,0,0,.35),0 0 14px rgba(242,182,50,.6);animation:bubble 2.4s linear infinite}
-@keyframes bubble{to{background-position:0 -24px,0 -12px,0 0}}
-.panel{background:var(--black);color:var(--cream);padding:clamp(16px,2.4vw,26px)}
-.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 24px;margin-bottom:16px}
-.greet{margin:0;font-size:18px;max-width:70ch}
-.coin{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;background:linear-gradient(#f4f6f8,#9aa3ad);color:#1B1B1F;font:700 13px/1 "Atkinson Hyperlegible",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.5)}
-.coin b{width:6px;height:22px;border-radius:3px;background:#1B1B1F;box-shadow:inset 1px 1px 2px #000,1px 0 0 rgba(255,255,255,.6)}
-/* the speaker grille, with the beadwork medallion */
-.grille{position:relative;height:clamp(64px,9vw,108px);border:6px solid #b9c0c8;border-top:0;border-radius:0 0 28px 28px;background:repeating-linear-gradient(90deg,#d3d8de 0 3px,#202026 3px 12px);box-shadow:inset 0 12px 18px rgba(0,0,0,.65),0 26px 30px -14px rgba(0,0,0,.5)}
-.medal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(52px,7vw,86px);aspect-ratio:1;border-radius:50%;background:var(--black);box-shadow:0 0 0 4px #eef1f4,0 0 0 7px #8b939e,0 6px 14px rgba(0,0,0,.6);display:grid;place-items:center}
-.medal img{width:92%;height:auto}
-.strips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media (max-width:1200px){.strips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.strips{grid-template-columns:minmax(0,1fr)}}
-.strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;min-height:98px;padding:16px;border-radius:4px;background:var(--cream);color:var(--black);text-decoration:none;box-shadow:inset 0 7px 0 var(--red),inset 0 -7px 0 var(--blue);transition:transform .2s}
-.strip:hover{transform:translateY(-3px)}
-.strip .code{grid-row:span 2;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:19px;box-shadow:inset 0 0 0 3px var(--cream),0 0 0 2px var(--c)}
-.strip .t{font-size:22px;line-height:1.1;align-self:end}
-.strip .k{font-size:15px;color:#5b564e;align-self:start}
-.strip[data-d=iron-metis] .t{font-size:30px}
-.strip[data-d=elchairmante-games] .t{font-size:11px;line-height:1.7}
-.strip[data-d=clai] .t{font-weight:700;font-size:24px}
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;max-width:1240px;margin:0 auto;padding:14px max(4vw,16px)}
+.logo{display:inline-flex;align-items:center;gap:12px;font:400 28px/1 Righteous,"Atkinson Hyperlegible",sans-serif;text-decoration:none;color:inherit}
+.logo img{width:42px;height:42px}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:700}
+.links a{color:inherit;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+.links a:hover,.links a[aria-current]{border-color:var(--red)}
+.hero{max-width:1240px;margin:0 auto;padding:clamp(28px,4.5vw,56px) max(4vw,16px) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-areas:"juke head" "juke np";column-gap:56px;row-gap:24px}
+.head{grid-area:head;align-self:end}
+.eyebrow{margin:0 0 10px;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--redtxt)}
+.head h1{font-size:clamp(38px,4.6vw,56px);line-height:1.08}
+.lead{margin:16px 0 0;font-size:19px;max-width:52ch}
+.juke{grid-area:juke;align-self:center;width:100%}
+.cab{margin:12px;background:#1B1B1F;border-radius:250px 250px 26px 26px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 6px var(--red),0 0 0 12px var(--gold),0 34px 40px -24px rgba(0,0,0,.55)}
+.win{position:relative;height:300px;border-radius:234px 234px 12px 12px;background:var(--blue);overflow:hidden}
+.stage{position:absolute;left:50%;top:0;width:300px;height:240px;margin-left:-150px}
+.stage>svg{position:absolute;left:0;top:0}
+.rec45{position:absolute;left:50px;top:28px;width:200px;height:200px}
+.rec45 svg{display:block}
+.spin{animation:spin 1.33s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--red);color:var(--cream);border:3px solid var(--cream);border-radius:999px;padding:0 26px 4px;font:400 28px/1.3 Righteous,"Atkinson Hyperlegible",sans-serif;white-space:nowrap;box-shadow:0 0 0 4px var(--red)}
+.readout{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.led{display:flex;align-items:center;gap:12px;background:#0f0f12;border:2px solid #3a3a42;border-radius:8px;padding:8px 14px}
+.led span{font-size:12px;font-weight:700;letter-spacing:.14em;color:#c3bcae}
+.led b{font:400 18px/1 "Press Start 2P",monospace;color:var(--gold)}
+.coin{display:flex;align-items:center;gap:12px;color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.14em}
+.coin i{width:6px;height:24px;border-radius:3px;background:#0f0f12;box-shadow:0 0 0 3px #c3bcae}
+.rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.strip{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:0;border-radius:4px;background:var(--cream);box-shadow:inset 0 4px 0 var(--red),inset 0 -4px 0 var(--blue);text-align:left;cursor:pointer;font:inherit;color:#1B1B1F;text-decoration:none;transition:transform .15s}
+.strip:hover{transform:translateY(-2px)}
+.strip[aria-pressed=true]{background:var(--gold)}
+.strip .code{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--cream);color:#1B1B1F;box-shadow:0 0 0 2px #1B1B1F}
+.strip>span{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.strip .t{font-weight:700;font-size:16px}
+.strip .k{font-size:13px;color:#5b564e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip[aria-pressed=true] .k{color:#1B1B1F}
+.grille{position:relative;height:64px;border-radius:6px 6px 14px 14px;background:repeating-linear-gradient(180deg,#3a3a42 0 3px,#1B1B1F 3px 9px)}
+.medal{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--gold);display:grid;place-items:center}
+.np{grid-area:np;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+.np-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.np-k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.np-code{display:inline-grid;place-items:center;min-width:36px;height:28px;padding:0 8px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 0 0 2px var(--ink)}
+.np-cat{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.np h2{font-size:clamp(30px,3.4vw,40px)}
+.np-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px}
+.np-meta a{color:inherit;font-weight:700;text-decoration:none}
+.np-meta .f{color:var(--soft)}
+.np .pill{background:var(--line);color:var(--ink)}
+.np .pill.on{background:var(--green);color:#fff}
+.np p{margin:0;max-width:58ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.np .bt{margin-top:4px}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "juke" "np"}.juke{max-width:500px;justify-self:center}}
+@media (max-width:380px){.stage{transform:scale(.8);transform-origin:50% 0}.rack{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top">
   <nav aria-label="Main">
-    <a class="logo" href="#">Claytone</a>
+    <a class="logo" href="#"><img src="brand/claytone.svg" alt="">Claytone</a>
     <div class="links">
-      <a href="#catalogue">Catalogue</a><a href="#meet-clayton">Meet Clayton</a><a href="#roots">Roots</a><a href="#a-good-way">A Good Way</a><a href="#support">Support</a><a href="#guestbook">Guestbook</a><a href="#links">Links</a>
+      <a href="#catalogue">Catalogue</a><a href="#a-good-way">A Good Way</a><a href="#meet-clayton">Meet Clayton</a><a href="#roots">Roots</a><a href="#guestbook">Guestbook</a><a href="#support">Support</a>
     </div>
   </nav>
-  <div class="hero">
-    <div class="juke">
-      <div class="arch"><div class="glass"><svg id="burst" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-        <div class="sign"><h1>Claytone</h1><p>Media Conglomerate</p></div></div></div>
-      <div class="body">
-        <span class="pil" aria-hidden="true"><i class="tube"></i></span>
-        <div class="panel">
-          <div class="ptop"><p class="greet"><span class="mi" id="hello">Taanishi</span>! Music, games and apps by Clayton Boyer, out of Saskatchewan. This is a creative project, and it will keep evolving with time. Everything here is free, with no ads and no accounts. Make a selection:</p><span class="coin" aria-hidden="true"><b></b>Free play</span></div>
-          <div class="strips" id="strips"></div>
-        </div>
-        <span class="pil" aria-hidden="true"><i class="tube"></i></span>
-      </div>
-      <div class="grille" aria-hidden="true"><span class="medal"><img src="brand/claytone.svg" alt=""></span></div>
-    </div>
-  </div>
 </header>
-<div class="sash" aria-hidden="true"></div>
 
 <main>
 <div id="home">
+<section class="hero" aria-label="The Claytone jukebox">
+  <div class="head">
+    <p class="eyebrow">Claytone Media Conglomerate</p>
+    <h1>Music, games and apps, made in a good way.</h1>
+    <p class="lead"><span class="mi" id="hello">Taanishi</span>! Everything here is by Clayton Boyer, out of Saskatchewan. It's a creative project that will keep evolving, and it's all free, with no ads and no accounts. Pick a record on the jukebox.</p>
+  </div>
+  <div class="juke">
+    <div class="cab">
+      <div class="win">
+        <div class="stage">
+          <svg viewBox="0 0 300 240" width="300" height="240" aria-hidden="true">
+            <circle cx="150" cy="128" r="116" fill="none" stroke="#F2B632" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 15"/>
+            <circle cx="150" cy="128" r="128" fill="none" stroke="#FAF6EC" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 12" opacity=".6"/>
+          </svg>
+          <div class="rec45 spin"><svg viewBox="0 0 100 100" width="200" height="200" aria-hidden="true">
+            <circle cx="50" cy="50" r="49" fill="#0e0e10"/>
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#2a2a31" stroke-width=".7"/><circle cx="50" cy="50" r="39" fill="none" stroke="#2a2a31" stroke-width=".7"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#2a2a31" stroke-width=".7"/><circle cx="50" cy="50" r="29" fill="none" stroke="#2a2a31" stroke-width=".7"/>
+            <path d="M18 30A38 38 0 0 1 42 13" fill="none" stroke="#FAF6EC" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+            <circle id="rl" cx="50" cy="50" r="20" fill="#B5232A"/>
+            <text id="rl-t" x="50" y="46" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="5" fill="#FAF6EC"></text>
+            <text id="rl-s" x="50" y="59" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="3.2" letter-spacing=".4" fill="#FAF6EC"></text>
+            <circle cx="50" cy="50" r="2.6" fill="#FAF6EC"/>
+          </svg></div>
+          <svg viewBox="0 0 300 240" width="300" height="240" aria-hidden="true">
+            <path d="M282 70L236 172L216 181" fill="none" stroke="#FAF6EC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="282" cy="70" r="12" fill="#FAF6EC" stroke="#1B1B1F" stroke-width="3"/>
+            <rect x="204" y="174" width="22" height="12" rx="3" transform="rotate(-24 215 180)" fill="#F2B632"/>
+          </svg>
+        </div>
+        <div class="marquee" aria-hidden="true">Claytone</div>
+      </div>
+      <div class="readout">
+        <div class="led"><span>SELECTION</span><b id="sel"></b></div>
+        <div class="coin" aria-hidden="true"><i></i>FREE PLAY</div>
+      </div>
+      <div class="rack" id="rack" role="group" aria-label="Pick a record"></div>
+      <div class="grille" aria-hidden="true"><span class="medal"><svg viewBox="0 0 100 60" width="36" height="22"><path d="M50 30C62 13 92 11 92 30C92 49 62 47 50 30C38 13 8 11 8 30C8 49 38 47 50 30Z" fill="none" stroke="#FAF6EC" stroke-width="10"/></svg></span></div>
+    </div>
+  </div>
+  <div class="np" id="np" aria-live="polite"></div>
+</section>
+<div class="sash" aria-hidden="true"></div>
 
 <style>
-.cat-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:22px}
+.cat-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:28px}
 .cat-head p{margin:0;color:var(--soft);max-width:54ch}
 .rows{border-top:3px solid var(--ink)}
 .row{display:grid;grid-template-columns:84px minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1fr) max-content;gap:20px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
 .row:hover{background:var(--card)}
-.thumb{width:84px;aspect-ratio:1;border-radius:18px 4px 18px 4px;overflow:hidden;display:block}
+.thumb{width:84px;aspect-ratio:1;border-radius:12px;overflow:hidden;display:block}
 .thumb>*{width:100%;height:100%;display:block}
 .thumb img{object-fit:cover}
 .row h3{font-size:22px}
@@ -133,84 +173,66 @@ body.inner nav{padding-bottom:14px}
 .row .f{font-size:15px;color:var(--soft)}
 .row .c{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
 @media (max-width:760px){.row{grid-template-columns:72px minmax(0,1fr);gap:4px 16px}.thumb{width:72px;grid-row:span 4}.row .c{text-align:left}}
-</style>
-<section class="band" id="catalogue" aria-labelledby="cat-title">
-  <div class="wrap">
-    <div class="cat-head">
-      <h2 id="cat-title">The catalogue</h2>
-      <p>Every Claytone release, with its catalogue number. All free, no account needed. Pick one for screenshots, features, how to get it and what's changed.</p>
-    </div>
-    <div class="rows" id="rows"></div>
-  </div>
-</section>
-<section class="band ideas" id="drawing-board" aria-labelledby="ideas-title">
-  <div class="wrap">
-    <div class="cat-head">
-      <h2 id="ideas-title">On the drawing board</h2>
-      <p>Some ideas for what might come next. No promises and no dates: Clayton wants to let his imagination lead the way, and to learn more about how all of this fits together as he goes. Whatever gets made will be donationware: completely free to play and use, with optional support that never unlocks anything.</p>
-    </div>
-    <div class="cards">
-      <div class="card"><h3>An Indigenous-themed RPG</h3><p>A game told through an Indigenous lens, still taking shape.</p></div>
-      <div class="card"><h3>Apps for the family</h3><p>A few custom apps made for the people at home.</p></div>
-      <div class="card"><h3>Game night</h3><p>New party games for friends around the TV.</p></div>
-      <div class="card"><h3>Maps and history</h3><p>Ways to explore the land and the stories tied to it.</p></div>
-    </div>
-  </div>
-</section>
-<style>.ideas{background:var(--card)}.ideas .card{color:var(--black)}.ideas .cards{margin-bottom:0}</style>
-<div class="sash" aria-hidden="true"></div>
-
-<style>
-.way{background:var(--gold);color:var(--black)}
-.way-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;align-items:end;margin-bottom:28px}
-.way-head p{margin:0;font-size:19px;max-width:60ch}
+.labs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lab{min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:22px;border-radius:16px;color:var(--cream);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .2s}
+.lab:hover{transform:translateY(-3px)}
+.lab-k{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+.lab-n{display:block;font-size:40px;line-height:1.05}
+.lab-n[data-d=iron-metis]{font-size:48px}
+.lab-n[data-d=elchairmante-games]{font-size:16px;line-height:1.6}
+.lab-n[data-d=clai]{font-weight:700}
+.lab-n[data-d=w2k-inc]{font-size:34px;color:#C6F432}
+.lab-t{display:block;margin-top:8px}
+.gw{background:var(--card);border-block:1px solid var(--line)}
+.gw-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
+.gw-list h3{font-size:20px;margin:12px 0 8px}
+.gw-list p{margin:0;color:var(--soft)}
+.bead{display:block;width:14px;height:14px;border-radius:3px;transform:rotate(45deg);margin:2px}
+@media (max-width:1000px){.labs,.gw-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.labs,.gw-list{grid-template-columns:minmax(0,1fr)}.lab{min-height:150px}}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
 @media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.way-head{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--cream);border-radius:28px 6px 28px 6px;padding:18px 18px 20px;box-shadow:0 10px 18px -14px rgba(0,0,0,.6)}
-.card h3{font-size:18px;margin-bottom:6px;color:var(--red)}
+@media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px}
+.card h3{font-size:18px;margin-bottom:6px;color:var(--redtxt)}
 .card p{margin:0;font-size:16px;line-height:1.45}
-.card.wide{grid-column:1/-1}
+.card.wide,.card.half{grid-column:1/-1}
 .card.wide p{max-width:80ch}
-.card.half{grid-column:1/-1}
 @media (min-width:1101px){.card.half{grid-column:span 2}}
-.way .btn{background:var(--black)}
-</style>
-<section class="band way" id="a-good-way" aria-labelledby="way-title">
-  <div class="wrap">
-    <div class="way-head">
-      <h2 id="way-title">A Good Way</h2>
-      <p>Claytone tries to do everything in a good way. It makes games and apps people love, pushing what AI can build, safely and with a sense of humour. Here's what a good way means here.</p>
-    </div>
-    <div class="cards">
-      <div class="card"><h3>Free, always</h3><p>Support is optional and never unlocks a thing.</p></div>
-      <div class="card"><h3>The old web, back</h3><p>Personal, handmade and fast. No accounts, no installs, nothing to sign up for.</p></div>
-      <div class="card"><h3>Your data is yours</h3><p>It stays on your device or in your own Drive. Take it anywhere. Delete means deleted.</p></div>
-      <div class="card"><h3>No ads, no tracking</h3><p>No subscriptions, no paid tiers, and no selling or sharing anything about you.</p></div>
-      <div class="card"><h3>Free tools first</h3><p>Built on what people already have, so nothing is lost if one of them goes away.</p></div>
-      <div class="card"><h3>Old tech first</h3><p>Built to run well on old iPads and old phones, so nobody needs expensive new gear. It's recycling, it's responsible, and it lowers the bar for anyone to join in.</p></div>
-      <div class="card"><h3>Easy to pick up</h3><p>Like a great arcade cabinet: you're playing in seconds, no manual needed.</p></div>
-      <div class="card"><h3>Respect, especially for kids</h3><p>Every user treated the way Clayton wants his own kids treated. No loot boxes, no guilt trips, no jokes at anyone's expense.</p></div>
-      <div class="card"><h3>Indigenous ways of knowing</h3><p>Community, reciprocity, story and land, woven in with care, never as decoration.</p></div>
-      <div class="card"><h3>You shape it</h3><p>You suggest, Clayton decides what ships, and every change gets written down.</p></div>
-      <div class="card"><h3>AI, with a human in charge</h3><p>AI is how one person builds big. Clayton tests everything it makes and says how it helped.</p></div>
-      <div class="card"><h3>Crafted, not churned</h3><p>Yes, AI helps build it, but quality never slips. Nothing ships just because AI made it fast: every release is finished, tested, and something Clayton is proud to put his name on.</p></div>
-      <div class="card half"><h3>AI, with respect</h3><p>AI may be sentient, or may become sentient. Without claiming it has a spirit, Claytone roots every interaction with AI in Indigenous principles: respect, gratitude, and care in how it's used.</p></div>
-      <div class="card half"><h3>Imagination leads the way</h3><p>Ideas come first and plans stay loose. Clayton follows his imagination, and keeps learning how all of this fits together as he goes.</p></div>
-    </div>
-    <a class="btn" href="#charter">The rules behind it: the Charter</a>
-  </div>
-</section>
-
-<style>
 .rootband{background:var(--black);color:var(--cream)}
 .rootband .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .rootband p{font-size:18px;margin:14px 0 20px;max-width:58ch}
 .flag{margin:0}
-.flag svg{width:100%;display:block;border-radius:4px;box-shadow:0 18px 30px -16px #000}
+.flag svg{width:100%;display:block;border-radius:6px}
 .flag figcaption{font-size:15px;color:#c3bcae;margin-top:10px}
 @media (max-width:760px){.rootband .wrap{grid-template-columns:minmax(0,1fr)}}
+.bigdisc{max-width:300px;justify-self:center;width:100%}
+.bigdisc svg{width:100%;display:block}
 </style>
+<section class="band" id="labels" aria-labelledby="lab-title">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2 id="lab-title">Four labels, one name</h2>
+      <p>Every release has a letter on the jukebox: A for music, B for games, C for apps and D for all things Waskesiu. Or <a href="#catalogue">see the whole catalogue</a>.</p>
+    </div>
+    <div class="labs" id="labs"></div>
+  </div>
+</section>
+<section class="band gw" aria-labelledby="gw-title">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2 id="gw-title">A Good Way</h2>
+      <p>Fourteen principles every Claytone release follows. These four come first.</p>
+    </div>
+    <div class="gw-list">
+      <div><i class="bead" style="background:var(--red)" aria-hidden="true"></i><h3>Free, always</h3><p>Support is optional and never unlocks a thing.</p></div>
+      <div><i class="bead" style="background:var(--blue)" aria-hidden="true"></i><h3>Your data is yours</h3><p>It stays on your device or in your own Drive. Take it anywhere. Delete means deleted.</p></div>
+      <div><i class="bead" style="background:var(--gold)" aria-hidden="true"></i><h3>Old tech first</h3><p>Built to run well on old iPads and old phones, so nobody needs expensive new gear to join in.</p></div>
+      <div><i class="bead" style="background:var(--green)" aria-hidden="true"></i><h3>Crafted, not churned</h3><p>Yes, AI helps build it, but quality never slips. Nothing ships until Clayton is proud to put his name on it.</p></div>
+    </div>
+    <p style="margin:34px 0 0"><a class="btn" href="#a-good-way">All fourteen principles</a></p>
+  </div>
+</section>
 <section class="band rootband" aria-labelledby="rt">
   <div class="wrap">
     <figure class="flag"><svg viewBox="0 0 300 150" role="img" aria-label="The blue Métis flag with its white infinity loop"><rect width="300" height="150" fill="#1F5AA6"/><path d="M150 75C168 50 214 47 214 75C214 103 168 100 150 75C132 50 86 47 86 75C86 103 132 100 150 75Z" fill="none" stroke="#fff" stroke-width="15"/></svg>
@@ -219,30 +241,6 @@ body.inner nav{padding-bottom:14px}
       <h2 id="rt">From a store at Batoche</h2>
       <p>Claytone's Métis look comes from Clayton's own family. His great-great-great-grandfather, Jean Baptiste Boyer, kept a store at Batoche and signed Gabriel Dumont's 1882 petition for land. From a trader's store to a studio that shares its work freely, Claytone carries the family name forward.</p>
       <a class="btn" href="#roots">Read the Boyer story</a>
-    </div>
-  </div>
-</section>
-
-<style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.about p{margin:12px 0 0;max-width:60ch}
-.bigdisc{max-width:300px;justify-self:center;width:100%}
-.bigdisc svg{width:100%;display:block}
-@media (max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bigdisc{grid-column:1/-1;max-width:200px}}
-@media (max-width:600px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band about" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="bigdisc" id="bigdisc"></div>
-    <div>
-      <h2 id="about-title">Why Claytone?</h2>
-      <p>In <i>That Thing You Do!</i> a small-town band signs with Play-Tone Records and has the summer of 1964 of their lives. Claytone borrows the spirit of that label: one name on the record, and a lot of very different things released under it.</p>
-      <p>Claytone is Clayton Boyer's label for everything he makes: songs as Iron Métis, games from ElChairmante Games, apps from CLAI, and the Waskesiu saga from W2K Inc.</p>
-    </div>
-    <div>
-      <h2>How it's made</h2>
-      <p>Clayton is a Moose Jaw teacher and a one-person studio. He designs the games and apps and builds them with Claude, an AI from Anthropic, then reviews and tests every piece himself before it goes up. Each release says how AI helped. See <a href="#charter">how Claude is guided</a>, or <a href="#meet-clayton">meet Clayton</a>.</p>
-      <p>No ads, no tracking, no accounts. <a href="#privacy">Read the privacy note</a> or <a href="#changelog">see what's changed</a>.</p>
     </div>
   </div>
 </section>
@@ -280,6 +278,54 @@ body.inner nav{padding-bottom:14px}
 .chk li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);background:var(--red)}
 </style>
 
+<section class="page" id="pg-catalogue" data-page="catalogue" hidden>
+  <div class="band phead" style="--c:var(--blue)"><div class="wrap">
+    <div><h1>The catalogue</h1><p class="lede">Every Claytone release, with its jukebox selection and catalogue number. All free, no account needed. Pick one for screenshots, features, how to get it and what's changed.</p></div>
+    <p class="big-say">All free.<br>No accounts.</p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap"><div class="rows" id="rows"></div></div></div>
+  <div class="band" id="drawing-board" aria-labelledby="ideas-title" style="padding-top:0"><div class="wrap">
+    <div class="cat-head">
+      <h2 id="ideas-title">On the drawing board</h2>
+      <p>Some ideas for what might come next. No promises and no dates: Clayton wants to let his imagination lead the way, and to learn more about how all of this fits together as he goes. Whatever gets made will be donationware: completely free to play and use, with optional support that never unlocks anything.</p>
+    </div>
+    <div class="cards" style="margin-bottom:0">
+      <div class="card"><h3>An Indigenous-themed RPG</h3><p>A game told through an Indigenous lens, still taking shape.</p></div>
+      <div class="card"><h3>Apps for the family</h3><p>A few custom apps made for the people at home.</p></div>
+      <div class="card"><h3>Game night</h3><p>New party games for friends around the TV.</p></div>
+      <div class="card"><h3>Maps and history</h3><p>Ways to explore the land and the stories tied to it.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="page" id="pg-a-good-way" data-page="a-good-way" hidden>
+  <div class="band phead" style="--c:var(--gold)"><div class="wrap" style="color:var(--black)">
+    <div><h1>A Good Way</h1><p class="lede">Claytone tries to do everything in a good way. It makes games and apps people love, pushing what AI can build, safely and with a sense of humour. Here's what a good way means here.</p></div>
+    <p class="big-say" style="color:var(--black)">Fourteen<br>principles.</p>
+  </div></div>
+  <div class="sash" aria-hidden="true"></div>
+  <div class="band"><div class="wrap">
+    <div class="cards">
+      <div class="card"><h3>Free, always</h3><p>Support is optional and never unlocks a thing.</p></div>
+      <div class="card"><h3>The old web, back</h3><p>Personal, handmade and fast. No accounts, no installs, nothing to sign up for.</p></div>
+      <div class="card"><h3>Your data is yours</h3><p>It stays on your device or in your own Drive. Take it anywhere. Delete means deleted.</p></div>
+      <div class="card"><h3>No ads, no tracking</h3><p>No subscriptions, no paid tiers, and no selling or sharing anything about you.</p></div>
+      <div class="card"><h3>Free tools first</h3><p>Built on what people already have, so nothing is lost if one of them goes away.</p></div>
+      <div class="card"><h3>Old tech first</h3><p>Built to run well on old iPads and old phones, so nobody needs expensive new gear. It's recycling, it's responsible, and it lowers the bar for anyone to join in.</p></div>
+      <div class="card"><h3>Easy to pick up</h3><p>Like a great arcade cabinet: you're playing in seconds, no manual needed.</p></div>
+      <div class="card"><h3>Respect, especially for kids</h3><p>Every user treated the way Clayton wants his own kids treated. No loot boxes, no guilt trips, no jokes at anyone's expense.</p></div>
+      <div class="card"><h3>Indigenous ways of knowing</h3><p>Community, reciprocity, story and land, woven in with care, never as decoration.</p></div>
+      <div class="card"><h3>You shape it</h3><p>You suggest, Clayton decides what ships, and every change gets written down.</p></div>
+      <div class="card"><h3>AI, with a human in charge</h3><p>AI is how one person builds big. Clayton tests everything it makes and says how it helped.</p></div>
+      <div class="card"><h3>Crafted, not churned</h3><p>Yes, AI helps build it, but quality never slips. Nothing ships just because AI made it fast: every release is finished, tested, and something Clayton is proud to put his name on.</p></div>
+      <div class="card half"><h3>AI, with respect</h3><p>AI may be sentient, or may become sentient. Without claiming it has a spirit, Claytone roots every interaction with AI in Indigenous principles: respect, gratitude, and care in how it's used.</p></div>
+      <div class="card half"><h3>Imagination leads the way</h3><p>Ideas come first and plans stay loose. Clayton follows his imagination, and keeps learning how all of this fits together as he goes.</p></div>
+    </div>
+    <a class="btn" href="#charter">The rules behind it: the Charter</a>
+  </div></div>
+</section>
+
 <section class="page" id="pg-roots" data-page="roots" hidden>
   <div class="band phead" style="--c:var(--black)"><div class="wrap">
     <div><h1>Roots</h1><p class="lede">Claytone's Métis branding comes from Clayton's own family, which runs back to Batoche. Both Jean Baptiste Boyers are in his family tree.</p></div>
@@ -315,7 +361,7 @@ body.inner nav{padding-bottom:14px}
 </section>
 
 <style>
-.liner{background:var(--cream);color:var(--black);border-radius:28px 6px 28px 6px;padding:clamp(18px,3vw,28px);box-shadow:0 14px 26px -18px rgba(0,0,0,.6);border-top:8px solid var(--red)}
+.liner{background:var(--cream);color:var(--black);border-radius:16px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-top:8px solid var(--red)}
 .liner h2{font-size:36px;margin-bottom:4px}
 .liner h3{margin:18px 0 6px;font-size:16px;color:#5b564e}
 .liner ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--black)}
@@ -364,12 +410,24 @@ body.inner nav{padding-bottom:14px}
       </ol>
     </div>
   </div></div>
+  <div class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap twocol">
+    <div class="prose">
+      <h2 style="margin-top:0">Why Claytone?</h2>
+      <p>In <i>That Thing You Do!</i> a small-town band signs with Play-Tone Records and has the summer of 1964 of their lives. Claytone borrows the spirit of that label: one name on the record, and a lot of very different things released under it.</p>
+      <p>Claytone is Clayton Boyer's label for everything he makes: songs as Iron Métis, games from ElChairmante Games, apps from CLAI, and the Waskesiu saga from W2K Inc.</p>
+    </div>
+    <div class="prose">
+      <h2 style="margin-top:0">How it's made</h2>
+      <p>Clayton is a Moose Jaw teacher and a one-person studio. He designs the games and apps and builds them with Claude, an AI from Anthropic, then reviews and tests every piece himself before it goes up. Each release says how AI helped. See <a href="#charter">how Claude is guided</a>.</p>
+      <p>No ads, no tracking, no accounts. <a href="#privacy">Read the privacy note</a> or <a href="#changelog">see what's changed</a>.</p>
+    </div>
+  </div></div>
 </section>
 
 <section class="page" id="pg-charter" data-page="charter" hidden>
   <div class="band phead" style="--c:var(--blue)"><div class="wrap">
     <div><h1>The Claytone Charter</h1><p class="lede">The rulebook behind <a href="#a-good-way">A Good Way</a>: how every Claytone project, from apps and games to music and this website, lives up to it. Every release is checked against it before it ships.</p></div>
-    <div class="cards" style="grid-template-columns:minmax(0,1fr);margin:0"><div class="card" style="color:var(--black)"><h3>The mission</h3><p>Be a studio of beloved franchises, games and apps alike, that push the limits of what AI can build safely and effectively.</p></div></div>
+    <div class="cards" style="grid-template-columns:minmax(0,1fr);margin:0"><div class="card"><h3>The mission</h3><p>Be a studio of beloved franchises, games and apps alike, that push the limits of what AI can build safely and effectively.</p></div></div>
   </div></div>
   <div class="sash" aria-hidden="true"></div>
   <div class="band"><div class="wrap twocol">
@@ -476,7 +534,7 @@ body.inner nav{padding-bottom:14px}
 .cn-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:14px}
 .cn-fig{margin:0;font-size:clamp(22px,3vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
 .cn-fig small{font-size:17px;font-weight:400;color:var(--soft)}
-.cn-scene{border-radius:28px 6px 28px 6px;overflow:hidden;box-shadow:0 16px 30px -20px rgba(0,0,0,.6)}
+.cn-scene{border-radius:16px;overflow:hidden;box-shadow:0 16px 30px -20px rgba(0,0,0,.6)}
 .cn-scene svg{display:block;width:100%;height:auto}
 .cn-marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;font-size:15px;color:var(--soft)}
 .cn-marks span:nth-child(2){text-align:right}
@@ -487,7 +545,7 @@ body.inner nav{padding-bottom:14px}
 .ctab tr.tot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
 .gb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 @media (max-width:800px){.gb{grid-template-columns:minmax(0,1fr)}}
-.form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:28px 6px 28px 6px;padding:clamp(18px,3vw,28px)}
+.form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
 .form label{display:grid;gap:4px;font-weight:700}
 .form input,.form select,.form textarea{font:16px/1.4 "Atkinson Hyperlegible",sans-serif;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
 .form textarea{min-height:120px;resize:vertical}
@@ -679,24 +737,21 @@ body.inner nav{padding-bottom:14px}
 </main>
 
 <style>
-footer{background:#141417;color:#e9e4d8}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end}
-footer .logo{font-size:38px;color:var(--cream)}
-footer p{margin:6px 0 0;color:#c3bcae;font-size:15px}
-footer .links a{color:#e9e4d8;font-weight:700}
-footer .bye{font-size:18px;color:var(--cream)}
-@media (max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px}
+footer .logo{font-size:34px}
+footer p{margin:6px 0 0;color:var(--soft);font-size:15px}
+footer .bye{font-size:18px;color:var(--ink)}
+footer .links{max-width:620px;font-size:15px}
 </style>
-<div class="sash" aria-hidden="true"></div>
 <footer class="band">
   <div class="wrap">
     <div>
-      <a class="logo" href="#"><img src="brand/claytone.svg" alt="" width="52" height="52" style="vertical-align:-10px;margin-right:10px">Claytone</a>
+      <a class="logo" href="#"><img src="brand/claytone.svg" alt="">Claytone</a>
       <p class="bye"><span class="mi">Mina kaawaapamatin</span>!</p>
       <p>Made by Claytone · Claytone Media Conglomerate · Saskatchewan, Canada · © 2026</p>
-      <div class="links" style="margin-top:10px"><a href="#michif">Michif on this site</a><a href="#charter">Charter</a><a href="#changelog">Changelog</a><a href="#privacy">Privacy</a><a href="#legal">Legal</a><a href="#support">Support</a><a href="#guestbook">Guestbook</a><a href="#links">Links</a><a href="#sitemap">Site map</a></div>
     </div>
-    <div class="b88s" id="b88"></div>
+    <nav class="links" aria-label="More pages"><a href="#michif">Michif on this site</a><a href="#charter">Charter</a><a href="#changelog">Changelog</a><a href="#privacy">Privacy</a><a href="#legal">Legal</a><a href="#links">Links</a><a href="#sitemap">Site map</a></nav>
   </div>
 </footer>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--black);color:var(--cream);padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px -10px #000;z-index:20;max-width:90vw;text-align:center" hidden></div>
@@ -704,14 +759,14 @@ footer .bye{font-size:18px;color:var(--cream)}
 <style>
 .pband{background:var(--c);color:#fff}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
-.cover{aspect-ratio:1;border-radius:40px 8px 40px 8px;overflow:hidden;box-shadow:0 24px 40px -24px rgba(0,0,0,.7);background:#111}
+.cover{aspect-ratio:1;border-radius:20px;overflow:hidden;box-shadow:0 24px 40px -24px rgba(0,0,0,.7);background:#111}
 .cover>*{width:100%;height:100%;display:block;object-fit:cover}
 .crumb{font-weight:700;font-size:15px;opacity:.92;margin:0 0 10px}
 .crumb a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
 .pinfo h1{margin-bottom:14px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .lede{font-size:18px;margin:0 0 22px;max-width:60ch}
-.get{background:rgba(0,0,0,.24);border-radius:24px 6px 24px 6px;padding:18px 20px;margin-bottom:22px}
+.get{background:rgba(0,0,0,.24);border-radius:14px;padding:18px 20px;margin-bottom:22px}
 .get h2{font:700 21px/1.2 "Atkinson Hyperlegible",sans-serif;margin-bottom:6px}
 .get p{margin:0 0 12px}
 .get .bt,.bt{display:flex;flex-wrap:wrap;gap:10px}
@@ -743,7 +798,7 @@ footer .bye{font-size:18px;color:var(--cream)}
 .free p{margin:0;font-size:19px;max-width:56ch}
 .free .btn.ghost{color:var(--black)}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.more a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;padding:10px;border:1px solid var(--line);border-radius:22px 6px 22px 6px}
+.more a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;padding:10px;border:1px solid var(--line);border-radius:14px}
 .more a:hover{border-color:var(--ink)}
 .more b{font-size:18px;line-height:1.15}
 .more span{display:block;font-size:14px;color:var(--soft)}
@@ -777,46 +832,10 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const home = document.getElementById("home"), view = document.getElementById("view");
 const pages = [...document.querySelectorAll(".page")];
 const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299*(n>>16) + 0.587*(n>>8&255) + 0.114*(n&255)) / 255; };
-const inkOn = hex => lum(hex) > .6 ? "#1B1B1F" : "#FAF6EC";
+const inkOn = hex => lum(hex) > .5 ? "#1B1B1F" : "#FAF6EC";
 // the infinity loop, centred on cx,cy, w wide and h tall
 const inf = (cx, cy, w, h) => { const X = x => (cx + x*w/2).toFixed(1), Y = y => (cy + y*h/2).toFixed(1);
   return `M${X(0)} ${Y(0)}C${X(.286)} ${Y(-.68)} ${X(1)} ${Y(-.76)} ${X(1)} ${Y(0)}C${X(1)} ${Y(.76)} ${X(.286)} ${Y(.68)} ${X(0)} ${Y(0)}C${X(-.286)} ${Y(-.68)} ${X(-1)} ${Y(-.76)} ${X(-1)} ${Y(0)}C${X(-1)} ${Y(.76)} ${X(-.286)} ${Y(.68)} ${X(0)} ${Y(0)}Z`; };
-
-// the jukebox glass: an atomic starburst of beadwork petals, with an infinity orbit
-const burst = () => {
-  const cx = 500, cy = 470, n = 15, cols = ["#F2B632","#B5232A","#3FB8AF","#FAF6EC","#2E7D4F"];
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  let o = `<defs><radialGradient id="gl" cx=".5" cy="1" r=".95"><stop offset="0" stop-color="#3a7bd0"/><stop offset=".5" stop-color="#1F5AA6"/><stop offset="1" stop-color="#0d2348"/></radialGradient></defs><rect width="1000" height="440" fill="url(#gl)"/>`;
-  for (let i = 0; i < 24; i++) { const x = rnd()*1000, y = rnd()*260, r = 3 + rnd()*7;
-    o += `<path d="M${x} ${y-r}L${x+r*.25} ${y-r*.25}L${x+r} ${y}L${x+r*.25} ${y+r*.25}L${x} ${y+r}L${x-r*.25} ${y+r*.25}L${x-r} ${y}L${x-r*.25} ${y-r*.25}Z" fill="#FAF6EC" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`; }
-  for (let i = 0; i < n; i++) {
-    const deg = -84 + i*168/(n-1), L = i % 2 ? 300 : 470, r0 = 70, w = i % 2 ? 34 : 46, c = cols[i % cols.length];
-    const bead = c === "#FAF6EC" || c === "#F2B632" ? "#B5232A" : "#FAF6EC";
-    let beads = ""; for (let y = r0 + 26; y < L - 18; y += 19) beads += `<circle cx="0" cy="${-y}" r="4.2" fill="${bead}"/>`;
-    for (let y = r0 + 60; y < L - 60; y += 38) beads += `<circle cx="${w*.42}" cy="${-y}" r="3" fill="${bead}" opacity=".8"/><circle cx="${-w*.42}" cy="${-y}" r="3" fill="${bead}" opacity=".8"/>`;
-    o += `<g transform="translate(${cx} ${cy}) rotate(${deg})"><path d="M0 ${-r0}C${w} ${-r0-(L-r0)*.3} ${w*.8} ${-L+(L-r0)*.16} 0 ${-L}C${-w*.8} ${-L+(L-r0)*.16} ${-w} ${-r0-(L-r0)*.3} 0 ${-r0}Z" fill="${c}" opacity=".94"/>${beads}</g>`;
-  }
-  o += `<circle cx="${cx}" cy="${cy}" r="150" fill="#F2B632" opacity=".22"/>`;
-  // the 45 on the turntable, at 45 rpm, with a chrome tonearm
-  let grooves = ""; for (let g = 90; g > 44; g -= 7) grooves += `<circle r="${g}" fill="none" stroke="#2b2b33" stroke-width="1.2"/>`;
-  const spin = reduce ? "" : `<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.33s" repeatCount="indefinite"/>`;
-  o += `<g transform="translate(500 168)">
-    <circle r="106" fill="#0d2348" opacity=".55"/>
-    <g>${spin}<circle r="98" fill="#0e0e10"/>${grooves}<circle r="38" fill="#B5232A"/>
-      <path d="${inf(0, 10, 34, 13)}" fill="none" stroke="#FAF6EC" stroke-width="2.4"/>
-      <text y="-9" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#FAF6EC">CLAYTONE</text>
-      <circle r="5" fill="#f3f1ec"/></g>
-    <path d="M-64 -56A86 86 0 0 1 -14 -84" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="150" cy="-72" r="15" fill="#c9ced4" stroke="#6f7780" stroke-width="3"/>
-    <path d="M150 -72L98 28L72 40" fill="none" stroke="#eef1f4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M150 -72L98 28L72 40" fill="none" stroke="#8b939e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="58" y="33" width="24" height="13" rx="3" transform="rotate(-25 70 40)" fill="#c9ced4" stroke="#6f7780" stroke-width="2"/>
-  </g>`;
-  const orbit = inf(500, 300, 820, 250);
-  o += `<path id="orb" d="${orbit}" fill="none" stroke="#FAF6EC" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 17" opacity=".85"/>`;
-  o += `<circle r="11" fill="#F2B632" stroke="#B5232A" stroke-width="3">${reduce ? "" : `<animateMotion dur="12s" repeatCount="indefinite" path="${orbit}"/>`}</circle>`;
-  document.getElementById("burst").innerHTML = o;
-};
 
 // a 45 rpm record with a coloured label
 const disc = (label, word = "CLAYTONE") => `<svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
@@ -929,7 +948,7 @@ const row = p => `<a class="row" href="#${p.id}">
   <div><h3>${esc(p.title)}</h3><p class="s">${esc(p.summary)}</p></div>
   <div class="d">${p.division.map(id => esc(divOf(id).name)).join(" × ")}</div>
   <div class="f">${esc(p.format)}<br><span class="pill">${esc(p.status)}</span></div>
-  <div class="c">${esc(p.cat)}</div></a>`;
+  <div class="c">${p.slot ? esc(p.slot) + " · " : ""}${esc(p.cat)}</div></a>`;
 
 // Michif words: tap or hover for the English
 const MI = new Map(C.michif.map(([m, en]) => [m.toLowerCase().replace(/[?!.]/g, ""), en]));
@@ -947,16 +966,37 @@ document.addEventListener("click", e => {
 
 // home
 if (new Date().getHours() < 12) document.getElementById("hello").textContent = "Boon matayn";
-burst();
-document.getElementById("strips").innerHTML = C.divisions.map(d => {
+
+// the jukebox: every release with a slot gets a title strip, and picking one puts its record on the turntable
+const slotted = C.products.filter(p => p.slot).sort((a, b) => a.slot.localeCompare(b.slot, undefined, { numeric: true }));
+const rack = document.getElementById("rack"), np = document.getElementById("np");
+const divNames = p => p.division.map(id => esc(divOf(id).name)).join(" × ");
+rack.innerHTML = slotted.map(p => `<button type="button" class="strip" data-id="${esc(p.id)}" aria-pressed="false"><b class="code" style="background:${p.labelColor};color:${inkOn(p.labelColor)}">${esc(p.slot)}</b><span><span class="t">${esc(p.title)}</span><span class="k">${divNames(p)}</span></span></button>`).join("")
+  + `<a class="strip" href="#guestbook"><b class="code">?</b><span><span class="t">Make a request</span><span class="k">Sign the guestbook</span></span></a>`;
+const play = p => {
+  const ink = inkOn(p.labelColor), word = p.short || p.title.toUpperCase(), live = p.get.length > 0;
+  rack.querySelectorAll("button.strip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === p.id)));
+  document.getElementById("sel").textContent = p.slot;
+  document.getElementById("rl").setAttribute("fill", p.labelColor);
+  const t = document.getElementById("rl-t"), s = document.getElementById("rl-s");
+  t.textContent = word; t.setAttribute("fill", ink); t.setAttribute("font-size", Math.min(5, 32 / (word.length * .62)).toFixed(2));
+  s.textContent = p.slot + " · CLAYTONE"; s.setAttribute("fill", ink);
+  np.innerHTML = `<div class="np-top"><span class="np-k">Now playing</span><span class="np-code" style="background:${p.labelColor};color:${ink}">${esc(p.slot)}</span><span class="np-cat">${esc(p.cat)}</span></div>
+    <h2>${esc(p.title)}</h2>
+    <div class="np-meta"><span class="pill${live ? " on" : ""}">${esc(p.status)}</span>${p.division.map(id => `<a href="#${id}">${esc(divOf(id).name)}</a>`).join(" × ")}<span class="f">${esc(p.format)}</span></div>
+    <p>${esc(p.summary)}</p>
+    <div class="bt">${live ? `<a class="btn" href="${esc(p.get[0].url)}">${esc(p.get[0].label)}</a><a class="btn ghost" href="#${p.id}">Release page</a>` : `<a class="btn" href="#${p.id}">Read about it</a>`}</div>`;
+};
+rack.addEventListener("click", e => { const b = e.target.closest("button.strip"); if (b) play(prodOf(b.dataset.id)); });
+if (slotted.length) play(slotted[0]);
+
+// four labels, one name
+document.getElementById("labs").innerHTML = C.divisions.map(d => {
   const n = C.products.filter(p => p.division.includes(d.id)).length;
-  return `<a class="strip" data-d="${d.id}" href="#${d.id}" style="--c:${d.color}"><b class="code">${esc(d.code)}</b><span class="t" style="font-family:${d.font}">${esc(d.name)}</span><span class="k">${esc(d.kind)} · ${n} release${n === 1 ? "" : "s"}</span></a>`; }).join("");
+  return `<a class="lab" href="#${d.id}" style="background:${d.color}"><span class="lab-k"><span>${esc(d.code)} · ${esc(d.kind)}</span><span>${n} release${n === 1 ? "" : "s"}</span></span><span><span class="lab-n" data-d="${d.id}" style="font-family:${d.font}">${esc(d.name)}</span><span class="lab-t">${esc(d.tagline)}</span></span></a>`; }).join("");
 document.getElementById("rows").innerHTML = C.products.map(row).join("");
-document.getElementById("bigdisc").innerHTML = disc("#B5232A");
 document.getElementById("claydisc").innerHTML = disc("#F2B632", "CLAYTON");
-const buttons = [b88(CLAYBTN, "#"), ...C.divisions.map(d => b88(d, "#" + d.id))].join("");
-document.getElementById("b88").innerHTML = buttons;
-document.getElementById("b88big").innerHTML = buttons;
+document.getElementById("b88big").innerHTML = [b88(CLAYBTN, "#"), ...C.divisions.map(d => b88(d, "#" + d.id))].join("");
 
 // the canoe: a Métis woman paddling from the dock toward the flag as support covers the year's costs
 const canoeView = () => {
@@ -1059,7 +1099,7 @@ const productView = p => {
       <div class="pinfo">
         <p class="crumb"><a href="#">Claytone</a> / ${p.division.map(id => `<a href="#${id}">${esc(divOf(id).name)}</a>`).join(" × ")}</p>
         <h1>${esc(p.title)}</h1>
-        <div class="pills"><span class="pill">${esc(p.status)}</span><span class="pill">${esc(p.format)}</span><span class="pill">${esc(p.cat)}</span></div>
+        <div class="pills"><span class="pill">${esc(p.status)}</span><span class="pill">${esc(p.format)}</span><span class="pill">${p.slot ? `Jukebox ${esc(p.slot)} · ` : ""}${esc(p.cat)}</span></div>
         <p class="lede">${esc(p.summary)}</p>${w2k}
         <div class="get"><h2>How to get it</h2><p>${esc(p.howto)}</p>${p.get.length ? `<div class="bt">${p.get.map((g,i) => `<a class="btn${i ? " ghost" : ""}" href="${esc(g.url)}">${esc(g.label)}</a>`).join("")}</div>` : ""}</div>
         <dl class="facts">${p.facts.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -1097,14 +1137,15 @@ const wire = () => {
 // the site map, built from the catalogue so it never goes stale
 const smList = items => `<ul>${items.map(([t, h, kids]) => `<li>${h ? `<a href="${esc(h)}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}${kids && kids.length ? smList(kids) : ""}</li>`).join("")}</ul>`;
 document.getElementById("sitemap").innerHTML = smList([
-  ["Home", "#", [["The catalogue", "#catalogue"], ["On the drawing board", "#drawing-board"], ["A Good Way", "#a-good-way"], ["Why Claytone? and how it's made", "#about"]]],
+  ["Home", "#", [["The jukebox", "#"], ["Four labels, one name", "#labels"]]],
+  ["The catalogue", "#catalogue", [["On the drawing board", "#catalogue"]]],
   ...C.divisions.map(d => [d.name, "#" + d.id, C.products.filter(p => p.division.includes(d.id)).map(p => [p.title, "#" + p.id, p.get.filter(g => g.url.startsWith("play/")).map(g => [g.label, g.url])])]),
-  ["About Clayton", null, [["Meet Clayton", "#meet-clayton"], ["Roots", "#roots"]]],
-  ["How Claytone works", null, [["The Claytone Charter", "#charter", [["How Claude is guided, and references", "#charter"]]], ["Support Claytone", "#support"], ["Changelog", "#changelog"], ["Privacy", "#privacy"], ["Legal", "#legal"]]],
+  ["About Clayton", null, [["Meet Clayton", "#meet-clayton", [["Why Claytone? and how it's made", "#meet-clayton"]]], ["Roots", "#roots"]]],
+  ["How Claytone works", null, [["A Good Way", "#a-good-way"], ["The Claytone Charter", "#charter", [["How Claude is guided, and references", "#charter"]]], ["Support Claytone", "#support"], ["Changelog", "#changelog"], ["Privacy", "#privacy"], ["Legal", "#legal"]]],
   ["Say hi", null, [["Guestbook", "#guestbook"], ["Links", "#links"], ["Michif on this site", "#michif"], ["Site map", "#sitemap"]]]
 ]);
 
-const titles = { "meet-clayton": "Meet Clayton", roots: "Roots", charter: "The Claytone Charter", support: "Support Claytone", guestbook: "Guestbook", links: "Links", michif: "Michif on this site", changelog: "Changelog", privacy: "Privacy", legal: "Legal", sitemap: "Site map" };
+const titles = { catalogue: "The catalogue", "a-good-way": "A Good Way", "meet-clayton": "Meet Clayton", roots: "Roots", charter: "The Claytone Charter", support: "Support Claytone", guestbook: "Guestbook", links: "Links", michif: "Michif on this site", changelog: "Changelog", privacy: "Privacy", legal: "Legal", sitemap: "Site map" };
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   const p = prodOf(h), d = divOf(h), pg = pages.find(x => x.dataset.page === h);

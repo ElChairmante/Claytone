@@ -4,6 +4,9 @@
    To add a song, game or app: add an entry to `products` (copy one below),
    put its screenshots in /shots and list them under `shots`.
    - division: one or more division ids (the first one sets the page colour)
+   - slot: its title strip on the home page jukebox: the division's letter, then the
+     next free number (A1, A2... for Iron Métis). Leave it out to keep a release off the jukebox
+   - short: the word printed on its record label; labelColor: the label's colour
    - status: short label shown as a pill (Out now, Playable build, Prototype...)
    - get: buttons under "How to get it" (leave [] if there is no public link yet)
      playable builds live in /play/<id>/index.html
@@ -22,7 +25,7 @@ window.CLAYTONE = {
   divisions: [
     {
       id: "iron-metis",
-      code: "A1",
+      code: "A",
       name: "Iron Métis",
       kind: "Music",
       color: "#1B1B1F",
@@ -34,7 +37,7 @@ window.CLAYTONE = {
     },
     {
       id: "elchairmante-games",
-      code: "B2",
+      code: "B",
       name: "ElChairmante Games",
       kind: "Games",
       color: "#2E7D4F",
@@ -46,7 +49,7 @@ window.CLAYTONE = {
     },
     {
       id: "clai",
-      code: "C3",
+      code: "C",
       name: "CLAI",
       kind: "Apps",
       color: "#1F5AA6",
@@ -59,7 +62,7 @@ window.CLAYTONE = {
     },
     {
       id: "w2k-inc",
-      code: "D4",
+      code: "D",
       name: "W2K Inc",
       kind: "Waskesiu",
       color: "#5B2A86",
@@ -75,6 +78,9 @@ window.CLAYTONE = {
   products: [
     {
       id: "ohio",
+      slot: "A1",
+      short: "OHIO",
+      labelColor: "#B5232A",
       title: "Ohio",
       division: ["iron-metis"],
       cat: "CMC 45-001",
@@ -96,6 +102,9 @@ window.CLAYTONE = {
     },
     {
       id: "nations-at-midnight",
+      slot: "B1",
+      short: "NATIONS",
+      labelColor: "#2E7D4F",
       title: "Nations at Midnight",
       division: ["elchairmante-games"],
       cat: "CMC ECG-002",
@@ -141,6 +150,9 @@ window.CLAYTONE = {
     },
     {
       id: "hands-up",
+      slot: "C1",
+      short: "HANDS UP",
+      labelColor: "#FFD23F",
       title: "Hands Up",
       division: ["clai"],
       cat: "CMC AI-001",
@@ -180,6 +192,9 @@ window.CLAYTONE = {
     },
     {
       id: "star-trekkin",
+      slot: "C2",
+      short: "TREKKIN'",
+      labelColor: "#3FB8AF",
       title: "Star Trekkin'",
       story: "Star Trekkin' started as an experiment. Clayton really wanted to see what AI could do, and it turned out to be the match that lit the powder keg: everything else on this site came after it.",
       division: ["clai"],
@@ -213,6 +228,9 @@ window.CLAYTONE = {
     },
     {
       id: "waskesiu",
+      slot: "D1",
+      short: "WASKESIU",
+      labelColor: "#C6F432",
       title: "Waskesiu: Director's Cut",
       division: ["w2k-inc", "elchairmante-games"],
       cat: "CMC W2K-001",
@@ -270,6 +288,7 @@ window.CLAYTONE = {
 
   /* Changes to the site itself, newest first. */
   changelog: [
+    ["Dec 6, 2026", "A cleaner look, and a better jukebox. The jukebox is now the catalogue: every release has its own title strip and selection number (A1 for Ohio, B1 for Nations at Midnight, and so on), and picking one puts its record on the turntable with its details in Now playing. The site sticks to two fonts, with each division keeping its own face for its name, and the home page is down to the essentials. The full catalogue, On the drawing board and all fourteen A Good Way principles now have pages of their own, and Why Claytone? and How it's made moved to Meet Clayton."],
     ["Dec 5, 2026", "New: a site map, linked in the footer, with every page on claytone.ca in one place."],
     ["Dec 5, 2026", "The Charter page now explains how Claude is guided, with references for the writing, scholarship and sources behind Claytone."],
     ["Dec 5, 2026", "A Good Way gains a fourteenth principle, Imagination leads the way: ideas come first, plans stay loose, and the learning keeps going."],
