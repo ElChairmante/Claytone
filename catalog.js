@@ -271,7 +271,7 @@ window.CLAYTONE = {
     ["Maarsii", "Thank you", "Support page, and after signing the guestbook"],
     ["Li waazayn", "Neighbour", "Links page"],
     ["Li paviyoon di Michif", "The Métis infinity flag", "Roots page"],
-    ["Mina kaawaapamatin", "See you later (again, I will see you)", "Every page's footer"]
+    ["Kaawaapamatin mina", "See you later (again, I will see you)", "Every page's footer"]
   ],
 
   /* The canoe on the Support page. `progress` = percent of this year's running costs that support
