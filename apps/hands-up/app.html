@@ -2295,7 +2295,7 @@ window.qrcode = function (type, level) {
 'use strict';
 /* ---------- basics ---------- */
 window.__huBoot = 'main';
-const HU_VERSION = '2026-12-11b'; // change this with every update; version.json on claytone.ca must match it
+const HU_VERSION = '2026-12-11c'; // change this with every update; version.json on claytone.ca must match it
 // When your Google Apps Script serves Hands Up, it hands over HU_HOST: this app's address (exec) and whether you're signed in as the teacher (me).
 // Check-ins, your saved class, weather and T-Minus notes then all go through google.script.run, inside your division Google account.
 const HOST = (() => { try { return window.HU_HOST && typeof google === 'object' && google.script && google.script.run ? window.HU_HOST : null; } catch (e) { return null; } })();
