@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_blank">
+<style>
+  body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #202124; margin: 0; padding: 12px 14px 24px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 18px 0 6px; }
+  ol { padding-left: 20px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  .done { color: #137333; font-weight: 600; }
+  .mute { color: #5f6368; font-size: 13px; }
+  .box { background: #f1f3f4; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+  b.k { background: #e8eaed; border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; border: 1px solid #dadce0; border-radius: 6px; }
+  button { margin-top: 8px; padding: 8px 14px; font: inherit; font-weight: 600; border: 0; border-radius: 6px; background: #1a73e8; color: #fff; cursor: pointer; }
+  a.btn { display: inline-block; margin: 4px 0; padding: 8px 14px; border-radius: 6px; background: #1a73e8; color: #fff; font-weight: 600; text-decoration: none; }
+  #msg { margin-top: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Set up Hands Up</h1>
+<p class="done">&#10004; Step 1 is done: you allowed access.</p>
+<p class="mute">This copy can only open this one Sheet. It's your own copy, so if Google said it "hasn't verified this app," that's expected: nobody else's account is involved.</p>
+
+<h2>Step 2. Put it online (about 2 minutes)</h2>
+<ol>
+  <li>In the menu at the top of the Sheet, click <b class="k">Extensions</b> &gt; <b class="k">Apps Script</b>. A new tab opens.</li>
+  <li>In that tab, click the blue <b class="k">Deploy</b> button (top right), then <b class="k">New deployment</b>.</li>
+  <li>Next to "Select type", click the gear &#9881; and choose <b class="k">Web app</b>.</li>
+  <li>Description: type <b class="k">Hands Up</b>.</li>
+  <li>Execute as: <b class="k">Me</b>.</li>
+  <li>Who has access: <b class="k">Anyone</b>.</li>
+  <li>Click <b class="k">Deploy</b>. If Google asks for access again, allow it.</li>
+  <li>Under "Web app", click <b class="k">Copy</b> to copy the link. It ends in <b class="k">/exec</b>.</li>
+</ol>
+<div class="box mute">No "Anyone" choice? Your division blocks sharing outside it. Pick your division instead, and sign the class iPad in to a division account, or ask IT.</div>
+
+<h2>Step 3. Paste the link here</h2>
+<input id="url" placeholder="https://script.google.com/…/exec" spellcheck="false" autocomplete="off" value="<?= url ?>">
+<button type="button" id="save">Save link</button>
+<div id="msg" class="mute"></div>
+
+<div id="ready" style="display:none">
+  <h2>Step 4. Open your dashboard</h2>
+  <p><a class="btn" id="open" href="#">Open Hands Up</a></p>
+  <p class="mute">Bookmark it. Moving from another Hands Up? Download a backup there, then use Backup &amp; settings &gt; Restore from backup here.</p>
+  <p class="mute">Something not working? <a id="check" href="#">Run the Hands Up check</a>.</p>
+</div>
+
+<h2>Later</h2>
+<p class="mute">Hands Up keeps itself up to date from claytone.ca. To stay on the version you have, use Hands Up &gt; Pause updates. If claytone.ca is ever gone, Hands Up keeps working from the copy saved in this Sheet.</p>
+
+<script>
+  var url = document.getElementById('url'), msg = document.getElementById('msg');
+  function show(u) {
+    document.getElementById('open').href = u;
+    document.getElementById('check').href = u + '?check=1';
+    document.getElementById('ready').style.display = u ? 'block' : 'none';
+  }
+  if (url.value) show(url.value);
+  document.getElementById('save').onclick = function () {
+    msg.textContent = 'Saving…';
+    google.script.run
+      .withSuccessHandler(function (j) {
+        if (j && j.ok) { url.value = j.url; msg.textContent = 'Saved.'; show(j.url); }
+        else { msg.textContent = (j && j.error) || "Couldn't save that link."; }
+      })
+      .withFailureHandler(function (e) { msg.textContent = "Couldn't save that link: " + (e && e.message ? e.message : e); })
+      .sidebarSaveUrl(url.value);
+  };
+</script>
+</body>
+</html>
