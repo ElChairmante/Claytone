@@ -20,9 +20,9 @@
         each division keeps its own display face for its name only
    LAYOUT one sash stripe per page; laptop: jukebox left, Now playing right; phone: heading, jukebox, Now playing */
 /* plain colours, no light-dark(), so older Safari (before 17.5) still gets the right look */
-:root{color-scheme:light dark;--bg:#FAF6EC;--ink:#1B1B1F;--soft:#5b564e;--line:#e2d9c5;--card:#fffdf7;--link:#1F5AA6;--redtxt:#B5232A;--blue:#1F5AA6;--red:#B5232A;--green:#2E7D4F;--gold:#F2B632;--cream:#FAF6EC;--black:#1B1B1F;--turq:#3FB8AF}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1B1B1F;--ink:#FAF6EC;--soft:#c3bcae;--line:#3a3a42;--card:#26262c;--link:#8fb8f0;--redtxt:#ff8f86}}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#1B1B1F;--ink:#FAF6EC;--soft:#c3bcae;--line:#3a3a42;--card:#26262c;--link:#8fb8f0;--redtxt:#ff8f86}
+:root{color-scheme:light dark;--bg:#FAF6EC;--ink:#1B1B1F;--soft:#5b564e;--line:#e2d9c5;--card:#fffdf7;--link:#1F5AA6;--redtxt:#B5232A;--blue:#1F5AA6;--red:#B5232A;--green:#2E7D4F;--gold:#F2B632;--cream:#FAF6EC;--black:#1B1B1F;--turq:#3FB8AF;--focus:#1F8A82}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1B1B1F;--ink:#FAF6EC;--soft:#c3bcae;--line:#3a3a42;--card:#26262c;--link:#8fb8f0;--redtxt:#ff8f86;--focus:#3FB8AF}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#1B1B1F;--ink:#FAF6EC;--soft:#c3bcae;--line:#3a3a42;--card:#26262c;--link:#8fb8f0;--redtxt:#ff8f86;--focus:#3FB8AF}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -35,7 +35,8 @@ img{max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--red);color:var(--cream);font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn:hover{filter:brightness(1.1)}
-:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.phead :focus-visible{outline-color:currentColor}
 .pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,currentColor 14%,transparent)}
 .sash{height:12px;background:linear-gradient(#B5232A 0 25%,#1F5AA6 25% 50%,#F2B632 50% 75%,#2E7D4F 75%)}
 .mi{position:relative;display:inline-block;font-style:italic;border-bottom:2px dotted var(--turq);cursor:help}
@@ -253,7 +254,7 @@ img{max-width:100%}
 .phead{background:var(--c,var(--blue));color:#fff}
 .phead .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .phead p.lede{font-size:19px;margin:14px 0 0;max-width:60ch}
-.phead a{color:var(--gold)}
+.phead a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 @media (max-width:760px){.phead .wrap{grid-template-columns:minmax(0,1fr)}}
 .prose{max-width:760px}
 .prose p,.prose li{max-width:68ch}
@@ -511,6 +512,21 @@ img{max-width:100%}
       <p class="src" style="margin:0;align-self:end">Every bit of support moves the canoe toward the flag. When she reaches it, this year's running costs are covered. Clayton moves the canoe by hand; nothing is tracked.</p>
     </div>
   </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap"><section class="fp" aria-labelledby="fp-h">
+    <h2 id="fp-h">What building this cost</h2>
+    <p class="fp-lead">One long evening of building the Claytone design system with Claude, from start to finish.</p>
+    <div class="fp-row">
+      <div class="fp-tile">
+        <svg viewBox="0 0 96 120" role="img" aria-label="A clothes dryer timer, about a quarter full"><rect x="6" y="6" width="84" height="108" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/><line x1="6" y1="28" x2="90" y2="28" stroke="var(--ink)" stroke-width="3"/><circle cx="20" cy="17" r="4" fill="var(--red)"/><circle cx="32" cy="17" r="4" fill="var(--gold)"/><circle cx="48" cy="72" r="30" fill="none" stroke="var(--line)" stroke-width="10"/><path d="M48 42 A30 30 0 0 1 78 72" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round"/><circle cx="48" cy="72" r="18" fill="none" stroke="var(--ink)" stroke-width="3"/></svg>
+        <div><p class="fp-big">About 15 minutes</p><p class="fp-small">of running a clothes dryer, or about half a kilowatt-hour of electricity</p><p class="fp-range">Could be as little as 6 minutes or as much as 45</p></div>
+      </div>
+      <div class="fp-tile">
+        <svg viewBox="0 0 96 120" role="img" aria-label="A water bottle, full"><rect x="36" y="4" width="24" height="12" rx="3" fill="var(--blue)"/><path d="M34 18h28v8c10 6 14 12 14 22v58a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V48c0-10 4-16 14-22z" fill="var(--card)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M24 52h48v54a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="var(--turq)"/><path d="M24 70h48M24 88h48" stroke="var(--card)" stroke-width="2" opacity=".5"/></svg>
+        <div><p class="fp-big">About 1 water bottle</p><p class="fp-small">(500 mL) used to cool the computers that ran Claude</p><p class="fp-range">Could be a few sips, or up to 3 bottles</p></div>
+      </div>
+    </div>
+    <p class="fp-note">These are estimates. Anthropic, which makes Claude, doesn't publish energy or water figures, so this uses published measurements from Google and estimates from independent researchers, scaled to how much text this session processed. It counts the electricity to run the AI and the water to cool its data centre. It doesn't count the power plants' own water use, or the energy used to train the AI.</p>
+  </section></div></div>
   <div class="band" style="padding-top:0"><div class="wrap twocol">
     <div class="prose">
       <h2 style="margin-top:0">How to help</h2>
@@ -539,6 +555,19 @@ img{max-width:100%}
 .cn-marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;font-size:15px;color:var(--soft)}
 .cn-marks span:nth-child(2){text-align:right}
 .cn-stat{font-size:19px;margin:14px 0 0;max-width:70ch}
+/* Footprint (energy and water estimate) */
+.fp{background:var(--card);border:1px solid var(--line);border-radius:16px;border-top:8px solid var(--turq);padding:clamp(18px,3vw,28px);max-width:900px}
+.fp h2{margin:0 0 6px}
+.fp .fp-lead{margin:0 0 18px;color:var(--soft);font-size:17px;max-width:62ch}
+.fp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:640px){.fp-row{grid-template-columns:minmax(0,1fr)}}
+.fp-tile{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:var(--bg);border-radius:14px;padding:16px}
+.fp-tile svg{width:96px;height:auto;display:block}
+.fp-big{font-family:"Righteous","Atkinson Hyperlegible",sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
+.fp-small{margin:6px 0 0;font-size:16px}
+.fp-range{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.fp-note{margin:18px 0 0;font-size:15px;color:var(--soft);max-width:75ch}
+.fp-note a{color:var(--link)}
 .ctab{border-collapse:collapse;width:100%;max-width:520px}
 .ctab td{padding:8px 0;border-bottom:1px solid var(--line)}
 .ctab td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
