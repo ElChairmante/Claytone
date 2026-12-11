@@ -2285,7 +2285,7 @@ window.qrcode = function (type, level) {
 'use strict';
 /* ---------- basics ---------- */
 window.__huBoot = 'main';
-const HU_VERSION = '2026-12-11a'; // change this with every update; version.json on claytone.ca must match it
+const HU_VERSION = '2026-12-11b'; // change this with every update; version.json on claytone.ca must match it
 // When your Google Apps Script serves Hands Up, it hands over HU_HOST: this app's address (exec) and whether you're signed in as the teacher (me).
 // Check-ins, your saved class, weather and T-Minus notes then all go through google.script.run, inside your division Google account.
 const HOST = (() => { try { return window.HU_HOST && typeof google === 'object' && google.script && google.script.run ? window.HU_HOST : null; } catch (e) { return null; } })();
@@ -3052,6 +3052,7 @@ function renderMain() {
   const gw2 = $('.gridwrap'); if (sc && gw2) { gw2.scrollLeft = sc[0]; gw2.scrollTop = sc[1]; }
   if (fk) { const el = $(fk); if (el) { el.focus({ preventScroll: true }); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { /* ignore */ } } }
   if (tab === 'settings' && $('#kqr')) makeQR(kioskLink(), 'kqr');
+  if (tab === 'settings' && $('#dqr')) makeQR(displayLink(), 'dqr');
 }
 function refreshMain() {
   const ae = document.activeElement, m = $('#main');
@@ -3436,6 +3437,7 @@ const hostSteps = () => `<li>In Backup &amp; settings, click <strong>Download ba
   <li>Open that address and bookmark it. If your class isn't there yet, use <strong>Restore from backup</strong> with the file you just downloaded.</li>
   <li>Run your dashboard from that address from now on. Your class saves to your Google Drive, and the student link and QR codes appear on their own. Students sign in with their school Google account.</li>`;
 function linkBase() { if (HOST) return HOST.exec || ''; return isFile() ? String(T.hosted || '').split('#')[0].split('?')[0] : location.origin + location.pathname; }
+function displayLink() { const b = linkBase(); return b ? b + '#display' : ''; }
 function kioskLink() { const b = linkBase(); if (!b) return ''; const r = relayBase(T.relay); return b + (!HOST && r !== DEFAULT_RELAY ? '?relay=' + encodeURIComponent(r) : '') + '#kiosk-' + T.code + '-' + T.kiosk.token; }
 function studentLink(sid) { const b = linkBase(); if (!b) return ''; const r = relayBase(T.relay); return b + (!HOST && r !== DEFAULT_RELAY ? '?relay=' + encodeURIComponent(r) : '') + '#join-' + T.code + (sid ? '-' + sid : ''); }
 const shortUrl = u => u.replace(/^https?:\/\//, '').replace(/\/index\.html?$/, '').replace(/\/$/, '');
@@ -3489,6 +3491,7 @@ async function relayCheck(r) {
 const relayScript = () => ($('#relaygs') || {}).textContent.trim() + '\n';
 // What's new: newest first. [date, change]
 const NEWS = [
+  ['2026-12-11', 'T-Minus on another screen: Backup & settings now has a QR code and link that open T-Minus on a TV, tablet or phone signed in to your Google account.'],
   ['2026-12-04', "Setup help now walks you through running Hands Up from your Google account, in place of the old steps for an outside website."],
   ['2026-12-04', "Separate boys' and girls' bathroom lines: tick Boys' and girls' lines on the Bathroom pass (Passes tab). Each has its own line, and they share the same settings."],
   ['2026-12-04', "T-Minus's weather is now just the temperature in the top corner, with an arrow when the next few days look better (▲) or worse (▼). Turn it off under Schedule, T-Minus."],
@@ -3539,6 +3542,8 @@ function settingsHTML() {
     ${HOST ? '' : 'Notification' in window ? (Notification.permission === 'denied' ? '<p class="mute">Notifications are blocked for this page in your browser settings.</p>' : '') : '<p class="mute">This browser can\'t show notifications.</p>'}</section>
   <section id="passcfg"><h2>Passes</h2><p class="mute">Make the passes match your room: rename them, add your own, set limits, lines and alerts, and put them in the order students see. Changes reach the class iPad and students' devices.</p>
     ${ptCfgHTML()}</section>
+  <section><h2>T-Minus on another screen</h2><p class="mute">Scan this with a TV, tablet or phone to open T-Minus there. The QR code holds only this app's address, with no student names, PINs or class code. The device has to be signed in to the Google account that owns this Hands Up, because T-Minus shows your class.</p>
+    ${displayLink() ? `<div class="qr" id="dqr"><span class="mute">Making QR code…</span></div><div class="linkrow"><input class="in" readonly value="${esc(displayLink())}" aria-label="T-Minus link"><button class="btn" data-a="copyd">Copy</button></div>` : '<p><strong>Add your web address under Student link first.</strong> The other screen needs it to open T-Minus.</p>'}</section>
   <section><h2>Class iPad (kiosk)</h2><p class="mute">Turn a shared iPad into a sign-in station. Students tap their name and type their PIN, then sign out for the bathroom, water and more, or update their work. It goes back to the name screen on its own, and anyone coming back taps “I'm back” next to their name.</p>
     ${kioskLink() ? `<div class="qr" id="kqr"><span class="mute">Making QR code…</span></div><div class="linkrow"><input class="in" readonly value="${esc(kioskLink())}" aria-label="Kiosk link"><button class="btn" data-a="copyk">Copy</button></div>` : '<p><strong>Add your web address under Student link first.</strong> The iPad needs it to open Hands Up.</p>'}
     <ol class="steps">${HOST ? '<li>In Safari on the iPad, sign in to Google with a student or class account, not yours.</li>' : ''}<li>On the iPad, scan this QR code with the Camera app, or open the link in Safari.</li><li>Tap Share, then Add to Home Screen, so it opens full screen.</li><li>To keep students inside Hands Up, turn on Guided Access (Settings → Accessibility → Guided Access), open Hands Up, then triple-click the side or home button.</li></ol>
@@ -3833,6 +3838,7 @@ const ACTS = {
   dismiss: b => { T.deny = T.deny.filter(d => !(d.sid === b.dataset.s && d.t === b.dataset.p)); passChanged(); },
   statcsv: () => { const { r, cols, rows } = statsData(); const out = [['Student', ...cols.map(ptName), 'Trips', 'Minutes out']]; for (const x of rows) out.push([x.s.name, ...cols.map(k => (x.per[k] || [0])[0]), x.trips, x.mins]); download(`hands-up-passes-${r}-${slug(T.name)}-${today()}.csv`, toCSV(out), 'text/csv'); },
   copyk: () => copyText(kioskLink()),
+  copyd: () => copyText(displayLink()),
   previewk: () => window.open(kioskLink(), '_blank', 'noopener'),
   relaycheck: () => relayCheck(),
   relaycopy: () => copyText(relayScript()),
