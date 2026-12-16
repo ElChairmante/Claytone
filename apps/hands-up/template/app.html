@@ -316,6 +316,7 @@ dialog::backdrop{background:rgba(10,12,16,.55)}
 .pbtn:disabled{opacity:.5;cursor:not-allowed}
 .pbtn:not(:disabled):hover{border-color:var(--ink)}
 .shop{margin:16px 0}
+.lockver{font-size:14px;opacity:.8;margin-top:6px}
 .shopo{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
 .shopo li{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px}
 .shopo .st{font-weight:700;white-space:nowrap}
@@ -2343,7 +2344,7 @@ window.qrcode = function (type, level) {
 'use strict';
 /* ---------- basics ---------- */
 window.__huBoot = 'main';
-const HU_VERSION = '2026-12-16a'; // change this with every update; version.json on claytone.ca must match it
+const HU_VERSION = '2026-12-16b'; // change this with every update; version.json on claytone.ca must match it
 // When your Google Apps Script serves Hands Up, it hands over HU_HOST: this app's address (exec) and whether you're signed in as the teacher (me).
 // Check-ins, your saved class, weather and T-Minus notes then all go through google.script.run, inside your division Google account.
 const HOST = (() => { try { return window.HU_HOST && typeof google === 'object' && google.script && google.script.run ? window.HU_HOST : null; } catch (e) { return null; } })();
@@ -3868,7 +3869,7 @@ async function restoreForgot(input) {
 }
 function renderLock() {
   document.title = 'Hands Up'; applySkin(T.prefs.skin);
-  $('#app').innerHTML = `<header class="band sband"><div class="sv"><div class="brand">${HAND}<span>Hands Up</span></div><h1>${esc(T.name)}</h1><p>This dashboard is locked.</p></div></header>
+  $('#app').innerHTML = `<header class="band sband"><div class="sv"><div class="brand">${HAND}<span>Hands Up</span></div><h1>${esc(T.name)}</h1><p>This dashboard is locked.</p><p class="lockver">Hands Up version ${esc(HU_VERSION)}${window.HU_FROM === 'saved' ? ' (saved copy)' : ''}</p></div></header>
   <main class="sv smain"><form class="jform" id="lockf" autocomplete="off"><label for="lockpin">Dashboard PIN</label><input id="lockpin" class="in big" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn pri big">Unlock</button><p class="err" id="lockerr" role="alert"></p></form>
   <div class="sfoot"><button class="linkbtn" data-a="forgot">Forgot your PIN?</button><input type="file" id="forgotf" accept=".json,application/json" hidden><a href="#join">Student sign-in</a></div></main>`;
   const p = $('#lockpin'); if (p && matchMedia('(pointer:fine)').matches) p.focus();
