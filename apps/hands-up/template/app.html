@@ -112,35 +112,35 @@ label{font-weight:700}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend .mk{width:18px;height:18px}
 .legend .mk.d .ic{width:11px;height:11px}
-.gridwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:72vh;background:var(--bg)}
+.gridwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:78vh;background:var(--bg)}
 table.grid{border-collapse:separate;border-spacing:0;min-width:100%}
 .grid th,.grid td{border-bottom:1px solid var(--line);padding:0}
 .grid tbody tr:last-child th,.grid tbody tr:last-child td{border-bottom:0}
-.grid thead th{position:sticky;top:0;z-index:2;background:var(--panel);text-align:left;vertical-align:bottom;padding:10px 10px 8px;width:122px;min-width:122px;max-width:122px;font-weight:400}
-.grid .nm{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;padding:0 14px;min-width:150px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line);font-weight:700}
-.grid thead .nm{z-index:3;background:var(--panel);width:auto;min-width:150px;max-width:220px}
+.grid thead th{position:sticky;top:0;z-index:2;background:var(--panel);text-align:left;vertical-align:bottom;padding:6px 6px 5px;width:92px;min-width:92px;max-width:92px;font-weight:400}
+.grid .nm{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;padding:0 10px;font-size:14px;min-width:110px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line);font-weight:700}
+.grid thead .nm{z-index:3;background:var(--panel);width:auto;min-width:110px;max-width:160px}
 .grid tbody tr:hover td,.grid tbody tr:hover .nm{background:var(--panel)}
 .grid tr.hh .nm{color:var(--help)}
 .grid .nm .ic{width:18px;height:18px;margin-right:6px}
-.ah{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.2;font-size:15px;overflow-wrap:anywhere}
-.as{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ah{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.15;font-size:13px;overflow-wrap:anywhere}
+.as{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .over{color:var(--help);font-weight:700}
-.bar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar{display:block;height:4px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--done);border-radius:3px}
-.bc{display:block;font-size:13px;color:var(--mute);margin-top:3px;white-space:nowrap}
+.bc{display:block;font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap}
 .grid th.arch .ah{color:var(--mute)}
 .grid thead th.cnth{text-align:center;width:84px;min-width:84px}
 .cnt{text-align:center;font-weight:700;font-size:17px}
 .cnt.zero{color:var(--mute);font-weight:400}
-.cell{position:relative;display:grid;place-items:center;width:100%;height:50px;border:0;background:transparent;padding:0}
+.cell{position:relative;display:grid;place-items:center;width:100%;height:34px;border:0;background:transparent;padding:0}
 .cell:hover{background:rgba(127,127,127,.14)}
-.mk{width:26px;height:26px;border-radius:50%;border:2px solid var(--ring);display:inline-grid;place-items:center;flex:none;color:#fff;background:transparent}
+.mk{width:20px;height:20px;border-radius:50%;border:2px solid var(--ring);display:inline-grid;place-items:center;flex:none;color:#fff;background:transparent}
 .mk.p{border-color:var(--prog);background:conic-gradient(var(--prog) 0 180deg,transparent 0)}
 .mk.d{border-color:var(--done);background:var(--done)}
-.mk.d .ic{width:15px;height:15px;stroke-width:3.5}
+.mk.d .ic{width:12px;height:12px;stroke-width:3.5}
 .mk.x{border-style:dashed;border-color:var(--exc);color:var(--exc);font-size:9px;font-weight:700}
-.hb{position:absolute;top:2px;left:calc(50% + 5px);width:22px;height:22px;border-radius:50%;background:var(--help);color:#fff;display:grid;place-items:center;border:2px solid var(--bg)}
-.hb .ic{width:13px;height:13px;stroke-width:2.4}
+.hb{position:absolute;top:1px;left:calc(50% + 4px);width:16px;height:16px;border-radius:50%;background:var(--help);color:#fff;display:grid;place-items:center;border:2px solid var(--bg)}
+.hb .ic{width:10px;height:10px;stroke-width:2.4}
 .feed{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .feed h2{font-size:18px;margin:0 0 10px}
 .feedl{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.35}
@@ -170,7 +170,8 @@ table.grid{border-collapse:separate;border-spacing:0;min-width:100%}
 .ndc h3{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}
 .ndc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .ndc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center}
-.ndc li .mk{width:20px;height:20px;grid-row:span 2}
+.ndc li .ndb{width:40px;height:40px;grid-row:span 2;border-radius:50%;margin-left:-8px}
+.ndc li .mk{width:22px;height:22px}
 .ndn{font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .ndn small{font-weight:400;color:var(--mute)}
 .ndm{font-size:14px;color:var(--mute)}
@@ -314,6 +315,27 @@ dialog::backdrop{background:rgba(10,12,16,.55)}
 .pbtn small{font-weight:400;font-size:14px;color:var(--mute)}
 .pbtn:disabled{opacity:.5;cursor:not-allowed}
 .pbtn:not(:disabled):hover{border-color:var(--ink)}
+.shop{margin:16px 0}
+.shopo{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.shopo li{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px}
+.shopo .st{font-weight:700;white-space:nowrap}
+.btray{margin-top:16px;padding:12px;border:2px solid var(--ink);border-radius:16px;display:grid;gap:8px}
+.btray h4{margin:0;font-size:16px}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.binfo small{display:block}
+.bstep{display:flex;align-items:center;gap:8px}
+.bstep .btn{min-width:52px;min-height:52px;font-size:22px}
+.bstep .cnt{min-width:2ch;text-align:center;font-weight:700;font-size:22px}
+.olist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.orow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.orow .oinfo small{display:block}
+.orow .oact{display:flex;gap:6px;flex-wrap:wrap}
+.os-ready{background:var(--ink);color:var(--bg)}
+.sitem{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sitem>.in{flex:1 1 180px;min-width:0}
+.sitem .sf{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.sitem .sf .in{width:84px}
+.sitem .chk{font-weight:400;font-size:14px}
 .checkline{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--done)}
 .backline{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--help-bg);color:var(--help);font-size:14px;font-weight:700;overflow-wrap:anywhere}
 /* kiosk */
@@ -736,6 +758,15 @@ html[data-skin=console] .funstat{background:#050a15;border-color:var(--keyline);
 .pc-qr{flex:none;width:1.08in;text-align:center;font-size:7pt;color:#444}
 .pc-qr img{display:block;width:1.08in;height:1.08in;image-rendering:pixelated}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* calm pass */
+html[data-skin=console] body::after{display:none}
+html[data-skin=console] *{text-shadow:none!important}
+html[data-skin=console] :is(.code,.bigcode,.pinv){box-shadow:none;border-color:var(--line)}
+html[data-skin=console] .band::after{box-shadow:none;background:var(--line)}
+html[data-skin=console] .brand .ic,html[data-skin=console] .dot.live{filter:none;box-shadow:none}
+html[data-skin=console] :is(.h2,.h3,.feed h2,.settings h2,.kgrid h2,.lcard h2,.mbox h2,.pinf h3,.hqh){letter-spacing:.04em;text-transform:none}
+html[data-skin=console] .tabs a{letter-spacing:.06em}
 </style>
 <style id="hu-fonts">
 /* Atkinson Hyperlegible, Orbitron and Righteous, SIL Open Font License 1.1, built in so nothing loads from Google Fonts */
@@ -2312,7 +2343,7 @@ window.qrcode = function (type, level) {
 'use strict';
 /* ---------- basics ---------- */
 window.__huBoot = 'main';
-const HU_VERSION = '2026-12-15b'; // change this with every update; version.json on claytone.ca must match it
+const HU_VERSION = '2026-12-16a'; // change this with every update; version.json on claytone.ca must match it
 // When your Google Apps Script serves Hands Up, it hands over HU_HOST: this app's address (exec) and whether you're signed in as the teacher (me).
 // Check-ins, your saved class, weather and T-Minus notes then all go through google.script.run, inside your division Google account.
 const HOST = (() => { try { return window.HU_HOST && typeof google === 'object' && google.script && google.script.run ? window.HU_HOST : null; } catch (e) { return null; } })();
@@ -2344,7 +2375,7 @@ const ptName = k => ptInfo(k).name, ptAsk = k => ptInfo(k).ask, isDay = k => !!p
 const isLong = (l, now) => { const a = ptInfo(l.t).alert; return !isDay(l.t) && a > 0 && now - l.since > a * 60000; };
 const HAND = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>';
 const CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-const TABS = [['board', 'Board'], ['notdone', 'Not done'], ['passes', 'Passes'], ['stats', 'Stats'], ['economy', 'Economy'], ['schedule', 'Schedule'], ['roster', 'Roster'], ['assignments', 'Assignments'], ['settings', 'Backup & settings']];
+const TABS = [['board', 'Board'], ['notdone', 'Not done'], ['passes', 'Passes'], ['stats', 'Stats'], ['economy', 'Economy'], ['store', 'Store'], ['schedule', 'Schedule'], ['roster', 'Roster'], ['assignments', 'Assignments'], ['settings', 'Backup & settings']];
 const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2533,9 +2564,13 @@ const flashKeys = new Set();
 function blankClass() {
   return { v: 3, id: newId() + newId(), name: 'My class', code: newCode(), relay: DEFAULT_RELAY, hosted: '', ver: 1, students: [], asg: [], cells: {}, log: [], sync: { it: 0, seen: [], since: 0, its: {} },
     grades: [], passes: blankPasses(), loc: {}, bq: [], deny: [], pstats: {}, trips: [], pday: '', kiosk: { token: rnd(10, IDAL) },
-    econ: blankEcon(), bal: {}, ledger: [], helpers: {}, sched: blankSched(), disp: blankDisp(), fun: blankFun(),
+    econ: blankEcon(), store: blankStore(), bal: {}, ledger: [], helpers: {}, sched: blankSched(), disp: blankDisp(), fun: blankFun(),
     prefs: { skin: 'console', sound: true, notify: false, verify: true, sort: 'roster', subject: '', grade: '', showArchived: false, ndSort: 'most', ndSubject: '', ndArchived: false, autolock: false, srange: 'today', ssort: 'most' },
     lock: null, lockFails: 0, lockUntil: 0, lastBackup: 0, changedAt: 0, created: Date.now(), sample: false };
+}
+function blankStore() {
+  const id = () => rnd(6, IDAL);
+  return { on: false, orders: [], items: [['Pencil', 3, 0, 0], ['Extra hall pass', 10, 0, 0], ['3D print', 40, 1, 1]].map(([name, price, q, ask]) => ({ id: id(), name, price, stock: null, q, ask, on: 1 })) };
 }
 function blankEcon() {
   const id = () => rnd(6, IDAL);
@@ -2589,6 +2624,10 @@ function normT(d) {
     for (const k of ['bon', 'fin']) o.econ[k] = o.econ[k].filter(x => x && x.id).map(x => ({ id: x.id, name: String(x.name || ''), amt: Math.max(0, Math.round(+x.amt || 0)) }));
     o.econ.wb = Math.max(0, Math.round(+o.econ.wb || 0)); o.econ.rent = Math.max(0, Math.round(+o.econ.rent || 0)); o.econ.dow = Math.max(0, Math.min(6, +o.econ.dow || 0));
   }
+  { const so = o.store && typeof o.store === 'object' ? o.store : null;
+    o.store = { on: !!(so && so.on),
+      items: so && Array.isArray(so.items) ? so.items.filter(x => x && x.id).map(x => ({ id: String(x.id).slice(0, 12), name: String(x.name || 'Item').slice(0, 40), price: Math.max(0, Math.round(+x.price || 0)), stock: x.stock == null || x.stock === '' ? null : Math.max(0, Math.round(+x.stock || 0)), q: x.q ? 1 : 0, ask: x.ask ? 1 : 0, on: x.on === 0 || x.on === false ? 0 : 1 })) : blankStore().items,
+      orders: so && Array.isArray(so.orders) ? so.orders.filter(x => x && x.id && x.sid).slice(-600) : [] }; }
   if (!o.bal || typeof o.bal !== 'object') o.bal = {};
   if (!Array.isArray(o.ledger)) o.ledger = [];
   if (!o.helpers || typeof o.helpers !== 'object') o.helpers = {};
@@ -2686,6 +2725,7 @@ async function buildSetup() {
   return { k: 'setup', v: 2, ver: T.ver, at: Date.now(), name: T.name, st: T.students.map((s, i) => [s.id, s.name, keys[i].v, Math.floor(i / SHARD), s.g || '']), as: activeAsg().map(a => [a.id, a.name, a.sub || '', a.due || '', a.g || '']),
     pt: T.passes.list.filter(p => p.on && !p.x).map(p => [p.k, p.day ? 0 : p.limit || 0, p.name, p.ask, p.line ? 1 : 0, p.cap, p.day ? 1 : 0]), cap: (T.passes.list.find(p => p.k === 'bath') || {}).cap || 1, vf: T.prefs.verify ? 1 : 0, sk: T.prefs.skin === 'classic' ? 'classic' : 'console',
     ec: T.econ.on ? { name: T.econ.name, sym: T.econ.sym, bon: T.econ.bon.map(x => [x.id, x.name, x.amt]), fin: T.econ.fin.map(x => [x.id, x.name, x.amt]), lp: T.econ.lastPay } : null,
+    sp: T.store.on && T.econ.on ? T.store.items.filter(x => x.on).map(x => [x.id, x.name, x.price, x.q, x.ask, x.stock == null ? -1 : x.stock]) : null,
     hp: Object.fromEntries(Object.entries(T.helpers).filter(([sid, v]) => v && stud(sid))) };
 }
 // Who is out of the room and who is waiting in a line (locked with the class code; the kiosk shows it).
@@ -2804,8 +2844,26 @@ function runPayday(by) {
 function recentTx(sid, n) { const out = []; for (let i = T.ledger.length - 1; i >= 0 && out.length < n; i--) if (T.ledger[i].sid === sid) out.push(T.ledger[i]); return out; }
 const jobsOf = sid => T.econ.jobs.filter(j => j.holders.includes(sid)).map(j => j.name);
 function econSave(setup) { if (setup) { commit('setup'); return; } Sync.schedule('cells', 2500); saveT(); renderAlerts(); renderMain(); }
+/* ---------- store ---------- */
+const stItem = id => T.store.items.find(x => x.id === id);
+const orderOpen = o => o.st === 'new' || o.st === 'making' || o.st === 'ready';
+const openOrders = () => T.store.orders.filter(o => orderOpen(o) && stud(o.sid));
+// A student buys: checked here against the balance and the stock, so a tap on a stale screen can't overspend.
+function applyBuy(sid, d, tms) {
+  const st = stud(sid), St = T.store, E = T.econ; if (!st || !St.on || !E.on) return;
+  const oid = typeof d.oid === 'string' && /^[a-zA-Z0-9]{4,12}$/.test(d.oid) ? d.oid : ''; if (!oid || St.orders.some(o => o.id === oid)) return;
+  const it = stItem(d.iid); if (!it || !it.on) return;
+  const o = { id: oid, t: tms, sid, iid: it.id, name: it.name, price: it.price, q: it.q, note: it.ask && typeof d.note === 'string' ? d.note.trim().slice(0, 80) : '', st: it.q ? 'new' : 'ready' };
+  let why = ''; if (it.stock != null && it.stock < 1) why = 'Sold out'; else if ((T.bal[sid] || 0) < it.price) why = 'Not enough ' + E.name;
+  if (why) { o.st = 'no'; o.why = why; }
+  else { if (it.stock != null) { it.stock--; T.ver = (T.ver || 0) + 1; Sync.schedule('setup', 1500); } txn(sid, -it.price, it.name, 'store', ''); notify(`${st.name} bought ${it.name}`, o.note || 'In the Store queue', 'check'); }
+  St.orders.push(o);
+  if (St.orders.length > 600) { const i = St.orders.findIndex(x => !orderOpen(x)); St.orders.splice(i < 0 ? 0 : i, 1); }
+  Sync.schedule('cells', 2500); bgUpdate();
+}
 // Actions from kiosk helpers, accepted only if you gave that student the permission.
 function applyHelper(sid, d, tms) {
+  if (d.act === 'buy') { applyBuy(sid, d, tms); return; }
   const perms = T.helpers[sid] || '', st = stud(sid); if (!st || !perms) return;
   let note = '';
   if (d.act === 'give' && perms.includes('b') && T.econ.on) {
@@ -2814,6 +2872,17 @@ function applyHelper(sid, d, tms) {
     for (const id of ids) txn(id, fine ? -p.amt : p.amt, p.name, fine ? 'fine' : 'bonus', sid);
     note = `gave “${p.name}” (${fine ? '−' : '+'}${T.econ.sym}${p.amt}) to ${plural(ids.length, 'student')}`;
     Sync.schedule('cells', 2500);
+  } else if (d.act === 'batch' && perms.includes('b') && T.econ.on) {
+    // several bonuses and fines at once, each with a count: [{ kind, pre, ids, n }]
+    const items = (Array.isArray(d.items) ? d.items : []).slice(0, 30), parts = []; let people = 0;
+    for (const it of items) {
+      const fine = it && it.kind === 'fin', p = it && (fine ? T.econ.fin : T.econ.bon).find(x => x.id === it.pre); if (!p) continue;
+      const n = Math.max(1, Math.min(10, Math.round(+it.n) || 1)), ids = (Array.isArray(it.ids) ? it.ids : []).filter(id => typeof id === 'string' && stud(id)).slice(0, 80);
+      for (const id of ids) txn(id, (fine ? -p.amt : p.amt) * n, n > 1 ? `${p.name} ×${n}` : p.name, fine ? 'fine' : 'bonus', sid);
+      if (ids.length) { parts.push(`${p.name}${n > 1 ? ' ×' + n : ''} to ${plural(ids.length, 'student')}`); people += ids.length; }
+    }
+    if (!parts.length) return;
+    note = 'gave ' + parts.join(', '); Sync.schedule('cells', 2500);
   } else if (d.act === 'payday' && perms.includes('p') && T.econ.on) {
     if (T.econ.lastPay === dayOf(tms) || T.econ.lastPay === today()) return;
     runPayday(sid); T.ver++; Sync.schedule('setup', 1200); Sync.schedule('cells', 2500); note = 'ran payday';
@@ -2845,8 +2914,9 @@ function buildShards() {
         const tx = recentTx(s.id, 3), jb = jobsOf(s.id).join(', ');
         if (T.bal[s.id] || tx.length) { e.b = T.bal[s.id] || 0; e.bt = tx.map(x => [x.t, x.amt, x.why.slice(0, 28)]); }
         if (jb) e.jb = jb.slice(0, 40);
+        if (T.store.on) { const os = T.store.orders.filter(o => o.sid === s.id).slice(-5); if (os.length) e.o = os.map(o => [o.id, o.t, o.name.slice(0, 30), o.st, (o.why || '').slice(0, 30)]); }
       }
-      if (/[^0]/.test(str) || h.length || it || e.c || e.x || e.tn || e.bt || e.jb) plain[s.id] = e;
+      if (/[^0]/.test(str) || h.length || it || e.c || e.x || e.tn || e.bt || e.jb || e.o) plain[s.id] = e;
     }
     out.push({ j, group, plain, sig: JSON.stringify([T.ver, ids, group.map(s => s.id + s.pin), plain]) });
   }
@@ -3043,6 +3113,7 @@ function renderSync() {
 const flash = k => { const f = flashKeys.has(k); flashKeys.delete(k); return f ? ' flash' : ''; };
 function renderAlerts() {
   const el = $('#helpq'); if (!el || !T) return;
+  { const sl = $('#tabs [data-tab="store"]'); if (sl) { const n = T.store.on ? openOrders().length : 0; sl.textContent = 'Store' + (n ? ` (${n})` : ''); } }
   const H = helpList(), C = checkList(), D = T.deny.filter(d => stud(d.sid)), now = Date.now();
   const O = Object.entries(T.loc).map(([sid, l]) => ({ s: stud(sid), l })).filter(x => x.s && !isDay(x.l.t)).sort((a, b) => a.l.since - b.l.since);
   const Q = T.bq.map(q => ({ s: stud(q.sid), t: q.t || 'bath' })).filter(x => x.s);
@@ -3067,7 +3138,7 @@ function focusKey(el) {
   return null;
 }
 const DRAFTS = ['qname', 'qsub', 'qdue', 'aname', 'asub', 'adue', 'rnames', 's1n', 's1r', 'pss', 'pst', 'saname', 'sakind', 'sastart', 'saend', 'wxq', 'offname', 'offfrom', 'offto', 'cycdate', 'cycnum', 'ptname', 'ptask', 'gname'];
-const HOLD = 'textarea,[data-rn],[data-af],[data-gn],input[data-pe]:not([type=checkbox]),[data-sb],[data-ej],[data-ep],#cname,#hosted,#relay,#ecname,#ecsym,#ecwb,#ecrent,#ecat,#dloop,#cycdate,#cycnum,#cycn,#offfrom,#offto,#funfrom,#funto,#funname,input[type=password]';
+const HOLD = 'textarea,[data-rn],[data-af],[data-gn],input[data-pe]:not([type=checkbox]),[data-sb],[data-ej],[data-ep],input[data-si]:not([type=checkbox]),#cname,#hosted,#relay,#ecname,#ecsym,#ecwb,#ecrent,#ecat,#dloop,#cycdate,#cycnum,#cycn,#offfrom,#offto,#funfrom,#funto,#funname,input[type=password]';
 function renderMain() {
   const m = $('#main'); if (!m || !T) return; pendingMain = false;
   const gw = $('.gridwrap'), sc = gw ? [gw.scrollLeft, gw.scrollTop] : null, ae = document.activeElement, fk = focusKey(ae), keep = {};
@@ -3114,6 +3185,7 @@ const VIEWS = {
   notdone() { return notDoneHTML(); },
   passes() { return passesHTML(); },
   economy() { return econHTML(); },
+  store() { return storeHTML(); },
   schedule() { return schedHTML(); },
   stats() { return statsHTML(); },
   roster() { return rosterHTML(); },
@@ -3190,7 +3262,7 @@ function notDoneHTML() {
   <button class="btn" data-a="ndcopy">Copy list</button><button class="btn" data-a="ndcsv">Download CSV</button><button class="btn" data-a="print">Print</button></div></div>
   ${list.length ? `<div class="nd">${rows.map(({ s, items }) => `<article class="ndc${items.length ? '' : ' ok'}"><h3><span>${esc(s.name)}${gf() ? '' : gtag(s.g)}</span><span class="pill">${items.length}</span></h3>${items.length ? `<ul>${items.map(a => {
     const st = statusOf(s.id, a.id), c = cellOf(s.id, a.id) || {}, over = a.due && a.due < td;
-    return `<li>${mark(st)}<span class="ndn">${esc(a.name)}${a.sub ? ` <small>${esc(a.sub)}</small>` : ''}</span><span class="ndm">${st === '1' ? 'Working on it' : 'Not started'}${c.h ? ' · needs help' : ''}${a.due ? ` · <span class="${over ? 'over' : ''}">due ${esc(fmtDue(a.due))}</span>` : ''}</span></li>`;
+    return `<li><button class="cell ndb" data-a="cell" data-s="${esc(s.id)}" data-g="${esc(a.id)}" aria-label="${esc(s.name)}, ${esc(a.name)}: ${ST[st]}. Tap to change">${mark(st)}</button><span class="ndn">${esc(a.name)}${a.sub ? ` <small>${esc(a.sub)}</small>` : ''}</span><span class="ndm">${st === '1' ? 'Working on it' : 'Not started'}${c.h ? ' · needs help' : ''}${a.due ? ` · <span class="${over ? 'over' : ''}">due ${esc(fmtDue(a.due))}</span>` : ''}</span></li>`;
   }).join('')}</ul>` : '<p class="ok">All caught up</p>'}${(() => { const tc = toCheck(s.id, list); return tc.length ? `<p class="ndm" style="margin:10px 0 0">${mark('4')} Says done, not checked yet: ${tc.map(a => esc(a.name)).join(', ')}</p>` : ''; })()}</article>`).join('')}</div>` : '<div class="empty">No assignments yet. Add some on the Board or Assignments tab.</div>'}`;
 }
 function passesHTML() {
@@ -3283,6 +3355,38 @@ function econHTML() {
     <div class="row" style="margin:8px 0 0 30px"><select class="in" id="ecdow" style="width:auto" aria-label="Payday">${DOW.map((d, i) => `<option value="${i}"${i === E.dow ? ' selected' : ''}>${d}</option>`).join('')}</select> at <input class="in" type="time" id="ecat" value="${esc(E.at)}" style="width:140px" aria-label="Payday time"></div>
     <p class="mute">Automatic payday runs if this dashboard is open at that time. Students see their own balance and recent activity on their device and on the class iPad; nobody else's.</p>
     <button class="btn danger" data-a="econoff" style="margin-top:6px">Turn off the economy</button></section></div>`;
+}
+const ORDER_LABEL = { new: 'In line', making: 'Being made', ready: 'Ready', done: 'Handed over', refund: 'Refunded', no: 'Not bought' };
+function storeHTML() {
+  if (!T.students.length) return startHTML();
+  const E = T.econ, St = T.store;
+  if (!E.on) return `<section class="panel"><h2 class="h2">Store</h2><p class="mute">The store spends ${esc(E.name)}, so turn on the classroom economy first (Economy tab).</p></section>`;
+  if (!St.on) return `<section class="panel"><h2 class="h2">Store</h2><p class="mute">Let students spend ${esc(E.name)} on goods, hall passes and made-to-order items like 3D prints. They buy on their own device or on the class iPad, and you see every order here.</p><button class="btn pri" data-a="storeon">Turn on the store</button></section>`;
+  const sym = E.sym, open = openOrders().sort((a, b) => a.t - b.t);
+  const btns = o => {
+    const b = (st, l, pri) => `<button class="btn sm${pri ? ' pri' : ''}" data-a="ostat" data-x="${esc(o.id)}" data-s="${st}">${l}</button>`;
+    return (o.st === 'new' ? b('making', 'Start making', 1) + b('ready', 'Ready') : o.st === 'making' ? b('ready', 'Ready', 1) : '') + (o.st === 'ready' || !o.q ? b('done', 'Handed over', 1) : b('done', 'Handed over')) + `<button class="btn sm ghost" data-a="orefund" data-x="${esc(o.id)}">Refund</button>`;
+  };
+  const row = o => `<li class="orow"><div class="oinfo"><strong>${esc(stud(o.sid).name)}</strong> <span>${esc(o.name)}</span> <span class="pill os-${o.st}">${ORDER_LABEL[o.st]}</span>${o.note ? `<div class="mute">“${esc(o.note)}”</div>` : ''}<small class="mute">${esc(sym)}${o.price} · ${esc(ago(o.t))}</small></div><div class="oact">${btns(o)}</div></li>`;
+  const queueItems = St.items.filter(x => x.q), bought = St.orders.filter(o => o.st !== 'no' && o.st !== 'refund' && stud(o.sid));
+  const by = T.students.map(s => { const m = new Map(); let spent = 0, last = 0; for (const o of bought) if (o.sid === s.id) { m.set(o.name, (m.get(o.name) || 0) + 1); spent += o.price; last = Math.max(last, o.t); } return { s, m, spent, last }; }).filter(x => x.m.size);
+  const itemTotals = new Map(); for (const o of bought) itemTotals.set(o.name, (itemTotals.get(o.name) || 0) + 1);
+  const done = St.orders.filter(o => (o.st === 'done' || o.st === 'refund') && stud(o.sid)).slice(-30).reverse();
+  return `<div class="two wide"><section>
+    <h2 class="h2">Orders to handle <span class="pill">${open.length}</span></h2>
+    ${open.length ? `<ul class="olist">${open.map(row).join('')}</ul>` : '<p class="mute">No open orders. New purchases show up here and chime when they arrive.</p>'}
+    ${done.length ? `<details style="margin-top:14px"><summary class="mute">Finished (${done.length})</summary><ul class="olist">${done.map(o => `<li class="orow"><div class="oinfo"><strong>${esc(stud(o.sid).name)}</strong> <span>${esc(o.name)}</span> <span class="pill os-${o.st}">${ORDER_LABEL[o.st]}</span><small class="mute">${esc(sym)}${o.price} · ${esc(ago(o.dt || o.t))}</small></div></li>`).join('')}</ul></details>` : ''}
+  </section><section class="panel"><h2 class="h2">Who bought what</h2>
+    ${by.length ? `<table class="etable"><thead><tr><th>Student</th><th>Bought</th><th class="r">Spent</th></tr></thead><tbody>${by.sort((a, b) => b.last - a.last).map(x => `<tr><td><strong>${esc(x.s.name)}</strong></td><td>${[...x.m].map(([n, c]) => esc(n) + (c > 1 ? ' ×' + c : '')).join(', ')}</td><td class="bal">${esc(sym)}${x.spent.toLocaleString()}</td></tr>`).join('')}</tbody></table>
+    <p class="mute" style="margin-top:8px">${[...itemTotals].map(([n, c]) => esc(n) + ' ×' + c).join(' · ')}</p>` : '<p class="mute">Nothing bought yet.</p>'}
+  </section></div>
+  <div class="settings" style="max-width:none;margin-top:26px"><section><h2>Items for sale</h2>
+    <p class="mute">Leave Left blank for unlimited. “Made to order” items (3D prints) go through In line, Being made and Ready. “Ask for a note” lets the student say what they want.</p>
+    ${St.items.map(x => `<div class="sitem"><input class="in" data-si="${esc(x.id)}|name" value="${esc(x.name)}" maxlength="40" aria-label="Item name"><label class="sf">${esc(sym)}<input class="in" type="number" inputmode="numeric" min="0" max="9999" data-si="${esc(x.id)}|price" value="${x.price}" aria-label="Price"></label><label class="sf">Left<input class="in" type="number" inputmode="numeric" min="0" max="999" data-si="${esc(x.id)}|stock" value="${x.stock == null ? '' : x.stock}" placeholder="∞" aria-label="How many left"></label>
+      <label class="chk"><input type="checkbox" data-si="${esc(x.id)}|q"${x.q ? ' checked' : ''}> Made to order</label><label class="chk"><input type="checkbox" data-si="${esc(x.id)}|ask"${x.ask ? ' checked' : ''}> Ask for a note</label><label class="chk"><input type="checkbox" data-si="${esc(x.id)}|on"${x.on ? ' checked' : ''}> For sale</label><button class="btn sm ghost" data-a="sidel" data-x="${esc(x.id)}">Remove</button></div>`).join('')}
+    <button class="btn sm" data-a="siadd">Add an item</button>
+    <p class="mute" style="margin-top:12px">Students see the store on their device and the class iPad. Refunds put the money back and return the item to stock. ${queueItems.length ? '' : 'Tick Made to order on an item to use the queue.'}</p>
+    <button class="btn danger" data-a="storeoff" style="margin-top:6px">Turn off the store</button></section></div>`;
 }
 function givePop(btn, sids, kind) {
   const E = T.econ, fine = kind === 'fin', list = fine ? E.fin : E.bon, who = sids.length === 1 ? stud(sids[0]).name : plural(sids.length, 'student');
@@ -3432,7 +3536,7 @@ function rosterHTML() {
     <section><div class="row between"><h2 class="h2">Class list <span class="pill">${T.students.length}</span></h2>
       ${T.students.length ? `<div class="row"><button class="btn sm" data-a="pins">${showPins ? 'Hide PINs' : 'Show PINs'}</button>${T.students.length > 1 ? '<button class="btn sm" data-a="sortaz">Sort A–Z</button>' : ''}<button class="btn sm pri" data-a="cards">Print login cards</button></div>` : ''}</div>
     <p class="mute">Each student signs in with the class code and their own 4-digit PIN. Print the cards and hand them out. PINs stay hidden so they're safe on a projector.</p>
-    ${T.students.length ? `<ol class="rl${T.grades.length ? ' wg' : ''}">${T.students.map((s, i) => `<li><span class="num">${i + 1}</span><input class="in" value="${esc(s.name)}" data-rn="${esc(s.id)}" aria-label="Name" maxlength="60">${T.grades.length ? `<select class="in" data-sg="${esc(s.id)}" aria-label="Grade for ${esc(s.name)}">${gradeOpts(s.g, 'Grade?')}</select>` : ''}<span class="pinv" aria-label="PIN">${showPins ? esc(s.pin) : '••••'}</span><span class="mute nd2">${notDone(s.id, act).length} not done</span><span class="acts"><button class="btn sm ghost" data-a="card1" data-s="${esc(s.id)}" aria-label="Print card for ${esc(s.name)}">Card</button><button class="btn sm ghost" data-a="newpin" data-s="${esc(s.id)}" aria-label="New PIN for ${esc(s.name)}">New PIN</button><button class="btn sm ghost" data-a="rdel" data-s="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></span></li>`).join('')}</ol>` : '<p class="empty">No students yet.</p>'}
+    ${T.students.length ? `<ol class="rl${T.grades.length ? ' wg' : ''}">${T.students.map((s, i) => `<li><span class="num">${i + 1}</span><input class="in" value="${esc(s.name)}" data-rn="${esc(s.id)}" aria-label="Name" maxlength="60">${T.grades.length ? `<select class="in" data-sg="${esc(s.id)}" aria-label="Grade for ${esc(s.name)}">${gradeOpts(s.g, 'Grade?')}</select>` : ''}<span class="pinv" aria-label="PIN">${showPins ? esc(s.pin) : '••••'}</span><span class="mute nd2">${notDone(s.id, act).length} not done</span><span class="acts"><button class="btn sm ghost" data-a="card1" data-s="${esc(s.id)}" aria-label="Print card for ${esc(s.name)}">Card</button><button class="btn sm ghost" data-a="newpin" data-s="${esc(s.id)}" aria-label="Change PIN for ${esc(s.name)}">Change PIN</button><button class="btn sm ghost" data-a="rdel" data-s="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></span></li>`).join('')}</ol>` : '<p class="empty">No students yet.</p>'}
     ${T.students.length ? `<h2 class="h2" style="margin-top:28px">Kiosk helpers</h2><p class="mute">Let students you trust make class changes after they sign in on the class iPad. Helpers never see anyone's balance.</p>
     <table class="ptable"><thead><tr><th>Student</th><th>Bank</th><th>Payday</th><th>Hall monitor</th></tr></thead><tbody>${T.students.map(s => { const v = T.helpers[s.id] || ''; return `<tr><td>${esc(s.name)}</td>${[['b', 'Bank'], ['p', 'Payday'], ['h', 'Hall monitor']].map(([f, l]) => `<td><input type="checkbox" data-hp="${esc(s.id)}|${f}"${v.includes(f) ? ' checked' : ''} aria-label="${esc(s.name)}: ${l}" style="width:22px;height:22px"></td>`).join('')}</tr>`; }).join('')}</tbody></table>
     <p class="mute"><strong>Bank</strong> gives your preset bonuses and fines. <strong>Payday</strong> runs payday, once a day. <strong>Hall monitor</strong> sends students back to class and manages the bathroom line.</p>` : ''}
@@ -3518,6 +3622,7 @@ async function relayCheck(r) {
 const relayScript = () => ($('#relaygs') || {}).textContent.trim() + '\n';
 // What's new: newest first. [date, change]
 const NEWS = [
+  ['2026-12-16', 'Store: students buy goods and passes with their money on their device or the class iPad (Store tab sets it up), and made-to-order items like 3D prints go into a queue you move along. Class iPad bank helpers can now stack several bonuses and fines, with counts, and send them all at once.'],
   ['2026-12-11', 'T-Minus on another screen: Backup & settings now has a QR code and link that open T-Minus on a TV, tablet or phone signed in to your Google account.'],
   ['2026-12-04', "Setup help now walks you through running Hands Up from your Google account, in place of the old steps for an outside website."],
   ['2026-12-04', "Separate boys' and girls' bathroom lines: tick Boys' and girls' lines on the Bathroom pass (Passes tab). Each has its own line, and they share the same settings."],
@@ -3526,6 +3631,7 @@ const NEWS = [
   ['2026-12-04', 'Hands Up can now run entirely from your Google account, with no outside websites: the app, check-ins and your saved class stay in your division Google Workspace, and only school accounts can open it. Your class follows you to any computer where you sign in, T-Minus can run on a different computer from your dashboard, and QR codes are made right in the app.'],
   ['2026-12-04', 'Random events: once a school day, T-Minus pops up a surprise for the class, like a dance break, extra reading time or a dud. Choose the events and the time window on the Schedule tab.'],
   ['2026-12-03', "Check-ins can now go through your own Google relay in your division account, instead of ntfy.sh. Set it up under How check-ins travel."],
+  ['2026-12-11', 'Redesign: a more compact board, tap a status on Work not done to change it, calmer colours, and a Change PIN button for each student on the Roster.'],
   ['2026-12-03', 'Roster: names stay readable after you add grades. Card, New PIN and Remove now sit on a line under each name.'],
   ['2026-12-03', 'Split grades: assignments for one grade or everyone, grouped on the board. Custom passes: rename them, add your own, and set limits, lines and alerts.']
 ];
@@ -3727,7 +3833,7 @@ function loadSample() {
   T.deny.push({ sid: S_(2), t: 'water', at: now - 60000 }); plog(S_(2), 'water', 'deny', now - 60000);
   T.log.sort((x, y) => x.t - y.t);
   // economy: jobs, a starting balance, a few bonuses and fines, finished-work pay, one helper
-  T.econ = blankEcon(); T.bal = {}; T.ledger = []; T.helpers = {};
+  T.econ = blankEcon(); T.store = blankStore(); T.bal = {}; T.ledger = []; T.helpers = {};
   [0, 3, 6, 4, 9].forEach((si, j) => { T.econ.jobs[j].holders = [S_(si)]; });
   T.students.forEach(s => txn(s.id, 50, 'Starting balance', 'bonus', ''));
   for (const s of T.students) for (const a of T.asg) if (statusOf(s.id, a.id) === '2') payWork(s.id, a.id, '');
@@ -3737,7 +3843,7 @@ function loadSample() {
   T.sample = true; renderHeader(); commit('setup'); toast('Sample class loaded');
 }
 async function eraseAll(sampleOnly) {
-  if (sampleOnly) { T.students = []; T.asg = []; T.cells = {}; T.log = []; T.sample = false; T.passes = blankPasses(); T.loc = {}; T.bq = []; T.deny = []; T.pstats = {}; T.trips = []; T.econ = blankEcon(); T.bal = {}; T.ledger = []; T.helpers = {}; T.sched = blankSched(); if (T.name === 'Room 12') T.name = 'My class'; commit('setup'); renderHeader(); return; }
+  if (sampleOnly) { T.students = []; T.asg = []; T.cells = {}; T.log = []; T.sample = false; T.passes = blankPasses(); T.loc = {}; T.bq = []; T.deny = []; T.pstats = {}; T.trips = []; T.econ = blankEcon(); T.store = blankStore(); T.bal = {}; T.ledger = []; T.helpers = {}; T.sched = blankSched(); if (T.name === 'Room 12') T.name = 'My class'; commit('setup'); renderHeader(); return; }
   if (!await confirmBox('Erase everything?', `This removes “${T.name}”, its class list, assignments and every status from ${HOST ? 'Hands Up and your Google Drive' : 'this computer'}. It can't be undone without a backup.`, 'Erase', true)) return;
   Sync.stop(); clearTimeout(cloudT); cloudT = 0; store.del(TKEY); store.del(CKEY); cloudVer = ''; cloudLast = ''; T = null; mode = ''; if (HOST && HOST.me) gs('eraseClass').catch(() => {});
   history.replaceState(null, '', location.pathname + location.search); route();
@@ -3820,6 +3926,18 @@ const ACTS = {
   ejobwho: b => jobWhoModal(b.dataset.x),
   epadd: b => { T.econ[b.dataset.k].push({ id: rnd(6, IDAL), name: b.dataset.k === 'fin' ? 'New fine' : 'New bonus', amt: 1 }); commit('setup'); },
   epdel: b => { T.econ[b.dataset.k] = T.econ[b.dataset.k].filter(x => x.id !== b.dataset.x); commit('setup'); },
+  // store
+  storeon: () => { T.store.on = true; commit('setup'); },
+  storeoff: async () => { if (!await confirmBox('Turn off the store?', 'Students stop seeing it. Items, orders and history are kept, and open orders stay here until you finish them.', 'Turn off', true)) return; T.store.on = false; commit('setup'); },
+  siadd: () => { T.store.items.push({ id: rnd(6, IDAL), name: 'New item', price: 5, stock: null, q: 0, ask: 0, on: 1 }); commit('setup'); },
+  sidel: async b => { const it = stItem(b.dataset.x); if (!it) return; if (!await confirmBox(`Remove “${it.name}”?`, 'Students stop seeing it. Past orders stay in your list.', 'Remove', true)) return; T.store.items = T.store.items.filter(x => x.id !== it.id); commit('setup'); },
+  ostat: b => { const o = T.store.orders.find(x => x.id === b.dataset.x); if (!o || !orderOpen(o)) return; o.st = b.dataset.s; if (o.st === 'done') o.dt = Date.now(); econSave(); },
+  orefund: async b => {
+    const o = T.store.orders.find(x => x.id === b.dataset.x); if (!o || !orderOpen(o)) return;
+    if (!await confirmBox('Refund this order?', `${stud(o.sid) ? stud(o.sid).name : 'The student'} gets ${T.econ.sym}${o.price} back for ${o.name}.`, 'Refund')) return;
+    txn(o.sid, o.price, 'Refund: ' + o.name, 'store', ''); const it = stItem(o.iid); if (it && it.stock != null) { it.stock++; T.ver = (T.ver || 0) + 1; Sync.schedule('setup', 1500); }
+    o.st = 'refund'; o.dt = Date.now(); econSave(); toast('Refunded');
+  },
   // schedule + T-Minus
   sday: b => { schedDay = +b.dataset.d; renderMain(); },
   scday: b => { cycDay = +b.dataset.d; renderMain(); },
@@ -3874,7 +3992,7 @@ const ACTS = {
   pins: () => { showPins = !showPins; renderMain(); },
   cards: () => printCards(null),
   card1: b => printCards([b.dataset.s]),
-  newpin: async b => { const s = stud(b.dataset.s); if (!s) return; if (!await confirmBox(`New PIN for ${s.name}?`, `${s.name}'s old card stops working, and their device will ask for the new PIN. Check-ins already sent are kept.`, 'Make new PIN')) return; s.pin = newPin(new Set(T.students.map(x => x.pin))); commit('setup'); toast(`${s.name}'s new PIN is ${s.pin}. Print a new card from the Roster tab.`); },
+  newpin: async b => { const s = stud(b.dataset.s); if (!s) return; const d = modal(`<form class="mbox" id="cpf" autocomplete="off"><h2>Change PIN for ${esc(s.name)}</h2><p>Type a 4-digit PIN, or leave it blank for a random one. The old card stops working and their device will ask for the new PIN. Check-ins already sent are kept.</p><input class="in" id="cpv" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" aria-label="New 4-digit PIN"><p class="mute" id="cpe" role="alert" style="color:var(--help)"></p><div class="row end"><button type="button" class="btn" data-m="no">Cancel</button><button class="btn pri">Change PIN</button></div></form>`, m => m === 'no' ? undefined : false); const v = await new Promise(res => { const f = d.querySelector('#cpf'), i = d.querySelector('#cpv'); i.focus(); f.onsubmit = e => { e.preventDefault(); const x = i.value.trim(); if (x && !/^\d{4}$/.test(x)) { d.querySelector('#cpe').textContent = 'Use exactly 4 numbers.'; return; } if (x && T.students.some(o => o.id !== s.id && o.pin === x)) { d.querySelector('#cpe').textContent = 'Another student already has that PIN.'; return; } res(x); d.close(); }; d.addEventListener('close', () => res(null), { once: true }); }); if (v === null) return; s.pin = v || newPin(new Set(T.students.map(x => x.pin))); commit('setup'); toast(`${s.name}'s PIN is now ${s.pin}. Print a new card from the Roster tab.`); },
   lock: () => lockNow(),
   forgot: () => { modal(`<div class="mbox"><h2>Forgot your PIN?</h2><p>Restore a backup of this class to get back in. The PIN is turned off so you can set a new one. Anything that changed since that backup is replaced.</p><p class="mute">Only a backup of this same class works.</p><div class="row end"><button type="button" class="btn" data-m="no">Cancel</button><button type="button" class="btn pri" data-m="pick">Choose backup file</button></div></div>`, a => { if (a === 'pick') { $('#dlg').close(); $('#forgotf').click(); } }); },
   newcode: async () => { if (!await confirmBox('Make a new class code?', 'Students will need the new code or link to check in. Check-ins sent with the old code stop arriving.', 'Make new code')) return; T.code = newCode(); T.sync = { it: 0, seen: [], since: 0 }; saveT(); renderHeader(); renderMain(); Sync.start(true); toast('New code: ' + fmtCode(T.code)); },
@@ -3889,11 +4007,26 @@ const ACTS = {
   kcancelbg: (b, e) => { if (e.target === b) { S.ksel = null; S.kbuf = ''; renderKiosk(); } },
   kend: () => kEnd(),
   kback: b => kBack(b.dataset.s),
+  shopbuy: b => {
+    const it = (S.setup.sp || []).find(x => x[0] === b.dataset.i); if (!it) return; const sym = (S.setup.ec || {}).sym || '';
+    if (shopHave() < it[2] || it[5] === 0) { toast(it[5] === 0 ? 'Sold out' : 'Not enough ' + (S.setup.ec || {}).name + ' yet'); return; }
+    modal(`<div class="mbox"><h2>Buy ${esc(it[1])}?</h2><p>It costs ${esc(sym)}${it[2]}.${it[3] ? ' Your teacher will make it and let you know when it is ready.' : ''}</p>${it[4] ? '<label for="shopnote" class="mute">What do you want? (optional)</label><input class="in" id="shopnote" maxlength="80" autocomplete="off">' : ''}<div class="row end"><button type="button" class="btn" data-m="no">Cancel</button><button type="button" class="btn pri big" data-m="buy">Buy</button></div></div>`, (a, d) => { if (a === 'buy') { const n = d.querySelector('#shopnote'); shopBuy(it, n ? n.value : ''); } });
+  },
   hpick: b => { const id = b.dataset.s, sel = S.hsel || (S.hsel = []); S.hsel = sel.includes(id) ? sel.filter(x => x !== id) : sel.concat(id); S.kact = Date.now(); renderKiosk(); },
-  hgive: b => {
-    const ec = S.setup.ec, fine = b.dataset.k === 'fin', p = (fine ? ec.fin : ec.bon).find(x => x[0] === b.dataset.p), ids = (S.hsel || []).slice(); if (!p || !ids.length) return;
-    sHelper({ act: 'give', kind: fine ? 'fin' : 'bon', pre: p[0], ids }); S.hsel = [];
-    kMsg(`${p[1]}: sent`, `${fine ? '−' : '+'}${ec.sym}${p[2]} for ${plural(ids.length, 'student')}.`, 2500); renderKiosk();
+  hadd: b => {
+    const ec = S.setup.ec, ids = (S.hsel || []).slice().sort(), k = b.dataset.k === 'fin' ? 'fin' : 'bon', p = (k === 'fin' ? ec.fin : ec.bon).find(x => x[0] === b.dataset.p);
+    if (!p || !ids.length) return; const hb = S.hb || (S.hb = []), key = ids.join(','), e = hb.find(x => x.k === k && x.p === p[0] && x.ids.join(',') === key);
+    if (e) e.n = Math.min(10, e.n + 1); else hb.push({ k, p: p[0], ids, n: 1 }); S.kact = Date.now(); renderKiosk();
+  },
+  hstep: b => { const hb = S.hb || [], e = hb[+b.dataset.i]; if (!e) return; e.n += +b.dataset.d; if (e.n < 1) hb.splice(+b.dataset.i, 1); else e.n = Math.min(10, e.n); S.kact = Date.now(); renderKiosk(); },
+  hdrop: b => { const hb = S.hb || []; hb.splice(+b.dataset.i, 1); S.kact = Date.now(); renderKiosk(); },
+  hclr: () => { S.hb = []; S.hsel = []; renderKiosk(); },
+  hall: () => { S.hsel = (S.setup.st || []).map(x => x[0]); S.kact = Date.now(); renderKiosk(); },
+  hnone: () => { S.hsel = []; S.kact = Date.now(); renderKiosk(); },
+  hsend: () => {
+    const hb = S.hb || []; if (!hb.length) return;
+    sHelper({ act: 'batch', items: hb.map(e => ({ kind: e.k, pre: e.p, n: e.n, ids: e.ids })) });
+    kMsg('Sent', `${plural(hb.reduce((n, e) => n + e.n, 0), 'change')} sent to your teacher's dashboard.`, 2500); S.hb = []; S.hsel = []; renderKiosk();
   },
   hpay: async () => { if (!await confirmBox('Run payday?', 'Everyone with a class job gets paid, and desk rent is collected.', 'Run payday')) return; sHelper({ act: 'payday' }); S.setup.ec.lp = today(); kMsg('Payday sent', 'Your teacher\'s dashboard pays everyone now.', 2500); renderKiosk(); },
   hback: b => { sHelper({ act: 'back', sid: b.dataset.s }); if (S.board) { S.board.out = S.board.out.filter(o => o[0] !== b.dataset.s); S.board.local = Date.now(); } renderKiosk(); },
@@ -4017,6 +4150,14 @@ document.addEventListener('change', e => {
   if (mode === 'teacher' && t.dataset.es) { if (t.dataset.es === '*') { econSel = t.checked ? new Set(T.students.map(s => s.id)) : new Set(); } else if (t.checked) econSel.add(t.dataset.es); else econSel.delete(t.dataset.es); renderMain(); return; }
   if (mode === 'teacher' && t.dataset.ej) { const [id, f] = t.dataset.ej.split('|'), j = T.econ.jobs.find(x => x.id === id); if (!j) return; if (f === 'name') { const v = t.value.trim(); if (!v) { t.value = j.name; return; } j.name = v.slice(0, 40); } else { j.pay = Math.max(0, Math.min(999, Math.round(+t.value || 0))); t.value = j.pay; } Sync.schedule('cells', 2500); saveT(); return; }
   if (mode === 'teacher' && t.dataset.ep) { const [k, id, f] = t.dataset.ep.split('|'), x = (T.econ[k] || []).find(y => y.id === id); if (!x) return; if (f === 'name') { const v = t.value.trim(); if (!v) { t.value = x.name; return; } x.name = v.slice(0, 40); } else { x.amt = Math.max(0, Math.min(999, Math.round(+t.value || 0))); t.value = x.amt; } commit('setup', true); return; }
+  if (mode === 'teacher' && t.dataset.si) {
+    const [id, f] = t.dataset.si.split('|'), it = stItem(id); if (!it) return;
+    if (f === 'name') { const v = t.value.trim(); if (!v) { t.value = it.name; return; } it.name = v.slice(0, 40); }
+    else if (f === 'price') { it.price = Math.max(0, Math.min(9999, Math.round(+t.value || 0))); t.value = it.price; }
+    else if (f === 'stock') { it.stock = t.value.trim() === '' ? null : Math.max(0, Math.min(999, Math.round(+t.value || 0))); t.value = it.stock == null ? '' : it.stock; }
+    else it[f] = t.checked ? 1 : 0;
+    commit('setup', true); if (f !== 'name' && f !== 'price' && f !== 'stock') renderMain(); return;
+  }
   if (mode === 'teacher' && t.dataset.ec) { T.econ.auto = t.checked; saveT(true); renderMain(); return; }
   if (mode === 'teacher' && t.dataset.hp) { const [sid, f] = t.dataset.hp.split('|'); let v = (T.helpers[sid] || '').replace(f, ''); if (t.checked) v += f; if (v) T.helpers[sid] = v; else delete T.helpers[sid]; commit('setup', true); return; }
   if (mode === 'teacher' && t.dataset.sb) { const [id, f] = t.dataset.sb.split('|'), b = schedList().find(x => x.id === id); if (!b) return; const v = t.value.trim(); if (f === 'name' && !v) { t.value = b.name; return; } if ((f === 'start' || f === 'end') && toMin(v) == null) { t.value = b[f]; return; } b[f] = f === 'name' ? v.slice(0, 40) : v; saveT(); setTimeout(() => { if (!document.activeElement || !document.activeElement.matches(HOLD)) renderMain(); }, 0); return; }
@@ -4167,7 +4308,7 @@ async function sFetchCells(ch, relay, setup, sid, pin) {
   d = d || {};
   return { sv: o.sv, a: Array.isArray(o.a) ? o.a : [], s: typeof d.s === 'string' ? d.s : '', h: Array.isArray(d.h) ? d.h : [], it: +d.it || 0,
     c: d.c && typeof d.c === 'object' ? d.c : null, cd: d.cd || '', x: Array.isArray(d.x) ? d.x : null, tn: d.tn && typeof d.tn === 'object' ? d.tn : null,
-    b: typeof d.b === 'number' ? d.b : 0, bt: Array.isArray(d.bt) ? d.bt : [], jb: typeof d.jb === 'string' ? d.jb : '' };
+    b: typeof d.b === 'number' ? d.b : 0, bt: Array.isArray(d.bt) ? d.bt : [], jb: typeof d.jb === 'string' ? d.jb : '', o: Array.isArray(d.o) ? d.o : [] };
 }
 async function sCheckPin() {
   const me = sMe(); if (!me) { S.pin = null; return; }
@@ -4279,15 +4420,42 @@ function bankHTML() {
   return `<section class="bank"><div class="bankhead"><span class="lbl">My ${esc(ec.name)}</span><strong class="bal${b < 0 ? ' neg' : ''}">${b < 0 ? '−' : ''}${esc(sym)}${Math.abs(b).toLocaleString()}</strong>${c.jb ? `<span class="mute">Job: ${esc(c.jb)}</span>` : ''}</div>
     ${tx.length ? `<ul class="banktx">${tx.map(([t, a, w]) => `<li><span>${esc(w)}</span><strong class="${a < 0 ? 'neg' : 'pos'}">${a < 0 ? '−' : '+'}${esc(sym)}${Math.abs(a)}</strong></li>`).join('')}</ul>` : ''}</section>`;
 }
+const ORDER_STUDENT = { new: 'In line', making: 'Being made', ready: 'Ready for pickup', done: 'Handed over', refund: 'Refunded' };
+const shopPend = () => { const orders = (S.cells && S.cells.o) || [], now = Date.now(); return (S.pend || []).filter(p => p.sid === S.sid && now - p.t < 600000 && !orders.some(o => o[0] === p.oid)); };
+const shopHave = () => ((S.cells && S.cells.b) || 0) - shopPend().reduce((n, p) => n + p.price, 0);
+function shopHTML() {
+  const ec = S.setup.ec, sp = S.setup.sp; if (!ec || !sp || !sp.length || !S.cells) return '';
+  const orders = S.cells.o || [], now = Date.now(), pend = shopPend();
+  const have = shopHave(), sym = ec.sym || '';
+  const show = orders.filter(o => !(o[3] === 'done' && now - o[1] > 864e5)).slice().reverse();
+  return `<section class="shop"><div class="bankhead"><h2 class="h3" style="margin:0">Store</h2><span class="mute">You have ${have < 0 ? '−' : ''}${esc(sym)}${Math.abs(have).toLocaleString()}</span></div>
+    <div class="pgrid">${sp.map(([id, name, price, q, ask, left]) => { const out = left === 0, poor = have < price;
+      return `<button class="pbtn" data-a="shopbuy" data-i="${esc(id)}"${out || poor ? ' disabled' : ''}>${esc(name)}<small>${esc(sym)}${price}${left > 0 ? ` · ${left} left` : ''}${out ? ' · sold out' : poor ? ` · need ${esc(sym)}${price - have} more` : q ? ' · made to order' : ''}</small></button>`; }).join('')}</div>
+    ${pend.length || show.length ? `<ul class="shopo">${pend.map(p => `<li><span>${esc(p.name)}</span><span class="st">Sending…</span></li>`).join('')}${show.map(o => `<li><span>${esc(o[2])}</span><span class="st${o[3] === 'no' ? ' neg' : ''}">${o[3] === 'no' ? 'Not bought: ' + esc(o[4] || '') : esc(ORDER_STUDENT[o[3]] || o[3])}</span></li>`).join('')}</ul>` : ''}</section>`;
+}
+function shopBuy(it, note) {
+  if (!S || !S.sid || !S.pin) return;
+  const oid = rnd(8, IDAL), sid = S.sid;
+  S.queue.push({ q: newId(), sid, pin: S.pin, x: 1, d: { act: 'buy', iid: it[0], oid, note: note || '' } });
+  (S.pend || (S.pend = [])).push({ oid, sid, name: it[1], price: it[2], t: Date.now() }); S.kact = Date.now();
+  sSave(); sFlush();
+  if (mode === 'kiosk') { kMsg('Order sent', `${it[1]}: your teacher will see it. Your balance updates in a moment.`, 3500); renderKiosk(); } else { toast('Order sent: ' + it[1]); renderStudent(); }
+  setTimeout(() => { if (S && S.sid === sid) sRefresh(false, true); }, 15000);
+}
 function sHelper(payload) { if (!S || !S.sid || !S.pin) return; S.queue.push({ q: newId(), sid: S.sid, pin: S.pin, x: 1, d: payload }); S.kact = Date.now(); sSave(); sFlush(); }
 function helperHTML() {
   const hp = (S.setup.hp || {})[S.sid] || ''; if (!hp) return '';
   const ec = S.setup.ec, st = S.setup.st || [], b = S.board || { out: [], q: [] }, nm = id => (st.find(x => x[0] === id) || [])[1] || '', sel = S.hsel || (S.hsel = []);
   let h = '<section class="kpanel helper"><h2>Class helper</h2>';
   if (hp.includes('b') && ec) {
-    h += `<h3 class="h3">Bank: tap students, then a bonus or fine</h3><div class="names hnames">${st.map(([id, n]) => `<button class="namebtn${sel.includes(id) ? ' on' : ''}" data-a="hpick" data-s="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(n)}</button>`).join('')}</div>
-      <p class="mute" style="margin:8px 0">${sel.length ? plural(sel.length, 'student') + ' chosen' : 'No one chosen yet'}</p>
-      <div class="pgrid">${ec.bon.map(([id, n, a]) => `<button class="pbtn" data-a="hgive" data-k="bon" data-p="${esc(id)}"${sel.length ? '' : ' disabled'}>${esc(n)}<small class="pos">+${esc(ec.sym)}${a} each</small></button>`).join('')}${ec.fin.map(([id, n, a]) => `<button class="pbtn" data-a="hgive" data-k="fin" data-p="${esc(id)}"${sel.length ? '' : ' disabled'}>${esc(n)}<small class="neg">−${esc(ec.sym)}${a} each</small></button>`).join('')}</div>`;
+    const hb = S.hb || (S.hb = []), who = e => e.ids.length <= 3 ? e.ids.map(nm).join(', ') : plural(e.ids.length, 'student'), cnt = hb.reduce((n, e) => n + e.n, 0);
+    h += `<h3 class="h3">Bank: pick students, then tap bonuses and fines</h3>
+      <div class="row" style="gap:8px;margin-bottom:8px"><button class="btn" data-a="hall">Everyone</button><button class="btn ghost" data-a="hnone">Clear</button><span class="mute">${sel.length ? plural(sel.length, 'student') + ' chosen' : 'No one chosen yet'}</span></div>
+      <div class="names hnames">${st.map(([id, n]) => `<button class="namebtn${sel.includes(id) ? ' on' : ''}" data-a="hpick" data-s="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(n)}</button>`).join('')}</div>
+      <p class="mute" style="margin:10px 0 6px">Tap one again to add another. Pick different students to add a different group.</p>
+      <div class="pgrid">${ec.bon.map(([id, n, a]) => `<button class="pbtn" data-a="hadd" data-k="bon" data-p="${esc(id)}"${sel.length ? '' : ' disabled'}>${esc(n)}<small class="pos">+${esc(ec.sym)}${a} each</small></button>`).join('')}${ec.fin.map(([id, n, a]) => `<button class="pbtn" data-a="hadd" data-k="fin" data-p="${esc(id)}"${sel.length ? '' : ' disabled'}>${esc(n)}<small class="neg">−${esc(ec.sym)}${a} each</small></button>`).join('')}</div>
+      ${hb.length ? `<div class="btray"><h4>Ready to send</h4>${hb.map((e, i) => { const p = (e.k === 'fin' ? ec.fin : ec.bon).find(x => x[0] === e.p); return p ? `<div class="brow"><div class="binfo"><strong>${esc(p[1])}</strong> <span class="${e.k === 'fin' ? 'neg' : 'pos'}">${e.k === 'fin' ? '−' : '+'}${esc(ec.sym)}${p[2]}${e.n > 1 ? ' × ' + e.n : ''}</span><small class="mute">${esc(who(e))}</small></div><div class="bstep"><button class="btn" data-a="hstep" data-i="${i}" data-d="-1" aria-label="One fewer">−</button><span class="cnt">${e.n}</span><button class="btn" data-a="hstep" data-i="${i}" data-d="1" aria-label="One more">+</button><button class="btn ghost" data-a="hdrop" data-i="${i}" aria-label="Remove">Remove</button></div></div>` : ''; }).join('')}
+        <div class="row" style="gap:8px;margin-top:10px"><button class="btn pri big" data-a="hsend">Send all (${cnt})</button><button class="btn ghost" data-a="hclr">Start over</button></div></div>` : ''}`;
   }
   if (hp.includes('p') && ec) h += `<h3 class="h3">Payday</h3>${ec.lp === today() ? '<p class="mute">Payday already ran today.</p>' : '<button class="btn pri" data-a="hpay">Run payday</button>'}`;
   if (hp.includes('h')) {
@@ -4338,7 +4506,7 @@ function renderStudent() {
   }
   app.innerHTML = sHead(esc(S.setup.name || 'Your class'), '', who) + `<main class="sv smain">
     ${S.err ? `<div class="notice"><p>${S.err === 'net' ? "You're offline. Your taps are saved and will send when you're back online." : 'Having trouble reaching your teacher. Your taps are saved and will keep trying.'}</p></div>` : ''}
-    ${bankHTML()}${passHTML()}${(S.setup.pt || []).length ? '<h2 class="h3">My work</h2>' : ''}${workHTML()}${foot}</main>`;
+    ${bankHTML()}${shopHTML()}${passHTML()}${(S.setup.pt || []).length ? '<h2 class="h3">My work</h2>' : ''}${workHTML()}${foot}</main>`;
 }
 function sCard(x) {
   const td = today(), over = x.due && x.due < td && !['2', '4'].includes(x.c.s), [stt, stc] = sendState(x.id), id = esc(x.id);
@@ -4420,7 +4588,7 @@ function kHome() {
 }
 function kSession(me) {
   return kHead(`Hi, ${esc(me[1])}`) + `<main class="kwrap ksess"><div class="row between" style="margin:16px 0 14px"><p class="mute" style="margin:0">This screen goes back to the name list by itself.</p><button class="btn pri big" data-a="kend">I'm finished</button></div>
-    ${bankHTML()}${passHTML()}${helperHTML()}<h2 class="h2" style="margin-top:8px">My work</h2>${S.cells ? '' : '<p class="mute">Loading your work…</p>'}${workHTML()}</main>`;
+    ${bankHTML()}${shopHTML()}${passHTML()}${helperHTML()}<h2 class="h2" style="margin-top:8px">My work</h2>${S.cells ? '' : '<p class="mute">Loading your work…</p>'}${workHTML()}</main>`;
 }
 function kPad() {
   const s = (S.setup.st || []).find(x => x[0] === S.ksel); if (!s) return '';
@@ -4445,7 +4613,7 @@ async function kDigit(d) {
   S.kfails = 0; S.ksel = null; S.kbuf = ''; S.sid = sel; S.pin = pin; S.mine = {}; S.cells = null; S.lc = null; S.kact = Date.now();
   renderKiosk(); scrollTo(0, 0); sRefresh(false);
 }
-function kEnd() { if (!S) return; S.sid = null; S.pin = null; S.mine = {}; S.cells = null; S.ksel = null; S.kbuf = ''; S.lc = null; S.hsel = []; renderKiosk(); scrollTo(0, 0); }
+function kEnd() { if (!S) return; S.sid = null; S.pin = null; S.mine = {}; S.cells = null; S.ksel = null; S.kbuf = ''; S.lc = null; S.hsel = []; S.hb = []; renderKiosk(); scrollTo(0, 0); }
 function kBack(sid) {
   if (!S || !S.setup) return; const n = ((S.setup.st || []).find(x => x[0] === sid) || [])[1] || '';
   S.queue.push({ q: newId(), kiosk: 1, sid, act: 'back' });
