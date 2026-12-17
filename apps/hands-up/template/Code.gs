@@ -3,7 +3,7 @@
  */
 /*
  * Hands Up, the "Make a copy" template (version 1, December 2026)
- * Made by Clayton Boyer for Claytone. Free, no ads, no tracking.
+ * Made by Clayton Boyer for Claytone. No ads, no tracking.
  *
  * This one script is the whole of Hands Up for your class:
  *  - it serves the Hands Up app (the dashboard, the class iPad, student pages and T-Minus),
