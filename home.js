@@ -17,8 +17,8 @@
     homeart.hidden = !!d; homecopy.hidden = !!d; pickart.hidden = !d; pickcopy.hidden = !d;
     var band = $('band');
     if (d) {
-      var ink = (k === 'trek' || k === 'hands') ? '#0c1a3a' : '#ffffff';
-      var bg = { ohio: '#46526b', nations: '#c4163a', trek: '#35c3b3', wask: '#53248a', hands: '#ffc21a' }[k];
+      var ink = (k === 'trek' || k === 'hands' || k === 'shift') ? '#0c1a3a' : '#ffffff';
+      var bg = { ohio: '#46526b', nations: '#c4163a', trek: '#35c3b3', wask: '#53248a', hands: '#ffc21a', shift: '#4fcf70' }[k];
       band.style.background = bg; band.style.color = ink;
       pickart.innerHTML = '<div class="plate" style="background:' + d.plate + '"><img src="' + d.img + '" alt="' + esc(d.alt) + '" style="object-fit:' + d.fit + ';object-position:' + d.pos + ';padding:' + d.pad + '"></div><div class="psym sharp" aria-hidden="true"' + (k === 'wask' ? ' style="color:#c6f432"' : '') + '>' + d.sym + '</div>';
       var btns = '';
